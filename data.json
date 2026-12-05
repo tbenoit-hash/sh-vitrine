@@ -216,7 +216,7 @@
       "deposit": 0,
       "markup": 1.1,
       "amk": 1.25,
-      "minNights": 1,
+      "minNights": 3,
       "currency": "EUR",
       "instant": 1,
       "cxl": 530460,
@@ -692,5 +692,5 @@
       "rating": 10
     }
   ],
-  "updated": "2026-12-04"
+  "updated": "2026-12-05"
 }
