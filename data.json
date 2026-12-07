@@ -256,7 +256,7 @@
       "bedrooms": 3,
       "bathrooms": 2,
       "price": 250,
-      "rating": 9.4,
+      "rating": 9.5,
       "cover": "/img/l/468463-c.webp",
       "photos": [
         "/img/l/468463-0.webp",
@@ -692,5 +692,5 @@
       "rating": 10
     }
   ],
-  "updated": "2026-12-06"
+  "updated": "2026-12-07"
 }
