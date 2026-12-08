@@ -19,50 +19,42 @@
 <meta name="twitter:description" content="Bienvenue dans ce superbe appartement situé au cœur de Mâcon, parfait pour un séjour relaxant et confortable en famille ou entre amis. Avec ses grands…">
 <meta name="twitter:image" content="https://www.sh-developpement.fr/img/l/475236-c.webp">
 <link rel="preload" as="image" href="/img/l/475236-0.webp" fetchpriority="high">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LodgingBusiness", "name": "Évasion Élégante au Beau Site", "url": "https://www.sh-developpement.fr/bien/475236/", "image": ["https://www.sh-developpement.fr/img/l/475236-c.webp"], "address": {"@type": "PostalAddress", "addressLocality": "Mâcon", "addressRegion": "Bourgogne-Franche-Comté", "addressCountry": "FR"}, "priceRange": "À partir de 80 € / nuit", "telephone": "+33659327710", "geo": {"@type": "GeoCoordinates", "latitude": 46.3173253, "longitude": 4.8179861}, "aggregateRating": {"@type": "AggregateRating", "ratingValue": 9.6, "bestRating": 10, "worstRating": 0, "reviewCount": 56}, "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": "Wifi"}, {"@type": "LocationFeatureSpecification", "name": "Cuisine équipée"}, {"@type": "LocationFeatureSpecification", "name": "Parking gratuit"}, {"@type": "LocationFeatureSpecification", "name": "Lave-vaisselle"}, {"@type": "LocationFeatureSpecification", "name": "Télévision"}, {"@type": "LocationFeatureSpecification", "name": "Chauffage"}, {"@type": "LocationFeatureSpecification", "name": "Entrée privée"}, {"@type": "LocationFeatureSpecification", "name": "Linge & nécessaire"}, {"@type": "LocationFeatureSpecification", "name": "Fer à repasser"}, {"@type": "LocationFeatureSpecification", "name": "Micro-ondes"}, {"@type": "LocationFeatureSpecification", "name": "Four"}, {"@type": "LocationFeatureSpecification", "name": "Réfrigérateur"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LodgingBusiness", "name": "Évasion Élégante au Beau Site", "url": "https://www.sh-developpement.fr/bien/475236/", "image": ["https://www.sh-developpement.fr/img/l/475236-c.webp"], "address": {"@type": "PostalAddress", "addressLocality": "Mâcon", "addressRegion": "Bourgogne-Franche-Comté", "addressCountry": "FR"}, "priceRange": "À partir de 80 € / nuit", "telephone": "+33659327710", "geo": {"@type": "GeoCoordinates", "latitude": 46.3173253, "longitude": 4.8179861}, "aggregateRating": {"@type": "AggregateRating", "ratingValue": 9.6, "bestRating": 10, "worstRating": 0, "reviewCount": 56}, "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": "Wifi"}, {"@type": "LocationFeatureSpecification", "name": "Cuisine équipée"}, {"@type": "LocationFeatureSpecification", "name": "Parking gratuit"}, {"@type": "LocationFeatureSpecification", "name": "Lave-linge"}, {"@type": "LocationFeatureSpecification", "name": "Lave-vaisselle"}, {"@type": "LocationFeatureSpecification", "name": "Télévision"}, {"@type": "LocationFeatureSpecification", "name": "Chauffage"}, {"@type": "LocationFeatureSpecification", "name": "Entrée privée"}, {"@type": "LocationFeatureSpecification", "name": "Linge de maison"}, {"@type": "LocationFeatureSpecification", "name": "Lit bébé"}, {"@type": "LocationFeatureSpecification", "name": "Salon de jardin"}, {"@type": "LocationFeatureSpecification", "name": "Four"}]}</script>
 <link rel="preload" as="font" type="font/woff2" href="/fonts/marcellus-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/fonts/figtree-latin.woff2" crossorigin>
 <link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/resa.css?v=2026-12-07">
 <link rel="icon" href="/img/logo_gold.png">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<!-- MapLibre chargé à la demande (au scroll) — voir loadMap() — pour ne pas bloquer le rendu -->
+<!-- MapLibre chargé à la demande (au scroll), voir loadMap(), pour ne pas bloquer le rendu -->
 <link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
 <style>
   body{font-family:Figtree,-apple-system,"Helvetica Neue",Arial,sans-serif}
   .font-display{font-family:Marcellus, Georgia, serif}
   .tracking-luxe{letter-spacing:.28em}
-  a,button{transition:all .2s ease}
-  .lb-img{transition:transform .4s ease}
-  .gal-item:hover .lb-img{transform:scale(1.04)}
-  /* Barre mobile de réservation : la pastille de langue et le bandeau cookies remontent
-     au-dessus, et le bas de page reste atteignable (liens légaux du footer) */
-  @media (max-width:1023px){
-    body.bkbar-on #sh-lang{ bottom:86px !important }
-    body.bkbar-on #sh-consent{ bottom:90px !important }
-    body.bkbar-on{ padding-bottom:calc(84px + env(safe-area-inset-bottom)) }
-  }
-  /* Fenêtres peu hautes : le calendrier défile au lieu d'être coupé */
-  #bk-cal{ max-height:min(360px, calc(100vh - 290px)); overflow-y:auto }
 </style>
 </head>
-<body class="bg-cream text-ink antialiased">
+<body class="rs bg-cream text-ink antialiased">
 
 <!-- NAV -->
-<header class="border-b border-ecru/70 bg-cream/90 backdrop-blur sticky top-0 z-30">
-  <div class="max-w-[1140px] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
-    <a href="/index.html" class="flex items-center gap-2.5">
-      <img src="/img/logo_gold.png" alt="" class="h-7 w-auto">
-      <span class="font-display text-base sm:text-lg font-700 whitespace-nowrap">SH <span class="text-bronze">Développement</span></span>
-    </a>
-    <nav class="flex items-center gap-4 sm:gap-5 text-sm font-600">
-      <a href="tel:+33659327710" aria-label="Nous appeler au 06 59 32 77 10" class="hidden sm:inline-flex items-center gap-1.5 p-2 -m-1 text-bronze hover:text-ink"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
-      <a href="/" class="hidden sm:inline text-bronze hover:text-ink">Propriétaires</a>
-      <a href="/catalogue.html" class="inline-flex items-center gap-1.5 text-bronze hover:text-ink"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Nos locations</a>
+<header class="rs-top" id="rs-top">
+  <div class="rs-wrap">
+    <a class="rs-logo" href="/sejourner.html" aria-label="SH Développement, accueil voyageurs"><img src="/img/logo_gold.png" alt="" width="294" height="445"><span>SH <em>Développement</em></span></a>
+    <nav class="rs-nav" aria-label="Menu principal">
+      <a href="/catalogue.html">Nos logements</a>
+      <a href="/guides.html">Guides</a>
+      <a href="/a-propos.html">À propos</a>
+      <a href="/">Propriétaires</a>
     </nav>
+    <div class="rs-top-r">
+      <a class="rs-tel" href="tel:+33659327710" aria-label="Nous appeler au 06 59 32 77 10"><i data-i="phone" data-s="20"></i><span>06 59 32 77 10</span></a>
+      <details class="rs-menu"><summary aria-label="Menu"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+        <nav aria-label="Menu"><a href="/sejourner.html">Accueil</a><a href="/catalogue.html">Nos logements</a><a href="/guides.html">Guides</a><a href="/a-propos.html">À propos</a><a href="/">Propriétaires</a></nav></details>
+    </div>
   </div>
 </header>
 
-<main id="app" class="max-w-[1140px] mx-auto px-5 sm:px-8 py-8 min-h-screen">
+<main id="app" class="rs-wrap rs-fiche min-h-screen">
   <div id="loading" class="py-32 text-center text-muted">Chargement du logement…</div>
   <div id="notfound" class="hidden py-32 text-center">
     <p class="font-display text-3xl">Logement introuvable</p>
@@ -72,17 +64,24 @@
   <noscript><div class="py-8"><h1 class="font-display text-4xl font-600">Évasion Élégante au Beau Site</h1><p class="text-muted mt-2">Mâcon, Bourgogne · 6 voyageurs</p><img src="/img/l/475236-c.webp" alt="Évasion Élégante au Beau Site" class="rounded-2xl mt-4 w-full max-w-2xl"><p class="mt-4 max-w-2xl leading-relaxed">Bienvenue dans ce superbe appartement situé au cœur de Mâcon, parfait pour un séjour relaxant et confortable en famille ou entre amis. Avec ses grands…</p><p class="mt-4"><a class="underline" href="/catalogue.html">Voir toutes nos locations</a> · <a class="underline" href="tel:+33659327710">06 59 32 77 10</a></p></div></noscript>
 </main>
 
+<!-- Visite en photos -->
+<div id="tour" class="rs-tour hidden" role="dialog" aria-modal="true" aria-label="Toutes les photos">
+  <header><div class="rs-wrap"><b id="tour-t"></b><button type="button" id="tour-x" class="rs-round" aria-label="Fermer les photos"><i data-i="x" data-s="20"></i></button></div></header>
+  <div id="tour-g" class="rs-tour-g"></div>
+</div>
+<div id="bk-veil" class="rs-veil"></div>
+
 <!-- Lightbox -->
-<div id="lightbox" class="hidden fixed inset-0 z-50 bg-ink/95 items-center justify-center p-4">
+<div id="lightbox" class="hidden fixed inset-0 z-[60] bg-ink/95 items-center justify-center p-4">
   <button id="lb-close" class="absolute top-5 right-5 text-cream/80 hover:text-cream" aria-label="Fermer"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
   <button id="lb-prev" class="absolute left-4 sm:left-8 text-cream/80 hover:text-cream" aria-label="Précédent"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
-  <img id="lb-img" src="" alt="" class="max-h-[88vh] max-w-[92vw] object-contain rounded-lg">
+  <img id="lb-img" alt="" class="max-h-[88vh] max-w-[92vw] object-contain rounded-lg">
   <button id="lb-next" class="absolute right-4 sm:right-8 text-cream/80 hover:text-cream" aria-label="Suivant"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
   <div id="lb-count" class="absolute bottom-5 left-1/2 -translate-x-1/2 text-cream/70 text-sm"></div>
 </div>
 
 <!-- Modale de réservation (tout se passe sur notre site) -->
-<div id="bkmodal" class="hidden fixed inset-0 z-[60] bg-ink/60 backdrop-blur-sm items-center justify-center p-4">
+<div id="bkmodal" class="hidden fixed inset-0 z-[70] bg-ink/60 backdrop-blur-sm items-center justify-center p-4">
   <div class="bg-cream rounded-2xl shadow-2xl w-full max-w-md max-h-[92vh] overflow-y-auto p-6 relative">
     <button id="bkm-close" class="absolute top-4 right-4 text-muted hover:text-ink" aria-label="Fermer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
     <div id="bkm-body">
@@ -161,16 +160,19 @@
   </div>
 </footer>
 
+<script src="/icones.js?v=2026-12-07"></script>
+<script src="/voyageurs.js?v=2026-12-07"></script>
 <script>
 const WA = "33659327710";
-// URL du serveur de paiement (Cloudflare Worker — voir dossier /paiement). VIDE = la demande
+// URL du serveur de paiement (Cloudflare Worker, voir dossier /paiement). VIDE = la demande
 // part à l'équipe (flux actuel). Une fois Payplug + le worker déployés, mettre ici son URL
 // (ex. "https://paiement.sh-developpement.fr") → le voyageur paie directement sur le site.
 const PAY_API = "";
-// Moteur de réservation Hostaway (paiement carte immédiat), utilisé tant que PAY_API est vide.
-// Le voyageur choisit ses dates ICI, puis règle sur le moteur avec les mêmes dates (?start=&end=).
+// Paiement par carte sur Hostaway, utilisé tant que PAY_API est vide. On envoie le voyageur
+// DIRECTEMENT sur « Finalisez votre réservation » (dates, voyageurs et âges des enfants déjà
+// remplis : ?start=&end=&numberOfGuests=4&ages=6-10), sans passer par la fiche Hostaway.
 // VIDE = retour au flux « demande de réservation » par mail.
-const BOOKING_ENGINE = "https://136426-1.thebookingportal.com/fr/listings/";
+const BOOKING_ENGINE = "https://136426_1.holidayfuture.com/checkout/";
 /* Conditions d'annulation = celles du moteur Hostaway (décision Terence 26/11/2026).
    Clé = cancellationPolicyId de l'annonce (exporté par build_data.py dans "cxl") :
    [jours avant l'arrivée pour 100 %, jours avant l'arrivée pour 50 %]. */
@@ -180,7 +182,7 @@ function cxlText(p){
   return c ? `annulation gratuite jusqu'à ${c[0]} jours avant l'arrivée, remboursement à 50 % jusqu'à ${c[1]} jours avant`
            : `conditions d'annulation indiquées avant le paiement`;
 }
-window.__PREL = {"id": 475236, "name": "Évasion Élégante au Beau Site", "city": "Mâcon", "guests": 6, "bedrooms": 2, "bathrooms": 2, "price": 80, "rating": 9.6, "cover": "/img/l/475236-c.webp", "photos": ["/img/l/475236-0.webp", "/img/l/475236-1.webp", "/img/l/475236-2.webp", "/img/l/475236-3.webp", "/img/l/475236-4.webp", "https://hostaway-platform.s3.us-west-2.amazonaws.com/listing/136426-475236-CBWQLkpL3III27eaA1uRfmLZ8ZGu792FccnLaGvhE4E-696566367781d", "https://hostaway-platform.s3.us-west-2.amazonaws.com/listing/136426-475236-I--1sbLHJmtWXfT3JGUma4XfJnSDZkd9Yb0G-PcIjcgo-6965d661447d5", "https://hostaway-platform.s3.us-west-2.amazonaws.com/listing/136426-475236-IdBaIiCczhpz4W5TYKIsnL-uU9mSTBmCAx2XAmc36Ro-6965662cab0f4", "https://hostaway-platform.s3.us-west-2.amazonaws.com/listing/136426-475236-qCSlisDZgkJHQuaOGQSpLAk7Kuh2s0016QGkc2usCb4-696565fbef501", "https://hostaway-platform.s3.us-west-2.amazonaws.com/listing/136426-475236-5KDU2vlA9Q8KoCpQ7xmEdVKhPWMjYsR4v2Hv6hg--Asc-6965d6550e8de", "https://hostaway-platform.s3.us-west-2.amazonaws.com/listing/136426-475236-yJsMkhXr7QGym1jpXaa3n0BpkxWSr4ej27YO2MoDHFA-69656617502cf", "https://hostaway-platform.s3.us-west-2.amazonaws.com/listing/136426-475236-W5PItSZWGw8u59VPF3gI0fLj2r8hhPCn5BxNe-3Rq64-6965661fb8171"], "description": "Bienvenue dans ce superbe appartement situé au cœur de Mâcon, parfait pour un séjour relaxant et confortable en famille ou entre amis. Avec ses grands espaces, sa décoration moderne et sa terrasse extérieure, notre logement vous offre tout le confort nécessaire pour passer un moment inoubliable. En entrant, vous découvrirez un espace accueillant qui mène directement à un grand séjour lumineux. À gauche, cet espace de vie propose : Cuisine ouverte : entièrement équipée avec tous les appareils nécessaires, idéale pour préparer de délicieux repas. Salle à manger : une grande table peut accueillir jusqu'à 6 convives, parfaite pour partager des moments de convivialité. Espace détente : comprenant un canapé convertible en lit double, installé face à une TV grand écran, parfait pour se relaxer après une journée bien remplie. Chambres et Salle de Bains Première chambre : Spacieuse et confortable, équipée de deux lits simples, ainsi que d’une douche privée et d’un lavabo pour une intimité totale. Deuxième chambre : Située au fond du séjour, cette chambre dispose d’un lit double ainsi que de sa propre salle de bain avec douche et lavabo, offrant un espace privatif idéal pour les couples. À proximité du séjour, vous trouverez également : Buanderie : équipée d'une machine à laver, pour votre confort. WC séparés : dotés d’un lavabo pour plus de commodité.", "amenities": ["Wifi", "Cuisine équipée", "Parking gratuit", "Lave-vaisselle", "Télévision", "Chauffage", "Entrée privée", "Linge & nécessaire", "Fer à repasser", "Micro-ondes", "Four", "Réfrigérateur", "Séjours longue durée"], "lat": 46.3173253, "lng": 4.8179861, "mapx": 77.11, "mapy": 89.9, "type": "T3", "cleaningFee": 65, "deposit": 0, "markup": 1.1, "amk": 1.25, "minNights": 1, "currency": "EUR", "instant": 1, "cxl": 530460, "fees": [{"t": "Frais CB", "a": 2.62, "p": 1, "r": 1}, {"t": "Frais caution", "a": 2.0, "p": 0, "r": 1}], "reviewCount": 56, "reviews": [{"name": "Voyageur", "text": "Logement impeccable, fonctionnel et tres bien décoré ! Lits faits à l'arrivée, instructions claires. Petit plus pour les jeux et livres pour enfants qui ont fait des heureux ! Nous recommandons et retenons l'adresse pour une prochaine fois!", "rating": 10}, {"name": "Beatrice", "text": "Super logement. Il est bien équipé, bien agencé et très propre. Les 2 chambres ont leur salle de bien et tout est décoré avec goût Je recommande", "rating": 10}, {"name": "Charlotte", "text": "Très bel appartement , bien localisé. On s’est senti comme à la maison. Hôte très réactif et attentif à nos demandes. Je recommande totalement.", "rating": 10}]};
+window.__PREL = {"id": 475236, "name": "Évasion Élégante au Beau Site", "city": "Mâcon", "guests": 6, "bedrooms": 2, "bathrooms": 2, "price": 80, "rating": 9.6, "cover": "/img/l/475236-c.webp", "photos": ["/img/l/475236-0.webp", "/img/l/475236-1.webp", "/img/l/475236-2.webp", "/img/l/475236-3.webp", "/img/l/475236-4.webp", "https://hostaway-platform.s3.us-west-2.amazonaws.com/listing/136426-475236-CBWQLkpL3III27eaA1uRfmLZ8ZGu792FccnLaGvhE4E-696566367781d", "https://hostaway-platform.s3.us-west-2.amazonaws.com/listing/136426-475236-I--1sbLHJmtWXfT3JGUma4XfJnSDZkd9Yb0G-PcIjcgo-6965d661447d5", "https://hostaway-platform.s3.us-west-2.amazonaws.com/listing/136426-475236-IdBaIiCczhpz4W5TYKIsnL-uU9mSTBmCAx2XAmc36Ro-6965662cab0f4", "https://hostaway-platform.s3.us-west-2.amazonaws.com/listing/136426-475236-qCSlisDZgkJHQuaOGQSpLAk7Kuh2s0016QGkc2usCb4-696565fbef501", "https://hostaway-platform.s3.us-west-2.amazonaws.com/listing/136426-475236-5KDU2vlA9Q8KoCpQ7xmEdVKhPWMjYsR4v2Hv6hg--Asc-6965d6550e8de", "https://hostaway-platform.s3.us-west-2.amazonaws.com/listing/136426-475236-yJsMkhXr7QGym1jpXaa3n0BpkxWSr4ej27YO2MoDHFA-69656617502cf", "https://hostaway-platform.s3.us-west-2.amazonaws.com/listing/136426-475236-W5PItSZWGw8u59VPF3gI0fLj2r8hhPCn5BxNe-3Rq64-6965661fb8171", "https://hostaway-platform.s3.us-west-2.amazonaws.com/listing/136426-475236-sNDcfaukrN--vugMCN6TV0pxkbuwdPt1xC4AYjwRoQg-69656624597bc", "https://hostaway-platform.s3.us-west-2.amazonaws.com/listing/136426-475236-Y7RRwZAe5tAAQ-IKipBEs8OSzGk2iDjSyBsvmynIioc-6965661d935af", "https://hostaway-platform.s3.us-west-2.amazonaws.com/listing/136426-475236-iQOpeue--LkO8ngsDr6xWKZmN9uZOAAiLtUvaP--uyV8g-696566146dcce", "https://hostaway-platform.s3.us-west-2.amazonaws.com/listing/136426-475236-nKeqxC-gJIBUR--5EahnniB-Fh4wAws-X0XXmvYy7RI0-696764b667c4b", "https://hostaway-platform.s3.us-west-2.amazonaws.com/listing/136426-475236-9emYCvRucA3m0OTL0Exc0RyNs0HQSiPAxQHilHNPET4-6965660e7fc24", "https://hostaway-platform.s3.us-west-2.amazonaws.com/listing/136426-475236-CF6kZzMpiTcEgKtg9iSyz4C5bNzcgr0SHp38Qb9Nvp8-6965661062924", "https://hostaway-platform.s3.us-west-2.amazonaws.com/listing/136426-475236-g8bCuF7jH7HV7lC0WGrWeHt6H2dknU4UPuAwyFxqZfs-6965660a857ed", "https://hostaway-platform.s3.us-west-2.amazonaws.com/listing/136426-475236-lVAr5bOatCjIORTVlPvFh7Mn172sZh-D99aMVihNMho-6965660857539", "https://hostaway-platform.s3.us-west-2.amazonaws.com/listing/136426-475236-ydEclkf-As6IxMQZUw99zqN3D0GPtoAFoOw0kKTRaiI-6965660458375", "https://hostaway-platform.s3.us-west-2.amazonaws.com/listing/136426-475236-f27x65wKLXYfG40TccQvUCi--fwOdT0UmyAgo0svP5c-6965d6538899a", "https://hostaway-platform.s3.us-west-2.amazonaws.com/listing/136426-475236-pxH694yqnvIQMUdxEmmfnWlYy1-xeliRrTo3UvnHeQk-6965d652506d8", "https://hostaway-platform.s3.us-west-2.amazonaws.com/listing/136426-475236-UgXgU5v--0D2rECw5w-ESUQjGzHn4nYvGeoi8ucW4lxg-6965661258aae"], "full": ["https://hostaway-platform.s3.us-west-2.amazonaws.com/listing/136426-475236-6W44i-m--7-Gw9YWSRF0SyDDrizOiLm5JEzBEa3YM6HY-696566535bc17", "https://hostaway-platform.s3.us-west-2.amazonaws.com/listing/136426-475236-udCOQS87kAM8PtWrAe8CLktOcL3SIMYSf1DQ5Kyyrx4-6965d65889033", "https://hostaway-platform.s3.us-west-2.amazonaws.com/listing/136426-475236-6nwIG2-Y--UNLVNS7jov7ytFmfg01wedh9NQ--PknoIe4-6965662faeea1", "https://hostaway-platform.s3.us-west-2.amazonaws.com/listing/136426-475236-eA0sjQzdp2cRu37oBGue9mzzRaGGq--E6M8ZWZoS--mJc-6965661b35d41", "https://hostaway-platform.s3.us-west-2.amazonaws.com/listing/136426-475236-MwO7ylE3n6KaFcDdmG8TicnU0b5nqQMmeRqLvI35Sos-696566194e1a3"], "description": "Bienvenue dans ce superbe appartement situé au cœur de Mâcon, parfait pour un séjour relaxant et confortable en famille ou entre amis. Avec ses grands espaces, sa décoration moderne et sa terrasse extérieure, notre logement vous offre tout le confort nécessaire pour passer un moment inoubliable.\nEn entrant, vous découvrirez un espace accueillant qui mène directement à un grand séjour lumineux.\nÀ gauche, cet espace de vie propose :\nCuisine ouverte :\nentièrement équipée avec tous les appareils nécessaires, idéale pour préparer de délicieux repas.\nSalle à manger :\nune grande table peut accueillir jusqu'à 6 convives, parfaite pour partager des moments de convivialité.\nEspace détente :\ncomprenant un canapé convertible en lit double, installé face à une TV grand écran, parfait pour se relaxer après une journée bien remplie.\nChambres et Salle de Bains\nPremière chambre :\nSpacieuse et confortable, équipée de deux lits simples, ainsi que d’une douche privée et d’un lavabo pour une intimité totale.\nDeuxième chambre :\nSituée au fond du séjour, cette chambre dispose d’un lit double ainsi que de sa propre salle de bain avec douche et lavabo, offrant un espace privatif idéal pour les couples.\nÀ proximité du séjour, vous trouverez également :\nBuanderie :\néquipée d'une machine à laver, pour votre confort.\nWC séparés :\ndotés d’un lavabo pour plus de commodité.\nExtérieur :\nProfitez de la terrasse privée pour prendre un café le matin ou partager un repas en plein air. C’est un véritable espace de détente où vous pourrez savourer le calme de votre séjour à Mâcon.\nEmplacement et Services :\nIdéalement situé, cet appartement vous place à proximité des principaux sites d’intérêt de Mâcon.\nRéservez dès maintenant pour une expérience inoubliable dans un logement spacieux et parfaitement aménagé, offrant tout le confort nécessaire pour un séjour agréable à Mâcon.\nVous avez accès à toutes les pièces du logement sauf au garage\nNous sommes disponibles par téléphone ou par message de 8h00 à 21h00.\nSituée au bord de la Saône, entre la Bresse et les monts du Beaujolais, Mâcon est la ville la plus au sud de la Bourgogne-Franche-Comté. Avec ses toits de tuiles romanes et ses façades colorées, elle rappelle l’ambiance chaleureuse des villes du Sud.\nEntourée par les vignobles du Mâconnais, la ville offre un cadre idéal pour découvrir à la fois les paysages viticoles, la gastronomie locale et un riche patrimoine historique.\nSa position est parfaite pour vos escapades : à seulement 30 min de Bourg-en-Bresse, 1h de Lyon, 45 min de Chalon-sur-Saône et environ 1h30 de Genève.\n🌿 Nature & paysages\nLes vignobles du Mâconnais & du Beaujolais : dégustations, visites de caves et balades au milieu des vignes.\nRoche de Solutré (20 min) : site classé, panorama exceptionnel et célèbre randonnée.\nRoche de Vergisson (25 min) : voisine de Solutré, tout aussi spectaculaire.\nBords de Saône : promenades à pied ou à vélo au fil de l’eau.\n🏛️ Patrimoine & culture\nCentre historique de Mâcon : façades colorées, églises, musées et charmantes ruelles.\nCluny (20 min) : ancienne abbaye bénédictine mondialement connue.\nTournus (30 min) : abbaye Saint-Philibert et charmant centre ancien.\nBeaune (1h) : capitale des vins de Bourgogne, célèbre pour ses Hospices.\n🍷 Gastronomie & œnotourisme\nRoute des vins du Mâconnais-Beaujolais : villages pittoresques et domaines viticoles.\nRestaurants traditionnels & étoilés : spécialités bourguignonnes et bouchons lyonnais à proximité.\n🚗 Accès pratique\nLyon : 1h en voiture ou train.\nGenève : 1h30.\nParis : 1h40 en TGV depuis Mâcon-Loché TGV.\nCheck-in et check-out autonomes : Simplifiez votre arrivée et votre départ !\n-Les clés sont disponibles dans une boîte sécurisée à l'adresse du logement.\n-Un jeu de clés est à votre disposition pour la durée de votre séjour.\n-Linge fourni : Les draps et serviettes sont inclus pour chaque invité.\n-Parking gratuit : Disponible juste en face de l'appartement et dans la rue pour un accès facile.", "amenities": ["Wifi", "Cuisine équipée", "Parking gratuit", "Lave-linge", "Lave-vaisselle", "Télévision", "Chauffage", "Entrée privée", "Linge de maison", "Lit bébé", "Salon de jardin", "Four", "Micro-ondes", "Cafetière", "Bouilloire", "Grille-pain", "Réfrigérateur", "Congélateur", "Sèche-cheveux", "Fer à repasser", "Parking dans la rue", "Détecteur de fumée", "Savon et shampoing", "Cintres et rangements", "Plaques de cuisson", "Ustensiles de cuisine", "Rideaux occultants", "Livres et jouets pour enfants", "Table à manger", "Étendoir à linge", "Jeux de société"], "checkIn": 17, "checkOut": 11, "lat": 46.3173253, "lng": 4.8179861, "mapx": 77.11, "mapy": 89.9, "type": "T3", "cleaningFee": 65, "deposit": 0, "markup": 1.1, "amk": 1.25, "minNights": 1, "currency": "EUR", "instant": 1, "cxl": 530460, "fees": [{"t": "Frais CB", "a": 2.62, "p": 1, "r": 1}, {"t": "Frais caution", "a": 2.0, "p": 0, "r": 1}], "np": 5, "reviewCount": 56, "reviews": [{"name": "Voyageur", "text": "Logement impeccable, fonctionnel et tres bien décoré ! Lits faits à l'arrivée, instructions claires. Petit plus pour les jeux et livres pour enfants qui ont fait des heureux ! Nous recommandons et retenons l'adresse pour une prochaine fois!", "rating": 10}, {"name": "Beatrice", "text": "Super logement. Il est bien équipé, bien agencé et très propre. Les 2 chambres ont leur salle de bien et tout est décoré avec goût Je recommande", "rating": 10}, {"name": "Charlotte", "text": "Très bel appartement , bien localisé. On s’est senti comme à la maison. Hôte très réactif et attentif à nos demandes. Je recommande totalement.", "rating": 10}, {"name": "Romain", "text": "Logement neuf et conforme à la description, prévoir une pastille de lave-vaisselle.", "rating": 10}, {"name": "Catherine", "text": "logement parfait même si nous n y avons passé qu une nuit", "rating": 10}, {"name": "Camille", "text": "Maison fonctionnelle et propre, certes sans beaucoup de charme et en périphérie du vente ville, mais très bien pour une étape sur la route. Bonne communication avec la conciergerie.", "rating": 8}]};
 const id = 475236;
 // Ancienne URL logement.html?id=… : on redirige vers la page statique /bien/{id}/
 // (meilleur SEO, données complètes inlinées). Les pages /bien/ ont __PREL, pas de query.
@@ -202,28 +204,21 @@ function feeCalc(base, clean, fees){
   const total = Math.round((sub + pct) * 100) / 100;
   return { inRent, lines, total };
 }
-let PHOTOS = [], lbIndex = 0;
+let PHOTOS = [], FULL = [], lbIndex = 0, guestsOk = false;
 
-const amenityIcon = a => {
-  const m = {
-    'Wifi':'M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M2 9a15 15 0 0 1 20 0M12 20h.01',
-    'Piscine':'M2 12h20M2 16c1.5 1 3 1 4 0s2.5-1 4 0 3 1 4 0 2.5-1 4 0M6 12V5a2 2 0 0 1 4 0M14 12V5a2 2 0 0 1 4 0',
-    'Jacuzzi':'M4 13a8 8 0 0 1 16 0M2 13h20v3a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4zM8 9V6M12 9V6M16 9V6',
-    'Sauna':'M12 2a7 7 0 0 0-7 7c0 3 2 5 2 8h10c0-3 2-5 2-8a7 7 0 0 0-7-7zM9 21h6',
-    'Parking gratuit':'M5 21V5a1 1 0 0 1 1-1h6a4 4 0 0 1 0 8H9M9 14V8',
-    'Parking':'M5 21V5a1 1 0 0 1 1-1h6a4 4 0 0 1 0 8H9M9 14V8',
-    'Cuisine équipée':'M8 3v6a2 2 0 0 0 4 0V3M10 9v12M16 3c-1.5 1.5-2 3.5-2 6s.5 4 2 4v8',
-    'Climatisation':'M3 9h18M3 15h18M8 4l-2 2 2 2M16 4l2 2-2 2M8 16l-2 2 2 2M16 16l2 2-2 2',
-    'Télévision':'M3 5h18v12H3zM8 21h8M12 17v4',
-    'Chauffage':'M9 21V10a3 3 0 0 1 6 0v11M5 21V8a7 7 0 0 1 14 0v13',
-    'Lave-linge':'M5 3h14v18H5zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM8 6h.01M11 6h.01',
-    'Jardin':'M12 22V12M12 12a4 4 0 0 0-4-4 4 4 0 0 0 4 8 4 4 0 0 0 4-8 4 4 0 0 0-4 4zM7 22h10',
-    'Terrasse':'M5 21V8l7-4 7 4v13M9 21v-7h6v7',
-    'Balcon':'M5 21V8l7-4 7 4v13M9 21v-7h6v7',
-    'Cheminée':'M5 21V4h14v17M9 21v-6a3 3 0 0 1 6 0v6',
-    'Barbecue':'M6 8h12l-1 6a5 5 0 0 1-10 0zM9 21l1-3M15 21l-1-3M10 5l1-2M14 5l1-2',
-  };
-  return m[a] || 'M20 6 9 17l-5-5';
+const AMEN = {
+  'Wifi':'wifi-high','Cuisine équipée':'cooking-pot','Parking gratuit':'car','Parking':'car','Parking dans la rue':'car',
+  'Lave-linge':'washing-machine','Sèche-linge':'washing-machine','Lave-vaisselle':'fork-knife','Climatisation':'snowflake',
+  'Chauffage':'thermometer-hot','Télévision':'television-simple','Jacuzzi':'bathtub','Piscine':'swimming-pool','Sauna':'thermometer-hot',
+  'Balcon':'sun','Jardin':'plant','Terrasse':'sun','Ascenseur':'elevator','Fer à repasser':'t-shirt','Sèche-cheveux':'hair-dryer',
+  'Cafetière':'coffee','Micro-ondes':'oven','Réfrigérateur':'snowflake','Four':'oven','Barbecue':'campfire','Cheminée':'fire',
+  'Salle de sport':'barbell','Animaux acceptés':'dog','Linge & nécessaire':'bed','Lit bébé':'baby-carriage','Entrée privée':'door',
+  'Séjours longue durée':'calendar-check','Arrivée autonome':'key','Coin bureau':'desk','Baignoire':'bathtub','Chaise haute':'baby-carriage',
+  'Vue dégagée':'mountains','Coffre ou boîte à clés':'key','Ustensiles de cuisine':'knife','Linge de maison':'bed','Bouilloire':'coffee','Grille-pain':'oven','Congélateur':'snowflake','Plaques de cuisson':'cooking-pot','Table à manger':'fork-knife',
+  'Jeux de société':'sparkle','Livres et jouets pour enfants':'baby-carriage','Baignoire bébé':'bathtub','Table à langer':'baby-carriage','Salon de jardin':'plant',
+  'Ventilateur':'wind','Rideaux occultants':'house-line','Logement de plain-pied':'house-line','Savon et shampoing':'shower','Cintres et rangements':'t-shirt',
+  'Étendoir à linge':'t-shirt','Borne de recharge':'car','Au bord de l\'eau':'drop','Au pied des pistes':'mountains','Laverie à proximité':'washing-machine',
+  'Détecteur de fumée':'shield-check','Dépôt de bagages possible':'key','Oreillers et couvertures en plus':'bed','Parking payant à proximité':'car','Parking payant sur place':'car'
 };
 
 const availP = fetch('/avail/' + id + '.json').then(r => r.ok ? r.json() : null).catch(() => null);
@@ -249,6 +244,7 @@ function upgradeBooking(p){
   trig.classList.remove('hidden');
   bindCalTrigger(p);
   prefillStay(p);
+  paintPrice(p);
   quote(p);
 }
 
@@ -272,92 +268,198 @@ function prefillStay(p){
 
 function render(p) {
   PHOTOS = (p.photos && p.photos.length) ? p.photos : [p.cover];
-  const c = document.getElementById('content');
-  const rating = p.rating ? `<span class="inline-flex items-center gap-1"><svg width="15" height="15" viewBox="0 0 24 24" fill="#E0AE2C"><path d="m12 2 3 6.9 7.5.6-5.7 4.9 1.8 7.3L12 17.8 5.4 21.7l1.8-7.3L1.5 9.5 9 8.9z"/></svg><b>${(+p.rating).toFixed(1).replace('.', ',')}/10</b></span> · ` : '';
-  const beds = p.bedrooms ? `${p.bedrooms} chambre${p.bedrooms>1?'s':''}` : 'Studio';
-  const gallery = `
-    <div class="grid grid-cols-4 grid-rows-2 gap-2 rounded-2xl overflow-hidden h-[300px] sm:h-[460px]">
-      <button class="gal-item col-span-4 sm:col-span-2 row-span-2 relative overflow-hidden" data-i="0"><img src="${PHOTOS[0]}" alt="${esc(p.name)}" fetchpriority="high" decoding="async" class="lb-img w-full h-full object-cover"></button>
-      ${[1,2,3,4].map(i => PHOTOS[i] ? `<button class="gal-item hidden sm:block relative overflow-hidden" data-i="${i}"><img src="${PHOTOS[i]}" alt="" loading="lazy" decoding="async" class="lb-img w-full h-full object-cover">${i===4 && PHOTOS.length>5 ? `<span class="absolute inset-0 bg-ink/45 flex items-center justify-center text-cream font-600">+${PHOTOS.length-5} photos</span>`:''}</button>` : '<span class="hidden sm:block bg-sand"></span>').join('')}
-    </div>`;
-  const amen = (p.amenities||[]).map(a => `
-    <div class="flex items-center gap-3 py-2.5">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5c4636" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${amenityIcon(a)}"/></svg>
-      <span class="text-ink/90">${esc(a)}</span>
-    </div>`).join('');
+  FULL = PHOTOS.map((u, i) => (p.full && p.full[i]) || u);
+  const c = document.getElementById('content'), np = PHOTOS.length;
+  const note = p.rating ? (+p.rating).toFixed(1).replace('.', ',') : '';
+  const star = shi('star', 17, 'rs-star').replace('<path', '<path stroke="currentColor" stroke-width="14"');
+  const pl = (n, w) => n + ' ' + w + (n > 1 ? 's' : '');
+  const h = t => t == null || t === '' ? '' : String(+t) + ' h';
+  const sub = [
+    p.rating ? `<span><svg width="17" height="17" viewBox="0 0 24 24" fill="#E0AE2C" aria-hidden="true"><path d="m12 2 3 6.9 7.5.6-5.7 4.9 1.8 7.3L12 17.8 5.4 21.7l1.8-7.3L1.5 9.5 9 8.9z"/></svg><b>${note}/10</b>${p.reviewCount ? `<button type="button" data-goto="avis">${p.reviewCount} avis</button>` : ''}</span>` : '<span><b>Nouveau logement</b></span>',
+    `<span>${shi('map-pin', 18)}${esc(p.city)}</span>`
+  ].join('');
+  const gal = PHOTOS.slice(0, 10).map((u, i) => `<button type="button" data-i="${i}" aria-label="Voir la photo ${i + 1} sur ${np}"><img src="${u}" alt="${i ? '' : esc(p.name)}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async"></button>`).join('');
+  const facts = [
+    ['users-three', p.guests, p.guests > 1 ? 'voyageurs' : 'voyageur'],
+    ['bed', p.bedrooms || 'Studio', p.bedrooms ? (p.bedrooms > 1 ? 'chambres' : 'chambre') : 'tout en un'],
+    ['bathtub', p.bathrooms || 1, (p.bathrooms || 1) > 1 ? 'salles de bain' : 'salle de bain'],
+    p.checkIn ? ['clock', 'Dès ' + h(p.checkIn), "heure d'arrivée"] : ['house-line', p.type || 'Logement', 'entier']
+  ].map(f => `<li>${shi(f[0], 28)}<b>${esc(f[1])}</b><span>${f[2]}</span></li>`).join('');
+  const am = p.amenities || [];
+  const amen = am.map(a => `<li>${shi(AMEN[a] || 'check-circle', 26)}${esc(a)}</li>`).join('');
+  const revs = (p.reviews || []).map(rv => {
+    const s5 = rv.rating ? Math.max(1, Math.min(5, Math.round(rv.rating / 2))) : 0;
+    return `<figure class="rs-rev">${s5 ? `<div class="rs-stars" role="img" aria-label="${s5} sur 5">${'★'.repeat(s5)}</div>` : ''}<blockquote>${esc(rv.text)}</blockquote><figcaption>${esc(rv.name || 'Voyageur')}</figcaption></figure>`;
+  }).join('');
+  const cx = CXL[p.cxl];
   c.innerHTML = `
-    <nav class="text-sm text-muted mb-4"><a href="/sejourner.html#locations" class="hover:text-bronze">Locations</a> <span class="mx-1">›</span> ${esc(p.city)} <span class="mx-1">›</span> <span class="text-ink">${esc(p.name)}</span></nav>
-    <h1 class="font-display text-4xl sm:text-5xl font-600 leading-tight">${esc(p.name)}</h1>
-    <p class="text-muted mt-2">${rating}${esc(p.city)}, Bourgogne · ${p.guests} voyageurs · ${beds} · ${p.bathrooms||1} salle${(p.bathrooms||1)>1?'s':''} de bain</p>
-    <div class="mt-6">${gallery}</div>
-    <div class="grid lg:grid-cols-3 gap-10 mt-10">
-      <div class="lg:col-span-2">
-        <div class="flex items-center gap-3 pb-6 border-b border-ecru/70">
-          <span class="w-11 h-11 rounded-full bg-ink text-cream flex items-center justify-center font-display font-700">SH</span>
-          <div><p class="font-600">Géré par SH Développement</p><p class="text-muted text-sm">Conciergerie · accueil 7j/7</p></div>
-        </div>
-        ${p.description ? `<div class="py-6 border-b border-ecru/70"><h2 class="font-display text-2xl font-600 mb-3">À propos de ce logement</h2><p class="text-ink/85 leading-relaxed whitespace-pre-line">${esc(p.description)}</p></div>` : ''}
-        ${(p.amenities&&p.amenities.length) ? `<div class="py-6 border-b border-ecru/70"><h2 class="font-display text-2xl font-600 mb-3">Ce que propose ce logement</h2><div class="grid sm:grid-cols-2 gap-x-8">${amen}</div></div>` : ''}
-        ${(p.reviews && p.reviews.length) ? `<div class="py-6 border-b border-ecru/70">
-          <div class="flex flex-wrap items-center gap-x-3 gap-y-1 mb-4">
-            <h2 class="font-display text-2xl font-600">Avis des voyageurs</h2>
-            ${p.rating ? `<span class="inline-flex items-center gap-1 text-sm text-ink"><svg width="15" height="15" viewBox="0 0 24 24" fill="#E0AE2C"><path d="m12 2 3 6.9 7.5.6-5.7 4.9 1.8 7.3L12 17.8 5.4 21.7l1.8-7.3L1.5 9.5 9 8.9z"/></svg><b>${(+p.rating).toFixed(1).replace('.', ',')}/10</b>${p.reviewCount ? ` · ${p.reviewCount} avis` : ''}</span>` : ''}
-          </div>
-          <div class="grid sm:grid-cols-2 gap-4">
-            ${p.reviews.map(rv => { const s5 = rv.rating ? Math.max(1, Math.min(5, Math.round(rv.rating/2))) : 0; return `<figure class="rounded-2xl border border-ecru bg-cream p-5">${s5 ? `<div class="text-gold text-sm mb-2" role="img" aria-label="${s5} sur 5">${'★'.repeat(s5)}<span class="text-ecru">${'★'.repeat(5-s5)}</span></div>` : ''}<blockquote class="text-ink/85 text-sm leading-relaxed">« ${esc(rv.text)} »</blockquote><figcaption class="text-bronze text-sm font-600 mt-3">${esc(rv.name)}</figcaption></figure>`; }).join('')}
-          </div>
-        </div>` : ''}
-        <div class="py-6">
-          <h2 class="font-display text-2xl font-600 mb-3">Où vous serez</h2>
-          <p class="text-muted mb-4">${esc(p.city)}, Saône-et-Loire (emplacement exact communiqué après réservation).</p>
-          <div id="map" class="w-full h-[340px] rounded-2xl overflow-hidden border border-ecru bg-sand"></div>
-        </div>
+    <nav class="rs-crumb" aria-label="Fil d'Ariane"><a href="/catalogue.html">Nos logements</a><span aria-hidden="true">/</span><a href="/catalogue.html?q=${encodeURIComponent(p.city || '')}">${esc(p.city)}</a></nav>
+    <div class="rs-titlebar">
+      <div><h1 class="rs-h1">${esc(p.name)}</h1><p class="rs-sub">${sub}</p></div>
+      <div class="rs-acts">
+        <button type="button" class="rs-act" id="act-share">${shi('share-network', 20)}<span>Partager</span></button>
+        <button type="button" class="rs-act" id="act-fav">${shi('heart', 20)}<span>Enregistrer</span></button>
       </div>
-      <aside class="lg:col-span-1">
-        <div id="bk-card" class="lg:sticky lg:top-24 rounded-2xl border border-ecru shadow-xl shadow-ink/10 p-6 bg-cream">
-          <p class="mb-1"><span class="text-muted text-sm">À partir de</span> ${(p.amk||1) > 1.05 ? `<s class="text-muted text-lg font-400">${eur(Math.round(p.price*p.amk))}</s>` : ''} <span class="font-display text-3xl font-700">${eur(p.price)}</span> <span class="text-muted">/ nuit</span></p>
-          ${(p.amk||1) > 1.05 ? `<p class="text-muted text-xs mb-1">${eur(Math.round(p.price*p.amk))} / nuit sur Airbnb : réservez ici au meilleur prix</p>` : ''}
-          <p class="text-bronze text-xs font-600 mb-1.5 flex items-center gap-1.5">
-            <svg class="shrink-0" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-            Réservation en direct, moins cher que sur Airbnb et Booking
-          </p>
-          <p class="text-bronze text-xs font-600 mb-4 flex items-start gap-1.5">
-            <svg class="shrink-0 mt-0.5" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-            <span>Linge de lit, draps de bain et ménage de fin de séjour inclus</span>
-          </p>
-          <div class="relative mb-2">
-            <button id="bk-dates" type="button" aria-haspopup="dialog" aria-expanded="false" class="w-full grid grid-cols-2 rounded-xl border border-ecru overflow-hidden text-left hover:border-bronze">
-              <span class="px-3 py-2.5"><span class="block text-[10px] font-700 uppercase tracking-wide text-bronze">Arrivée</span><span id="bk-in" class="text-sm text-ink">Choisir</span></span>
-              <span class="px-3 py-2.5 border-l border-ecru"><span class="block text-[10px] font-700 uppercase tracking-wide text-bronze">Départ</span><span id="bk-out" class="text-sm text-ink">Choisir</span></span>
-            </button>
-            <!-- Calendrier en surcouche : il n'allonge plus la carte, le bouton Réserver reste visible -->
-            <div id="bk-cal" role="dialog" aria-label="Calendrier des disponibilités" class="hidden absolute left-0 right-0 top-full mt-1.5 z-20 rounded-xl border border-ecru p-3 bg-cream shadow-2xl shadow-ink/25"></div>
+    </div>
+    <div class="rs-galwrap">
+      <div class="rs-gal n${Math.min(np, 5)}" id="gal">${gal}</div>
+      <span class="rs-galcount" id="galcount">1 / ${np}</span>
+      ${np > 1 ? `<button type="button" class="rs-galall" id="galall">${shi('images', 21)}Voir les ${np} photos</button>` : ''}
+    </div>
+    <div class="rs-cols">
+      <div>
+        <section class="rs-sec"><ul class="rs-facts">${facts}</ul></section>
+        <section class="rs-sec">
+          <ul class="rs-perks">
+            <li>${shi('tag', 28)}<div><b>Le meilleur prix, en direct</b><span>Moins cher que sur Airbnb et Booking, avec une confirmation immédiate.</span></div></li>
+            <li>${shi('sparkle', 28)}<div><b>Tout est prêt à votre arrivée</b><span>Linge de maison fourni, ménage de fin de séjour fait par notre équipe.</span></div></li>
+            <li>${shi('hand-waving', 28)}<div><b>Une équipe sur place</b><span>Notre conciergerie est à Chalon-sur-Saône et vous répond 7j/7 au 06 59 32 77 10.</span></div></li>
+          </ul>
+        </section>
+        ${p.description ? `<section class="rs-sec"><h2 class="rs-h2">Le logement</h2><div class="rs-desc" id="desc">${formatDesc(p.description)}</div></section>` : ''}
+        ${am.length ? `<section class="rs-sec"><h2 class="rs-h2">Les équipements</h2><ul class="rs-amen" id="amen">${amen}</ul>${am.length > 10 ? `<button type="button" class="rs-btn rs-btn-line" id="amen-all">Voir les ${am.length} équipements</button>` : ''}</section>` : ''}
+        ${revs ? `<section class="rs-sec" id="avis"><h2 class="rs-h2">Les avis des voyageurs</h2>${p.rating ? `<div class="rs-score"><span class="rs-big">${note}<small>/10</small></span><div><b>${+p.rating >= 9.5 ? 'Exceptionnel' : +p.rating >= 9 ? 'Superbe' : +p.rating >= 8 ? 'Très bien' : 'Bien'}</b>${p.reviewCount ? `<span>${p.reviewCount} avis de voyageurs</span>` : ''}</div></div>` : ''}<div class="rs-revs">${revs}</div></section>` : ''}
+        <section class="rs-sec"><h2 class="rs-h2">Où vous serez</h2><p class="rs-lead">${esc(p.city)}. L'adresse exacte vous est donnée après la réservation.</p><div id="map" class="rs-map"></div></section>
+        <section class="rs-sec"><h2 class="rs-h2">Bon à savoir</h2>
+          <div class="rs-know">
+            <div>${shi('clock', 28)}<b>Arrivée et départ</b><p>${p.checkIn ? `Arrivée à partir de ${h(p.checkIn)}.` : ''} ${p.checkOut ? `Départ avant ${h(p.checkOut)}.` : ''}${!p.checkIn && !p.checkOut ? 'Les horaires vous sont confirmés avec la réservation.' : ''}</p></div>
+            <div>${shi('calendar-check', 28)}<b>Annulation</b><p>${cx ? `Gratuite jusqu'à ${cx[0]} jours avant l'arrivée, puis remboursée à 50 % jusqu'à ${cx[1]} jours avant.` : 'Les conditions sont indiquées avant le paiement.'}</p></div>
+            <div>${shi('shield-check', 28)}<b>Paiement</b><p>Par carte bancaire, sur une page sécurisée. Votre réservation est confirmée aussitôt.</p></div>
           </div>
-          <label class="block rounded-xl border border-ecru px-3 py-2 mb-3"><span class="block text-[10px] font-700 uppercase tracking-wide text-bronze">Voyageurs</span><input id="bk-guests" type="number" min="1" max="${p.guests}" value="2" class="w-full bg-transparent text-base text-ink outline-none"></label>
-          <div id="bk-quote" class="hidden text-sm text-ink/85 mb-3 space-y-1.5"></div>
-          <button id="bk-go" class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-gold text-ink py-3.5 font-700 hover:bg-bronze hover:text-cream cursor-pointer">Vérifier les dates</button>
-          <p id="bk-note" class="text-muted text-xs text-center mt-3">Paiement sécurisé par carte, confirmation immédiate · <a href="/cgv.html" class="underline underline-offset-2 hover:text-bronze">${cxlText(p)}</a>.</p>
-          <p class="text-center mt-2"><button type="button" id="bk-ask" class="text-xs text-bronze underline underline-offset-2 hover:text-ink cursor-pointer">Une question avant de réserver ? Écrivez-nous</button></p>
-          <div id="bk-msg" aria-live="polite" class="hidden text-center text-sm text-bronze mt-2"></div>
+        </section>
+      </div>
+      <aside>
+        <div id="bk-card" class="rs-card">
+          <p class="rs-price" id="bk-price"></p>
+          <p class="rs-save">${shi('tag', 18)}Moins cher que sur Airbnb et Booking</p>
+          <div class="rs-dates">
+            <button id="bk-dates" type="button" aria-haspopup="dialog" aria-expanded="false" class="rs-field rs-2">
+              <span class="rs-cell"><small>Arrivée</small><span id="bk-in" class="rs-v">Choisir</span></span>
+              <span class="rs-cell"><small>Départ</small><span id="bk-out" class="rs-v">Choisir</span></span>
+            </button>
+            <div id="bk-cal" role="dialog" aria-label="Calendrier des disponibilités" class="rs-cal hidden"></div>
+          </div>
+          <div data-guestpicker data-max="${p.guests || 16}" data-min="1" id="bk-gp">
+            <button type="button" data-gp-trigger class="rs-field"><span class="rs-cell"><small>Voyageurs</small><span class="rs-v" data-gp-disp></span></span></button>
+            <input type="hidden" id="bk-guests" data-gp-guests value="${Math.min(2, p.guests || 2)}">
+            <input type="hidden" id="bk-ages" data-gp-ages value="">
+          </div>
+          <button id="bk-go" type="button" class="rs-btn rs-btn-gold rs-go">Voir les disponibilités</button>
+          <div id="bk-msg" aria-live="polite" class="rs-msg hidden"></div>
+          <div id="bk-quote" class="rs-quote hidden"></div>
+          <p id="bk-note" class="rs-fine">Paiement sécurisé par carte.<br><a href="/cgv.html">${cx ? `Annulation gratuite jusqu'à ${cx[0]} jours avant` : `Conditions d'annulation`}</a></p>
+          <button type="button" id="bk-ask" class="rs-ask">Une question ? Écrivez-nous</button>
         </div>
       </aside>
     </div>
-    <!-- Barre mobile fixe : sur téléphone la carte est en bas de page, prix + Réserver restent visibles -->
-    <div id="bk-bar" class="lg:hidden fixed inset-x-0 bottom-0 z-40 bg-cream/95 backdrop-blur border-t border-ecru px-5 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] flex items-center justify-between gap-4">
-      <div class="min-w-0">
-        <p id="bkbar-price" class="font-700 text-ink leading-tight"></p>
-        <p id="bkbar-sub" class="text-muted text-xs truncate"></p>
-      </div>
-      <button id="bkbar-go" type="button" class="shrink-0 rounded-full bg-gold text-ink px-6 py-3 font-700 cursor-pointer hover:bg-bronze hover:text-cream">Réserver</button>
+    <section class="rs-sec" id="similaires" hidden><h2 class="rs-h2">Vous aimerez aussi</h2><div class="rs-grid rs-4" id="sim-grid"></div></section>
+    <div id="bk-bar" class="rs-bar">
+      <div><p id="bkbar-price"></p><p id="bkbar-sub"></p></div>
+      <button id="bkbar-go" type="button" class="rs-btn rs-btn-gold">Réserver</button>
     </div>`;
   c.classList.remove('hidden');
+  window.shGuestsInit(c);
 
-  // galerie → lightbox
-  c.querySelectorAll('.gal-item').forEach(b => b.addEventListener('click', () => openLb(+b.dataset.i)));
-  // Module de réservation directe : calendrier (dispos réelles) + prix + checkout Hostaway
+  // Galerie : balayage sur téléphone, visite plein écran au clic
+  const gEl = document.getElementById('gal'), gc = document.getElementById('galcount');
+  gEl.addEventListener('scroll', () => { gc.textContent = (Math.round(gEl.scrollLeft / gEl.clientWidth) + 1) + ' / ' + np; }, { passive: true });
+  gEl.querySelectorAll('button').forEach(b => b.addEventListener('click', () => np > 1 ? openTour(p, +b.dataset.i) : openLb(0)));
+  const ga = document.getElementById('galall'); if (ga) ga.addEventListener('click', () => openTour(p, 0));
+  gc.parentNode.addEventListener('click', () => {});
+
+  // Description longue repliée
+  const de = document.getElementById('desc');
+  if (de && de.scrollHeight > 400) {
+    de.classList.add('is-cut');
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'rs-link'; b.textContent = 'Lire la suite';
+    b.addEventListener('click', () => { const cut = de.classList.toggle('is-cut'); b.textContent = cut ? 'Lire la suite' : 'Réduire'; if (cut) window.scrollTo(0, de.getBoundingClientRect().top + scrollY - 140); });
+    de.after(b);
+  }
+  const aa = document.getElementById('amen-all');
+  if (aa) aa.addEventListener('click', () => { document.getElementById('amen').classList.add('is-all'); aa.remove(); });
+  c.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click', () => { const t = document.getElementById(b.dataset.goto); if (t) window.scrollTo({ top: t.getBoundingClientRect().top + scrollY - 90, behavior: 'smooth' }); }));
+
+  // Enregistrer / partager
+  const FAV = new Set(JSON.parse(localStorage.getItem('sh_fav') || '[]')), fb = document.getElementById('act-fav');
+  const paintFav = () => { fb.classList.toggle('is-on', FAV.has(p.id)); fb.querySelector('span').textContent = FAV.has(p.id) ? 'Enregistré' : 'Enregistrer'; };
+  fb.addEventListener('click', () => { FAV.has(p.id) ? FAV.delete(p.id) : FAV.add(p.id); localStorage.setItem('sh_fav', JSON.stringify([...FAV])); paintFav(); }); paintFav();
+  const sb = document.getElementById('act-share');
+  sb.addEventListener('click', async () => {
+    const url = location.origin + location.pathname;
+    try { if (navigator.share) return await navigator.share({ title: p.name, url }); await navigator.clipboard.writeText(url); sb.querySelector('span').textContent = 'Lien copié'; setTimeout(() => sb.querySelector('span').textContent = 'Partager', 2000); } catch (e) {}
+  });
+
   initBooking(p);
   loadMap(p); // carte chargée à la demande (au scroll)
+  loadSimilar(p);
   document.title = p.name + ' | SH Développement';
+}
+
+/* Texte de l'annonce → paragraphes, intertitres et listes */
+function formatDesc(t){
+  const lines = String(t).split('\n').map(x => x.trim()).filter(x => x && !/^copyright/i.test(x) && !/tous droits réservés/i.test(x));
+  let out = '', ul = false;
+  for (const l of lines) {
+    const m = l.match(/^(?:[-–—•·→▪►✓✔*]|\d+[.)])\s*(.+)$/);
+    if (m) { if (!ul) { out += '<ul>'; ul = true; } out += '<li>' + esc(m[1]) + '</li>'; continue; }
+    if (ul) { out += '</ul>'; ul = false; }
+    if (l.length < 80 && /[:：]$/.test(l)) out += '<h3>' + esc(l.replace(/\s*[:：]$/, '')) + '</h3>';
+    else out += '<p>' + esc(l) + '</p>';
+  }
+  return out + (ul ? '</ul>' : '');
+}
+
+/* Toutes les photos, plein écran */
+function openTour(p, i){
+  const t = document.getElementById('tour'), g = document.getElementById('tour-g');
+  if (!g.childElementCount) {
+    g.innerHTML = PHOTOS.map((u, k) => `<button type="button" data-k="${k}" aria-label="Agrandir la photo ${k + 1}"><img src="${PHOTOS[k]}" alt="" loading="lazy" decoding="async"></button>`).join('');
+    g.addEventListener('click', e => { const b = e.target.closest('button'); if (b) openLb(+b.dataset.k); });
+  }
+  document.getElementById('tour-t').textContent = p.name;
+  t.classList.remove('hidden'); document.documentElement.style.overflow = 'hidden';
+  const b = g.children[i]; t.scrollTop = b && i ? b.offsetTop - 80 : 0;
+  document.getElementById('tour-x').focus({ preventScroll: true });
+}
+function closeTour(){ document.getElementById('tour').classList.add('hidden'); document.documentElement.style.overflow = ''; }
+
+/* Logements proches en ville et en taille */
+function loadSimilar(p){
+  const box = document.getElementById('similaires');
+  const go = () => fetch('/catalogue.json').then(r => r.ok ? r.json() : null).then(d => {
+    if (!d) return;
+    const l = (d.listings || []).filter(x => x.id !== p.id && x.cover)
+      .map(x => [x, (x.city === p.city ? 0 : 6) + Math.abs((x.guests || 0) - (p.guests || 0)) + Math.abs((x.price || 0) - (p.price || 0)) / 60 - (x.rating || 8) / 3])
+      .sort((a, b) => a[1] - b[1]).slice(0, 4).map(x => x[0]);
+    if (!l.length) return;
+    const qs = stayQS();
+    document.getElementById('sim-grid').innerHTML = l.map(x => `<a class="rs-item" href="/bien/${x.id}/${qs}"><div class="rs-ph"><img src="${x.cover}" alt="${esc(x.name)}" loading="lazy" decoding="async"></div><div class="rs-cap"><div class="rs-r1"><p class="rs-nm">${esc(x.name)}</p>${x.rating ? `<span class="rs-rt"><svg width="14" height="14" viewBox="0 0 24 24" fill="#E0AE2C" aria-hidden="true"><path d="m12 2 3 6.9 7.5.6-5.7 4.9 1.8 7.3L12 17.8 5.4 21.7l1.8-7.3L1.5 9.5 9 8.9z"/></svg>${(+x.rating).toFixed(1).replace('.', ',')}</span>` : ''}</div><p class="rs-mt">${esc(x.city)} · ${x.guests} voyageurs · ${x.bedrooms ? x.bedrooms + ' ch.' : 'Studio'}</p></div></a>`).join('');
+    box.hidden = false;
+  }).catch(() => {});
+  if ('IntersectionObserver' in window) { box.hidden = false; const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { io.disconnect(); go(); } }, { rootMargin: '900px' }); io.observe(box); }
+  else go();
+}
+function stayQS(){
+  const q = new URLSearchParams(), g = document.getElementById('bk-guests'), a = document.getElementById('bk-ages');
+  if (selIn && selOut) { q.set('in', selIn); q.set('out', selOut); }
+  if (g && g.value) q.set('guests', g.value);
+  if (a && a.value) q.set('ages', a.value);
+  const s = q.toString(); return s ? '?' + s : '';
+}
+const gp = () => { const e = document.getElementById('bk-gp'); return e && e.__gp; };
+
+/* Prix « dès » : la nuit libre la moins chère des 4 prochains mois, frais par carte compris */
+function paintPrice(p){
+  const el = document.getElementById('bk-price'); if (!el) return;
+  const f = fromPrice(p), strike = Math.round(f.air) > f.p * 1.05;
+  el.innerHTML = `<span>Dès</span>${strike ? `<s title="Prix sur Airbnb">${eur(f.air)}</s>` : ''}<b class="rs-n">${eur(f.p)}</b><span>la nuit</span>`;
+}
+function fromPrice(p){
+  const days = (AVAIL && AVAIL.days) || {}, lim = ymd(new Date(Date.now() + 120 * 86400000)), td = ymd(new Date());
+  let min = 0; for (const d in days) if (d >= td && d < lim && days[d] > 0 && (!min || days[d] < min)) min = days[d];
+  if (!min) return { p: p.price, air: p.price * (p.amk || 1) };
+  const pct = ((AVAIL.fees || []).filter(x => x.p && x.r).reduce((s, x) => s + x.a, 0)) / 100;
+  return { p: Math.round(min * (AVAIL.markup || 1) * (1 + pct)), air: Math.round(min * (p.amk || 1)) };
 }
 
 /* ===== Réservation directe : calendrier + prix + checkout ===== */
@@ -371,10 +473,13 @@ const addDay = d => new Date(d.getTime()+86400000);
 /* Le calendrier est une surcouche (popover) : ouvrir/fermer ne change pas la
    hauteur de la carte, donc le bouton « Réserver en direct » reste toujours visible. */
 let calTimer = null;
+const isSheet = () => window.matchMedia('(max-width:1023px)').matches;
 function openCal(p){
   const el = document.getElementById('bk-cal');
   if (!el || !calMonth) return; // pas de calendrier pré-chargé → rien à ouvrir
+  if (gp()) gp().close();
   el.classList.remove('hidden');
+  if (isSheet()) { document.getElementById('bk-veil').classList.add('is-on'); document.documentElement.style.overflow = 'hidden'; }
   const trig = document.getElementById('bk-dates');
   if (trig) trig.setAttribute('aria-expanded', 'true');
   renderCal(p);
@@ -383,11 +488,12 @@ function closeCal(){
   const el = document.getElementById('bk-cal');
   if (!el || el.classList.contains('hidden')) return;
   el.classList.add('hidden');
+  document.getElementById('bk-veil').classList.remove('is-on'); document.documentElement.style.overflow = '';
   const trig = document.getElementById('bk-dates');
   if (trig){
     trig.setAttribute('aria-expanded', 'false');
     // Rend le focus au déclencheur si le clavier était dans le calendrier (détruit au re-rendu)
-    if (document.activeElement === document.body || el.contains(document.activeElement)) trig.focus();
+    if (!isSheet() && (document.activeElement === document.body || el.contains(document.activeElement))) trig.focus({ preventScroll: true });
   }
 }
 function bindCalTrigger(p){
@@ -412,9 +518,16 @@ function initBooking(p){
     calMonth = new Date(fd.getFullYear(), fd.getMonth(), 1);
     bindCalTrigger(p);
   }
-  const gq = parseInt(new URLSearchParams(location.search).get('guests'), 10);
-  if (gq > 0 && gq <= (p.guests || 99)) document.getElementById('bk-guests').value = gq;
-  document.getElementById('bk-guests').addEventListener('input', () => quote(p));
+  // Voyageurs reçus du catalogue (?guests=4&ages=6-10)
+  const qs0 = new URLSearchParams(location.search), gq = parseInt(qs0.get('guests'), 10);
+  const gIn = document.getElementById('bk-guests'), aIn = document.getElementById('bk-ages');
+  if (gq > 0) {
+    aIn.value = /^[\dx]{1,2}(-[\dx]{1,2})*$/.test(qs0.get('ages') || '') ? qs0.get('ages') : '';
+    gIn.value = Math.min(gq, p.guests || gq);
+    gIn.dispatchEvent(new Event('change', { bubbles: true }));
+    guestsOk = true;
+  }
+  [gIn, aIn].forEach(e => e.addEventListener('change', () => { guestsOk = true; quote(p); }));
   document.getElementById('bk-go').addEventListener('click', () => checkout(p));
   const ask = document.getElementById('bk-ask'); if (ask) ask.addEventListener('click', () => openBooking(p));
 
@@ -423,10 +536,10 @@ function initBooking(p){
   if (bar && card){
     document.body.classList.add('bkbar-on');
     document.getElementById('bkbar-go').addEventListener('click', () => {
-      if (selIn && selOut) return checkout(p);
+      if (selIn && selOut) return checkout(p, true);
+      if (Object.keys((AVAIL && AVAIL.days) || {}).length) return openCal(p);
       // Défilement instantané : le smooth est ignoré par certains navigateurs embarqués
       window.scrollTo(0, card.getBoundingClientRect().top + window.scrollY - 76);
-      if (Object.keys((AVAIL && AVAIL.days) || {}).length) openCal(p);
     });
     if ('IntersectionObserver' in window){
       new IntersectionObserver(es => {
@@ -436,6 +549,7 @@ function initBooking(p){
       }, { rootMargin: '0px 0px -60px 0px' }).observe(card);
     }
   }
+  paintPrice(p);
   quote(p);
 }
 
@@ -444,63 +558,80 @@ document.addEventListener('click', e => {
   const el = document.getElementById('bk-cal');
   if (!el || el.classList.contains('hidden')) return;
   // Un clic sur un jour reconstruit le calendrier : la cellule cliquée est alors
-  // détachée du DOM au moment où l'événement remonte — ce n'est pas un clic extérieur.
+  // détachée du DOM au moment où l'événement remonte : ce n'est pas un clic extérieur.
   if (!(e.target instanceof Node) || !document.contains(e.target)) return;
   if (e.target.closest && e.target.closest('#bk-cal,#bk-dates,#bk-bar,#bk-go')) return;
   closeCal();
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeCal(); });
+document.getElementById('bk-veil').addEventListener('click', closeCal);
 
 function rangeOk(days, a, b){ let d = parseD(a); while (ymd(d) < b){ if (!(ymd(d) in days)) return false; d = addDay(d); } return true; }
 
-function renderCal(p){
-  const days = (AVAIL && AVAIL.days) || {}, ms = (AVAIL && AVAIL.minStay) || {};
-  const cal = document.getElementById('bk-cal');
-  const y = calMonth.getFullYear(), m = calMonth.getMonth();
+/* Un jour déjà pris peut servir de date de départ : seules les nuits d'avant doivent être libres */
+function canOut(ds){
+  const days = (AVAIL && AVAIL.days) || {};
+  return !!(selIn && !selOut && ds > selIn && rangeOk(days, selIn, ds));
+}
+function monthHTML(y, m){
+  const days = (AVAIL && AVAIL.days) || {}, today = ymd(new Date());
   const startDow = (new Date(y, m, 1).getDay()+6)%7, nDays = new Date(y, m+1, 0).getDate();
-  const today = ymd(new Date());
-  let cells = '';
-  for (let i=0;i<startDow;i++) cells += '<span></span>';
-  for (let d=1; d<=nDays; d++){
+  let cells = '<span></span>'.repeat(startDow);
+  for (let d = 1; d <= nDays; d++){
     const ds = `${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
-    const avail = (ds in days) && ds >= today;
-    const isEnd = ds===selIn || ds===selOut, inR = selIn && selOut && ds>selIn && ds<selOut;
-    let cls = 'h-9 flex items-center justify-center text-sm rounded-lg ';
-    cls += isEnd ? 'bg-ink text-cream font-700' : inR ? 'bg-gold/25 text-ink' : avail ? 'text-ink hover:bg-sand cursor-pointer' : 'text-muted/40 line-through cursor-not-allowed';
-    cells += `<button type="button" data-d="${ds}" aria-label="${d} ${FR_MONTHS[m]} ${y}" aria-pressed="${(isEnd||inR)?'true':'false'}" ${avail?'':'disabled'} class="${cls}">${d}</button>`;
+    const ok = ((ds in days) && ds >= today) || canOut(ds);
+    const a = ds === selIn, b = ds === selOut, inR = selIn && selOut && ds > selIn && ds < selOut;
+    cells += `<button type="button" data-d="${ds}" aria-label="${d} ${FR_MONTHS[m]} ${y}" aria-pressed="${(a||b||inR)?'true':'false'}" ${ok?'':'disabled'} class="rs-day${a?' is-a':''}${a&&!selOut?' is-solo':''}${b?' is-b':''}${inR?' in-r':''}"><i>${d}</i></button>`;
   }
+  return `<div class="rs-month"><h3>${FR_MONTHS[m]} ${y}</h3><div class="rs-dow" aria-hidden="true">${FR_DOW.map(x=>`<span>${x}</span>`).join('')}</div><div class="rs-days">${cells}</div></div>`;
+}
+function renderCal(p){
+  const ms = (AVAIL && AVAIL.minStay) || {};
+  const cal = document.getElementById('bk-cal');
+  const y = calMonth.getFullYear(), m = calMonth.getMonth(), now = new Date();
+  const n2 = new Date(y, m+1, 1), first = y < now.getFullYear() || (y === now.getFullYear() && m <= now.getMonth());
+  const need = Math.max((AVAIL && AVAIL.minNights) || 1, (selIn && ms[selIn]) || 0, 1);
+  const head = !selIn ? "Choisissez la date d'arrivée" : !selOut ? 'Choisissez la date de départ' : nights(selIn, selOut) + ' nuit' + (nights(selIn, selOut) > 1 ? 's' : '');
+  setTimeout(() => { calMsg = ''; }, 0);
   // Le re-rendu détruit l'élément focalisé : on retient où était le clavier pour l'y remettre
   const af = document.activeElement;
   const afDay = (af && af.dataset && af.dataset.d) || null;
   const afNav = (af && (af.id === 'cal-prev' || af.id === 'cal-next')) ? af.id : null;
   cal.innerHTML = `
-    <div class="flex items-center justify-between mb-2">
-      <button type="button" id="cal-prev" class="w-8 h-8 rounded-lg hover:bg-sand text-bronze" aria-label="Mois précédent">‹</button>
-      <span class="font-600 text-ink capitalize">${FR_MONTHS[m]} ${y}</span>
-      <button type="button" id="cal-next" class="w-8 h-8 rounded-lg hover:bg-sand text-bronze" aria-label="Mois suivant">›</button>
+    <div class="rs-cal-h">
+      <button type="button" id="cal-prev" class="rs-cal-nav" aria-label="Mois précédent" ${first ? 'disabled' : ''}>${shi('caret-left', 18)}</button>
+      <p${calMsg ? ' class="rs-warn" role="alert"' : ''}>${calMsg || head}</p>
+      <button type="button" id="cal-next" class="rs-cal-nav" aria-label="Mois suivant">${shi('caret-right', 18)}</button>
     </div>
-    <div class="grid grid-cols-7 text-[11px] text-muted mb-1">${FR_DOW.map(x=>`<span class="h-6 flex items-center justify-center">${x}</span>`).join('')}</div>
-    <div class="grid grid-cols-7 gap-0.5">${cells}</div>`;
+    <div class="rs-months">${monthHTML(y, m)}${monthHTML(n2.getFullYear(), n2.getMonth())}</div>
+    <div class="rs-cal-f"><button type="button" id="cal-clear" class="rs-link" ${selIn ? '' : 'style="visibility:hidden"'}>Effacer les dates</button><span style="font-size:14px;color:#6B605C">${need > 1 ? 'Séjour minimum : ' + need + ' nuits' : ''}</span></div>`;
   cal.querySelector('#cal-prev').addEventListener('click', ()=>{ calMonth = new Date(y, m-1, 1); renderCal(p); });
   cal.querySelector('#cal-next').addEventListener('click', ()=>{ calMonth = new Date(y, m+1, 1); renderCal(p); });
+  cal.querySelector('#cal-clear').addEventListener('click', ()=>{ selIn = selOut = null; paintDates(); renderCal(p); quote(p); });
   cal.querySelectorAll('button[data-d]').forEach(b => b.addEventListener('click', ()=> pick(p, b.dataset.d)));
-  if (afDay){ const nb = cal.querySelector(`button[data-d="${afDay}"]`); if (nb) nb.focus(); }
-  else if (afNav){ const nb = cal.querySelector('#' + afNav); if (nb) nb.focus(); }
+  if (afDay){ const nb = cal.querySelector(`button[data-d="${afDay}"]`); if (nb) nb.focus({ preventScroll: true }); }
+  else if (afNav){ const nb = cal.querySelector('#' + afNav); if (nb) nb.focus({ preventScroll: true }); }
+}
+function paintDates(){
+  const fmt = x => x ? parseD(x).toLocaleDateString('fr-FR',{day:'numeric',month:'short'}) : 'Choisir';
+  document.getElementById('bk-in').textContent = fmt(selIn);
+  document.getElementById('bk-out').textContent = fmt(selOut);
 }
 
+let calMsg = ''; // message affiché en tête du calendrier (séjour minimum, nuits déjà prises)
 function pick(p, ds){
   const days = (AVAIL && AVAIL.days) || {}, ms = (AVAIL && AVAIL.minStay) || {};
   const minN = Math.max((AVAIL && AVAIL.minNights) || 1, 1);
   if (!selIn || selOut || ds <= selIn){ selIn = ds; selOut = null; }
   else {
     const need = Math.max(minN, ms[selIn] || 0);
-    if (nights(selIn, ds) < need){ flash(`Séjour minimum : ${need} nuit${need>1?'s':''}.`); selIn = ds; selOut = null; }
-    else if (!rangeOk(days, selIn, ds)){ flash('Certaines nuits de cette période sont déjà réservées.'); selIn = ds; selOut = null; }
+    if (nights(selIn, ds) < need){ calMsg = `Séjour minimum : ${need} nuit${need>1?'s':''}`; selIn = ds; selOut = null; }
+    else if (!rangeOk(days, selIn, ds)){ calMsg = 'Certaines nuits sont déjà réservées'; selIn = ds; selOut = null; }
     else selOut = ds;
   }
-  const fmt = s => s ? parseD(s).toLocaleDateString('fr-FR',{day:'numeric',month:'short'}) : 'Choisir';
-  document.getElementById('bk-in').textContent = fmt(selIn);
-  document.getElementById('bk-out').textContent = fmt(selOut);
+  // une date d'arrivée doit être une nuit libre (un jour pris ne sert que de départ)
+  if (selIn && !selOut && !(selIn in days)) selIn = null;
+  paintDates();
   renderCal(p); quote(p);
   // Séjour complet choisi → on referme le calendrier : total et bouton immédiatement visibles.
   // Timer annulable : un nouveau clic pendant les 250 ms relance une sélection sans fermeture parasite.
@@ -512,7 +643,8 @@ function quote(p){
   const days = (AVAIL && AVAIL.days) || {};
   const q = document.getElementById('bk-quote'), go = document.getElementById('bk-go');
   const label = payOnEngine() ? 'Réserver et payer' : 'Réserver en direct';
-  if (!selIn || !selOut){ q.classList.add('hidden'); LASTQ = null; go.textContent = (selIn ? 'Choisir la date de départ' : label); updateBar(p); return; }
+  const hasCal = Object.keys(days).length > 0;
+  if (!selIn || !selOut){ q.classList.add('hidden'); LASTQ = null; go.textContent = !hasCal ? label : selIn ? 'Choisir la date de départ' : 'Voir les disponibilités'; updateBar(p); return; }
   const markup = (AVAIL && AVAIL.markup) || 1, clean = (AVAIL && AVAIL.cleaningFee) || 0, deposit = (AVAIL && AVAIL.deposit) || 0;
   let base = 0, d = parseD(selIn);
   while (ymd(d) < selOut){ base += days[ymd(d)] || 0; d = addDay(d); }
@@ -521,12 +653,12 @@ function quote(p){
   const airbnbTotal = Math.round(base*(p.amk||1)) + clean, saving = airbnbTotal - total;
   LASTQ = { nights: n, accommodation, clean, total, deposit };
   q.innerHTML = `
-    <div class="flex justify-between"><span>${eur2((accommodation + fc.inRent)/n)} / nuit</span><span>${n} nuit${n>1?'s':''}</span></div>
-    ${clean ? `<div class="flex justify-between"><span>Ménage de fin de séjour</span><span>${eur(clean)}</span></div>` : ''}
-    ${fc.lines.map(l => `<div class="flex justify-between"><span>${l.t}</span><span>${eur2(l.v)}</span></div>`).join('')}
-    <div class="flex justify-between font-700 text-ink border-t border-ecru pt-1.5 mt-1.5"><span>Total</span><span>${saving > total*0.05 ? `<s class="text-muted font-400 mr-1">${eur(airbnbTotal)}</s>` : ''}${eur2(total)}</span></div>
-    ${saving > total*0.05 ? `<div class="flex justify-between text-xs text-bronze font-600"><span>Économie vs Airbnb</span><span>−${eur(saving)}</span></div>` : ''}
-    ${deposit?`<div class="flex justify-between text-xs text-muted"><span>Caution (récupérable)</span><span>${eur(deposit)}</span></div>`:''}`;
+    <div class="rs-l"><span>${eur2((accommodation + fc.inRent)/n)} × ${n} nuit${n>1?'s':''}</span><span>${eur2(accommodation + fc.inRent)}</span></div>
+    ${clean ? `<div class="rs-l"><span>Ménage de fin de séjour</span><span>${eur(clean)}</span></div>` : ''}
+    ${fc.lines.map(l => `<div class="rs-l"><span>${l.t}</span><span>${eur2(l.v)}</span></div>`).join('')}
+    <div class="rs-t"><span>Total</span><span>${saving > total*0.05 ? `<s title="Prix sur Airbnb">${eur(airbnbTotal)}</s>` : ''}${eur2(total)}</span></div>
+    ${saving > total*0.05 ? `<div class="rs-eco">${shi('tag', 18)}Vous économisez ${eur(saving)} par rapport à Airbnb</div>` : ''}
+    ${deposit?`<div class="rs-l"><span>Caution (récupérable)</span><span>${eur(deposit)}</span></div>`:''}`;
   q.classList.remove('hidden');
   go.textContent = label;
   updateBar(p);
@@ -541,19 +673,24 @@ function updateBar(p){
     bp.textContent = eur2(LASTQ.total) + ' total';
     bs.textContent = `${LASTQ.nights} nuit${LASTQ.nights>1?'s':''} · ${fmt(selIn)} → ${fmt(selOut)}`;
   } else {
-    bp.textContent = 'À partir de ' + eur(p.price) + ' / nuit';
-    bs.textContent = 'En direct, moins cher que sur les plateformes';
+    bp.textContent = 'Dès ' + eur(fromPrice(p).p) + ' la nuit';
+    bs.textContent = 'Moins cher que sur Airbnb';
   }
 }
 
 function flash(msg){ const e = document.getElementById('bk-msg'); e.textContent = msg; e.classList.remove('hidden'); setTimeout(()=>e.classList.add('hidden'), 4000); }
 
-function checkout(p){
+function checkout(p, fromBar){
   if (!selIn || !selOut){
     // Pas de calendrier pré-chargé (dispos absentes) → demande simple, sans cul-de-sac
     if (!Object.keys((AVAIL && AVAIL.days) || {}).length) return openBooking(p);
-    openCal(p); flash('Choisissez vos dates de séjour.'); return;
+    openCal(p); return;
   }
+  const g = gp();
+  // L'âge de chaque enfant est obligatoire avant de payer
+  if (g && g.missing()) { closeCal(); g.ask(); return; }
+  // Depuis la barre du téléphone, le champ « Voyageurs » n'est pas à l'écran : on le fait confirmer
+  if (fromBar && g && !guestsOk) { g.confirm('Continuer', () => { guestsOk = true; checkout(p); }); return; }
   if (payOnEngine()) return goEngine(p);
   openBooking(p);
 }
@@ -561,7 +698,8 @@ function checkout(p){
 function payOnEngine(){ return !PAY_API && !!BOOKING_ENGINE; }
 function goEngine(p){
   const g = document.getElementById('bk-guests').value || 2;
-  const url = BOOKING_ENGINE + p.id + '?start=' + selIn + '&end=' + selOut + '&numberOfGuests=' + g;
+  const ages = gp() ? gp().ages().filter(a => a !== null).join('-') : '';
+  const url = BOOKING_ENGINE + p.id + '?start=' + selIn + '&end=' + selOut + '&numberOfGuests=' + g + (ages ? '&ages=' + ages : '');
   // Mesure (Google Analytics, seulement si les cookies sont acceptés) : départ vers le paiement
   let gone = false; const go = () => { if (!gone) { gone = true; window.location.href = url; } };
   if (typeof window.gtag === 'function') {
@@ -585,7 +723,7 @@ function openBooking(p){
     `<div class="flex justify-between"><span>${q.nights ? q.nights + ' nuit' + (q.nights>1?'s':'') + ' · ' : ''}${guests} voyageur${guests>1?'s':''}</span><span></span></div>` +
     (q.total!=null ? `<div class="flex justify-between border-t border-ecru pt-1.5 mt-1.5 font-700 text-ink"><span>Total estimé</span><span>${eur2(q.total)}</span></div>` : '') +
     (q.deposit ? `<div class="flex justify-between text-xs text-muted"><span>Caution (récupérable)</span><span>${eur(q.deposit)}</span></div>` : '') +
-    `<div class="text-xs text-muted pt-1">Linge de lit, draps de bain et ménage de fin de séjour inclus.</div>`;
+    `<div class="text-xs text-muted pt-1">Linge de maison fourni, ménage de fin de séjour fait par notre équipe.</div>`;
   document.getElementById('bkm-success').classList.add('hidden');
   document.getElementById('bkm-body').classList.remove('hidden');
   document.getElementById('bkm-form').reset();
@@ -611,7 +749,7 @@ async function sendRequest(f, p, guests, btn, q){
   const data = {
     Nom: f.Nom.value, Email: f.Email.value, 'Téléphone': f['Téléphone'].value, Message: f.Message.value,
     Logement: `${p.name} (réf ${p.id})`, Ville: p.city || '', 'Arrivée': selIn || 'à définir', 'Départ': selOut || 'à définir',
-    Voyageurs: String(guests), 'Total estimé': (q.total!=null ? eur(q.total) : ''),
+    Voyageurs: String(guests) + (gp() && gp().ages().length ? ' (' + gp().label() + ' : ' + gp().ages().map(a => a === null ? 'âge non précisé' : a + (a > 1 ? ' ans' : ' an')).join(', ') + ')' : ''), 'Total estimé': (q.total!=null ? eur(q.total) : ''),
     Caution: (q.deposit ? eur(q.deposit) : ''), 'Lien fiche': location.href,
     Consentement: f.Consentement.checked ? 'Oui' : 'Non',
     _subject: `Réservation : ${p.name}` + (selIn && selOut ? ` (${selIn} → ${selOut})` : ' (dates à définir)'), _template: 'table'
@@ -659,7 +797,7 @@ async function payNow(p, guests, f, btn){
   }
 }
 
-/* Carte : chargement paresseux de MapLibre (au scroll) — hors du chemin critique */
+/* Carte : chargement paresseux de MapLibre (au scroll), hors du chemin critique */
 function loadMap(p){
   const mapEl = document.getElementById('map');
   if (!mapEl || !p.lat || !p.lng) return;
@@ -691,16 +829,24 @@ function initMap(p){
 
 // Lightbox
 function openLb(i){ lbIndex=i; showLb(); document.getElementById('lightbox').classList.remove('hidden'); document.getElementById('lightbox').classList.add('flex'); }
-function showLb(){ document.getElementById('lb-img').src = PHOTOS[lbIndex]; document.getElementById('lb-count').textContent = (lbIndex+1)+' / '+PHOTOS.length; }
+function showLb(){ document.getElementById('lb-img').src = FULL[lbIndex] || PHOTOS[lbIndex]; document.getElementById('lb-count').textContent = (lbIndex+1)+' / '+PHOTOS.length; }
 function closeLb(){ const lb=document.getElementById('lightbox'); lb.classList.add('hidden'); lb.classList.remove('flex'); }
 document.getElementById('lb-close').addEventListener('click', closeLb);
 document.getElementById('lightbox').addEventListener('click', e => { if (e.target.id==='lightbox') closeLb(); });
+document.getElementById('tour-x').addEventListener('click', closeTour);
 document.getElementById('bkm-close').addEventListener('click', closeBooking);
 document.getElementById('bkm-done').addEventListener('click', closeBooking);
 document.getElementById('bkmodal').addEventListener('click', e => { if (e.target.id==='bkmodal') closeBooking(); });
 document.getElementById('lb-prev').addEventListener('click', () => { lbIndex=(lbIndex-1+PHOTOS.length)%PHOTOS.length; showLb(); });
 document.getElementById('lb-next').addEventListener('click', () => { lbIndex=(lbIndex+1)%PHOTOS.length; showLb(); });
-document.addEventListener('keydown', e => { if (document.getElementById('lightbox').classList.contains('hidden')) return; if (e.key==='Escape') closeLb(); if (e.key==='ArrowLeft') document.getElementById('lb-prev').click(); if (e.key==='ArrowRight') document.getElementById('lb-next').click(); });
+document.addEventListener('keydown', e => { if (document.getElementById('lightbox').classList.contains('hidden')) { if (e.key === 'Escape') closeTour(); return; } if (e.key==='Escape') closeLb(); if (e.key==='ArrowLeft') document.getElementById('lb-prev').click(); if (e.key==='ArrowRight') document.getElementById('lb-next').click(); });
+
+// balayage du doigt dans la photo agrandie
+(() => { const lb = document.getElementById('lightbox'); let x0 = null;
+  lb.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 45) document.getElementById(dx < 0 ? 'lb-next' : 'lb-prev').click(); }); })();
+// filet sous l'en-tête dès qu'on descend
+addEventListener('scroll', () => document.getElementById('rs-top').classList.toggle('is-stuck', scrollY > 8), { passive: true });
 
 function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c])); }
 </script>

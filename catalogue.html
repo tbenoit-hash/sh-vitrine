@@ -25,133 +25,93 @@
 <link rel="preload" as="font" type="font/woff2" href="/fonts/marcellus-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/fonts/figtree-latin.woff2" crossorigin>
 <link rel="stylesheet" href="/site.css">
-<style>
-  body{font-family:Figtree,-apple-system,"Helvetica Neue",Arial,sans-serif}
-  .font-display{font-family:Marcellus, Georgia, serif}
-  .tracking-luxe{letter-spacing:.28em}
-  a,button{transition:all .2s ease}
-  .card-img{transition:transform .45s ease}
-  .grp:hover .card-img{transform:scale(1.045)}
-  .heart { width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; }
-  .heart svg{transition:transform .15s ease, fill .15s ease}
-  .heart:hover svg{transform:scale(1.12)}
-  .heart.on svg{fill:#E0AE2C !important;stroke:#FBF8F3 !important}
-  /* Mobile : après validation de la recherche, le grand formulaire se replie
-     en une barre compacte pour laisser la place aux annonces. */
-  #search-recap{display:none}
-  @media (max-width:639px){
-    .search-collapsed #search-card{display:none}
-    .search-collapsed #search-recap{display:flex}
-  }
-</style>
-<script src="daterange.js" defer></script>
+<link rel="stylesheet" href="/resa.css?v=2026-12-07">
+<script src="daterange.js?v=2026-12-07" defer></script>
 <script src="destination.js" defer></script>
 </head>
-<body class="bg-cream text-ink antialiased">
+<body class="rs rs-cat bg-cream text-ink antialiased">
 
 <a href="#contenu" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 bg-ink text-cream px-4 py-2 rounded z-50">Aller au contenu</a>
 
-<header class="border-b border-ecru/60 bg-cream/95 backdrop-blur sticky top-0 z-30">
-  <div class="max-w-[1280px] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
-    <a href="/" class="flex items-center gap-2.5">
-      <img src="img/logo_gold.png" alt="" class="h-7 w-auto">
-      <span class="font-display text-base sm:text-lg font-700 whitespace-nowrap">SH <span class="text-bronze">Développement</span></span>
-    </a>
-    <nav class="flex items-center gap-4 sm:gap-6 text-sm font-600">
-      <a href="tel:+33659327710" aria-label="Nous appeler au 06 59 32 77 10" class="text-bronze hover:text-ink inline-flex items-center gap-1.5 p-2 -m-1">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8 9.6a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2z"/></svg>
-        
-      </a>
-      <a href="/" class="hidden sm:inline text-bronze hover:text-ink">Propriétaires</a>
-      <a href="/sejourner.html" class="text-bronze hover:text-ink inline-flex items-center gap-1.5">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
-        Accueil
-      </a>
+<header class="rs-top" id="rs-top">
+  <div class="rs-wrap rs-wide">
+    <a class="rs-logo" href="/sejourner.html" aria-label="SH Développement, accueil voyageurs"><img src="/img/logo_gold.png" alt="" width="294" height="445"><span>SH <em>Développement</em></span></a>
+    <nav class="rs-nav" aria-label="Menu principal">
+      <a href="/catalogue.html" aria-current="page">Nos logements</a>
+      <a href="/guides.html">Guides</a>
+      <a href="/a-propos.html">À propos</a>
+      <a href="/">Propriétaires</a>
     </nav>
+    <div class="rs-top-r">
+      <a class="rs-tel" href="tel:+33659327710" aria-label="Nous appeler au 06 59 32 77 10"><i data-i="phone" data-s="20"></i><span>06 59 32 77 10</span></a>
+      <details class="rs-menu"><summary aria-label="Menu"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+        <nav aria-label="Menu"><a href="/sejourner.html">Accueil</a><a href="/catalogue.html">Nos logements</a><a href="/guides.html">Guides</a><a href="/a-propos.html">À propos</a><a href="/">Propriétaires</a></nav></details>
+    </div>
   </div>
 </header>
 
-<main id="contenu" class="max-w-[1280px] mx-auto px-5 sm:px-8 py-10">
+<main id="contenu" class="rs-wrap rs-wide">
   <noscript>
-    <div class="max-w-xl mx-auto text-center bg-sand border border-ecru rounded-2xl px-6 py-8 mb-8">
-      <p class="text-ink text-lg font-600 mb-3">Activez JavaScript pour parcourir nos 133 locations</p>
-      <p class="text-muted">En attendant, contactez-nous directement :
-        <a href="/" class="text-bronze font-600 underline">espace propriétaires</a>
-        ou <a href="tel:+33659327710" class="text-bronze font-600 underline">06 59 32 77 10</a>.</p>
+    <div class="rs-empty">
+      <p>Activez JavaScript pour parcourir nos 133 locations, ou appelez-nous au <a href="tel:+33659327710">06 59 32 77 10</a>.</p>
     </div>
   </noscript>
-  <div class="text-center mb-8">
-    <p class="text-bronze text-sm font-600 tracking-luxe uppercase mb-3">Réservez en direct</p>
-    <h1 id="cat-title" class="font-display text-4xl sm:text-5xl font-600">Nos locations en Bourgogne</h1>
-    <p class="text-muted text-lg mt-3"><span id="count">…</span> logements à réserver en direct, sans intermédiaire.</p>
-  </div>
 
-  <!-- Barre de recherche façon Airbnb : destination + dates + voyageurs -->
-  <div id="search-wrap" class="py-5 mb-8">
-    <div class="max-w-3xl mx-auto">
-      <div id="search-card" class="flex flex-col sm:flex-row sm:items-stretch bg-cream border border-ecru rounded-3xl sm:rounded-full shadow-lg shadow-ink/5">
-        <label data-destpicker class="flex-1 px-5 py-2.5 hover:bg-sand/40 rounded-t-3xl sm:rounded-l-full sm:rounded-tr-none cursor-text">
-          <span class="block text-[10px] font-700 uppercase tracking-wide text-bronze">Destination</span>
-          <input id="q" data-dest-input type="search" aria-label="Rechercher une ville ou un logement" placeholder="Où allez-vous ?" class="w-full bg-transparent text-sm text-ink outline-none placeholder:text-muted/60">
+  <div class="rs-cat-head">
+    <h1 id="cat-title" class="rs-h1">Nos locations en Bourgogne</h1>
+    <div id="search-wrap">
+      <form id="search-card" class="rs-search" onsubmit="return false">
+        <label data-destpicker class="rs-s">
+          <small>Destination</small>
+          <input id="q" data-dest-input type="search" aria-label="Rechercher une ville ou un logement" placeholder="Où allez-vous ?">
         </label>
-        <div class="hidden sm:block w-px bg-ecru my-2.5"></div>
-        <div data-rangepicker class="contents">
-          <button type="button" data-dr-trigger="in" class="px-5 py-2.5 hover:bg-sand/40 cursor-pointer border-t border-ecru/60 sm:border-t-0 text-left">
-            <span class="block text-[10px] font-700 uppercase tracking-wide text-bronze">Arrivée</span>
-            <span data-dr-disp-in data-empty="Quand ?" class="block text-sm w-[8.5rem]" style="color:#6B605C">Quand ?</span>
-          </button>
-          <div class="hidden sm:block w-px bg-ecru my-2.5"></div>
-          <button type="button" data-dr-trigger="out" class="px-5 py-2.5 hover:bg-sand/40 cursor-pointer border-t border-ecru/60 sm:border-t-0 text-left">
-            <span class="block text-[10px] font-700 uppercase tracking-wide text-bronze">Départ</span>
-            <span data-dr-disp-out data-empty="Quand ?" class="block text-sm w-[8.5rem]" style="color:#6B605C">Quand ?</span>
-          </button>
+        <div data-rangepicker class="rs-duo">
+          <button type="button" data-dr-trigger="in" class="rs-s"><small>Arrivée</small><span class="rs-v" data-dr-disp-in data-empty="Quand ?">Quand ?</span></button>
+          <button type="button" data-dr-trigger="out" class="rs-s"><small>Départ</small><span class="rs-v" data-dr-disp-out data-empty="Quand ?">Quand ?</span></button>
           <input type="hidden" id="d-in" data-dr-in>
           <input type="hidden" id="d-out" data-dr-out>
         </div>
-        <div class="hidden sm:block w-px bg-ecru my-2.5"></div>
-        <label class="px-5 py-2.5 hover:bg-sand/40 cursor-text border-t border-ecru/60 sm:border-t-0">
-          <span class="block text-[10px] font-700 uppercase tracking-wide text-bronze">Voyageurs</span>
-          <input id="d-guests" type="number" min="1" aria-label="Nombre de voyageurs" placeholder="Tous" class="w-20 bg-transparent text-sm text-ink outline-none placeholder:text-muted/60">
-        </label>
-        <div class="p-2 flex">
-          <button id="search-btn" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-gold text-ink px-5 py-3 font-700 hover:bg-bronze hover:text-cream cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-bronze">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-            <span class="sm:hidden">Valider</span>
-          </button>
+        <div data-guestpicker class="rs-gp">
+          <button type="button" data-gp-trigger class="rs-s"><small>Voyageurs</small><span class="rs-v" data-gp-disp data-empty="Qui vient ?">Qui vient ?</span></button>
+          <input type="hidden" id="d-guests" data-gp-guests>
+          <input type="hidden" id="d-ages" data-gp-ages>
         </div>
-      </div>
-      <!-- Barre compacte (mobile, après recherche) : résumé + bouton Modifier -->
-      <div id="search-recap" class="items-center justify-between gap-3 bg-cream border border-ecru rounded-full shadow-lg shadow-ink/5 px-5 py-3">
-        <span id="search-recap-txt" class="text-[13px] text-ink font-600 truncate"></span>
-        <button id="search-recap-edit" type="button" class="shrink-0 text-sm font-700 text-bronze underline underline-offset-2 cursor-pointer">Modifier</button>
-      </div>
-      <div id="dispo-note" class="hidden text-center text-sm text-bronze mt-3 font-600"></div>
-      <div id="type-filters" class="flex flex-wrap justify-center gap-2.5 mt-4"></div>
-      <div id="theme-filters" class="flex flex-wrap justify-center gap-2 mt-3"></div>
+        <div class="rs-go2"><button id="search-btn" type="button" class="rs-btn rs-btn-gold"><i data-i="magnifying-glass" data-s="21"></i>Rechercher</button></div>
+      </form>
+      <button id="search-recap" type="button" class="rs-recap"><i data-i="magnifying-glass" data-s="21"></i><span id="search-recap-txt"></span><b>Modifier</b></button>
+    </div>
+    <div class="rs-chips" role="group" aria-label="Filtrer les logements">
+      <div id="type-filters" class="rs-chipset"></div><span class="rs-chip-sep" aria-hidden="true"></span><div id="theme-filters" class="rs-chipset"></div>
     </div>
   </div>
 
-  <div id="grid" class="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-6 gap-y-9"></div>
-  <p id="empty" class="hidden text-center text-muted py-20">Aucun logement ne correspond à votre recherche.</p>
-  <div id="loading" class="text-center text-muted py-20">Chargement des locations…</div>
+  <div class="rs-bar2" id="dispo-note">
+    <p aria-live="polite"><b id="count">…</b> <span id="count-t">logements à réserver en direct</span></p>
+    <label class="rs-sort"><span>Trier par</span>
+      <select id="sort"><option value="">Notre sélection</option><option value="prix">Prix croissant</option><option value="note">Mieux notés</option></select>
+    </label>
+  </div>
+
+  <div class="rs-split has-map" id="split">
+    <div class="rs-l">
+      <div id="grid" class="rs-grid"></div>
+      <div id="empty" class="rs-empty hidden"><p>Aucun logement ne correspond à votre recherche.</p><button type="button" id="reset" class="rs-btn rs-btn-line">Effacer les filtres</button></div>
+      <p id="loading" class="rs-empty">Chargement des logements…</p>
+    </div>
+    <div id="rs-catmap" aria-label="Carte des logements"></div>
+  </div>
+  <button type="button" id="mapbtn" class="rs-mapbtn"><i data-i="map-trifold" data-s="22"></i><span>Carte</span></button>
 
   <!-- Pas trouvé ? L'équipe cherche pour le voyageur (au lieu de l'envoyer sur Airbnb) -->
-  <div class="mt-14 pt-10 border-t border-ink/10 text-center">
-    <h2 class="font-display text-2xl text-ink">Vous ne trouvez pas le logement idéal&nbsp;?</h2>
-    <p class="text-muted text-sm max-w-xl mx-auto mt-2">Notre équipe à Chalon-sur-Saône vous trouve un logement selon vos dates, votre budget et le nombre de voyageurs, au meilleur tarif en direct.</p>
-    <div class="mt-5 flex flex-wrap items-center justify-center gap-3">
-      <a href="tel:+33659327710" class="inline-flex items-center justify-center gap-2 rounded-full bg-gold text-ink px-5 py-2.5 text-sm font-600 hover:bg-ink hover:text-cream transition-colors">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
-        06 59 32 77 10
-      </a>
-      <a href="https://wa.me/33659327710?text=Bonjour%2C%20je%20cherche%20un%20logement%20pour%20" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 rounded-full border border-ink/20 text-ink/80 px-5 py-2.5 text-sm font-600 hover:border-bronze hover:text-bronze transition-colors">
-        Écrire sur WhatsApp
-      </a>
-      <a href="mailto:contact@sh-developpement.fr?subject=Recherche%20de%20logement" class="inline-flex items-center justify-center gap-2 rounded-full border border-ink/20 text-ink/80 px-5 py-2.5 text-sm font-600 hover:border-bronze hover:text-bronze transition-colors">
-        contact@sh-developpement.fr
-      </a>
+  <section class="rs-help">
+    <h2 class="rs-h2">Vous ne trouvez pas le logement idéal ?</h2>
+    <p>Notre équipe à Chalon-sur-Saône vous trouve un logement selon vos dates, votre budget et le nombre de voyageurs, au meilleur tarif en direct.</p>
+    <div class="rs-cta">
+      <a href="tel:+33659327710" class="rs-btn rs-btn-gold"><i data-i="phone" data-s="20"></i>06 59 32 77 10</a>
+      <a href="https://wa.me/33659327710?text=Bonjour%2C%20je%20cherche%20un%20logement%20pour%20" target="_blank" rel="noopener" class="rs-btn rs-btn-line">Écrire sur WhatsApp</a>
+      <a href="mailto:contact@sh-developpement.fr?subject=Recherche%20de%20logement" class="rs-btn rs-btn-line">Nous envoyer un mail</a>
     </div>
-  </div>
+  </section>
 </main>
 
 <footer class="bg-ink text-cream/70 mt-16">
@@ -204,96 +164,90 @@
   </div>
 </footer>
 
+<script src="/icones.js?v=2026-12-07"></script>
+<script src="/voyageurs.js?v=2026-12-07"></script>
 <script>
 const TYPES = [['all','Tous'],['Studio','Studio'],['T2','T2'],['T3','T3'],['T4','T4'],['T5+','T5 et +']];
-const THEMES = [['all','Toutes'],['piscine','Avec piscine'],['jacuzzi','Avec jacuzzi'],['groupes','Groupes & familles']];
-const THEME_TITLES = { piscine:'avec piscine', jacuzzi:'avec jacuzzi', groupes:'pour groupes & familles' };
+const THEMES = [['piscine','Piscine','swimming-pool'],['jacuzzi','Jacuzzi','bathtub'],['groupes','Groupes et familles','users-three'],['parking','Parking gratuit','car'],['animaux','Animaux acceptés','dog']];
+const THEME_TITLES = { piscine:'avec piscine', jacuzzi:'avec jacuzzi', groupes:'pour groupes et familles', parking:'avec parking gratuit', animaux:'où les animaux sont acceptés' };
 const typeOf = b => b===0?'Studio':({1:'T2',2:'T3',3:'T4'}[b]||'T5+');
 const matchesTheme = (l, t) => {
-  if (t === 'all') return true;
   const am = l.amenities || [];
   if (t === 'piscine') return am.includes('Piscine');
   if (t === 'jacuzzi') return am.includes('Jacuzzi');
+  if (t === 'parking') return am.includes('Parking gratuit');
+  if (t === 'animaux') return am.includes('Animaux acceptés');
   if (t === 'groupes') return (l.guests||0) >= 8 || (l.bedrooms||0) >= 4;
   return true;
 };
-let LISTINGS = [], DISPO = null, SEL = { ok:false }, q = '', activeType = 'all', activeTheme = 'all';
+const $ = id => document.getElementById(id), val = id => ($(id) || {}).value || '';
+let LISTINGS = [], ITEMS = [], DISPO = null, SEL = { ok:false }, q = '', activeType = 'all', activeTheme = 'all';
 const eur = n => (Math.round(n)).toLocaleString('fr-FR') + ' €';
 const esc = s => String(s==null?'':s).replace(/[&<>"]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]));
-const note10 = r => (+r).toFixed(1).replace('.', ',') + '/10';
+const note10 = r => (+r).toFixed(1).replace('.', ',');
+const norm = s => String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 const FAV = new Set(JSON.parse(localStorage.getItem('sh_fav') || '[]'));
-const heart = '<svg viewBox="0 0 32 32" width="24" height="24" style="display:block;fill:rgba(46,36,16,.35);stroke:#FBF8F3;stroke-width:2.4;overflow:visible"><path d="M16 28c.5 0 .8-.2 1.2-.4C24 23.4 30 17.9 30 11.6 30 7.4 26.8 4 22.8 4c-2.7 0-4.9 1.5-6.8 4-1.9-2.5-4.1-4-6.8-4C5.2 4 2 7.4 2 11.6c0 6.3 6 11.8 12.8 16 .4.2.7.4 1.2.4z"/></svg>';
-const star = '<svg width="13" height="13" viewBox="0 0 24 24" fill="#2E2410" style="display:inline-block;vertical-align:-1px"><path d="m12 2 3 6.9 7.5.6-5.7 4.9 1.8 7.3L12 17.8 5.4 21.7l1.8-7.3L1.5 9.5 9 8.9z"/></svg>';
+const heart = '<svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path d="M16 28c.5 0 .8-.2 1.2-.4C24 23.4 30 17.9 30 11.6 30 7.4 26.8 4 22.8 4c-2.7 0-4.9 1.5-6.8 4-1.9-2.5-4.1-4-6.8-4C5.2 4 2 7.4 2 11.6c0 6.3 6 11.8 12.8 16 .4.2.7.4 1.2.4z"/></svg>';
+const star = '<svg width="15" height="15" viewBox="0 0 24 24" fill="#E0AE2C" aria-hidden="true"><path d="m12 2 3 6.9 7.5.6-5.7 4.9 1.8 7.3L12 17.8 5.4 21.7l1.8-7.3L1.5 9.5 9 8.9z"/></svg>';
 
 Promise.all([
   fetch('catalogue.json').then(r => r.ok ? r.json() : null).catch(() => null),
   fetch('dispo.json').then(r => r.ok ? r.json() : null).catch(() => null)
 ]).then(([d, dispo]) => {
-  document.getElementById('loading').classList.add('hidden');
+  $('loading').classList.add('hidden');
   DISPO = dispo;
-  if (!d || !d.listings) { document.getElementById('empty').classList.remove('hidden'); return; }
-  const SH_BAS = new Set([470958, 465564, 556640]);  // Le Maie Buisson, Panorama des Neiges, Le Perchoir → toujours en bas
+  if (!d || !d.listings) { $('empty').classList.remove('hidden'); return; }
+  const SH_BAS = new Set([470958, 465564, 556640]);  // Le Maie Buisson, Panorama des Neiges, Le Perchoir : toujours en bas
   LISTINGS = d.listings.slice().sort((a, b) =>
     ((SH_BAS.has(a.id) ? 1 : 0) - (SH_BAS.has(b.id) ? 1 : 0))   // ces 3 biens relégués en dernier
     || (b.price || 0) - (a.price || 0)                          // sinon, du plus cher au moins cher
     || (b.rating || 0) - (a.rating || 0));
   const params = new URLSearchParams(location.search);
-  const urlQ = params.get('q');   // pré-filtre depuis la carte illustrée (clic sur une ville)
-  if (urlQ) { q = urlQ; const qi = document.getElementById('q'); if (qi) qi.value = urlQ; }
+  const urlQ = params.get('q');   // pré-filtre depuis l'accueil ou un clic sur une ville
+  if (urlQ) { q = urlQ; $('q').value = urlQ; }
   const urlT = params.get('theme'); // collection thématique (depuis l'accueil)
   if (urlT && THEMES.some(t => t[0] === urlT)) activeTheme = urlT;
-  // Dates / voyageurs — pré-remplis depuis l'URL (?in=&out=&guests=, ex. depuis l'accueil)
+  // Dates, voyageurs et âges des enfants : pré-remplis depuis l'adresse (?in=&out=&guests=&ages=)
   const today = new Date().toISOString().slice(0, 10);
-  const di = document.getElementById('d-in'), dou = document.getElementById('d-out'), dg = document.getElementById('d-guests');
-  if (di) { di.min = today; if (params.get('in')) di.value = params.get('in'); }
-  if (dou) { dou.min = today; if (params.get('out')) dou.value = params.get('out'); }
-  if (dg && params.get('guests')) dg.value = params.get('guests');
-  [di, dou].forEach(x => x && x.dispatchEvent(new Event('change', { bubbles: true }))); // rafraîchit l'affichage du calendrier maison
+  if ((params.get('in') || '') >= today && (params.get('out') || '') > params.get('in')) { $('d-in').value = params.get('in'); $('d-out').value = params.get('out'); }
+  if (params.get('guests')) { $('d-ages').value = params.get('ages') || ''; $('d-guests').value = params.get('guests'); }
+  ['d-out', 'd-guests'].forEach(id => $(id).dispatchEvent(new Event('change', { bubbles: true }))); // rafraîchit l'affichage des champs
   renderTypes(); renderThemes(); render();
-}).catch(() => { document.getElementById('loading').textContent = 'Erreur de chargement.'; });
+  collapseSearch(); // téléphone : recherche repliée en une ligne, les logements d'abord
+  if (window.matchMedia('(min-width:1100px)').matches) loadMap();
+}).catch(() => { $('loading').textContent = 'Erreur de chargement.'; });
 
 function renderTypes(){
-  document.getElementById('type-filters').innerHTML = TYPES.map(([k,l]) => {
-    const on = k === activeType;
-    return `<button data-t="${k}" class="rounded-full border px-4 py-2 text-sm font-600 cursor-pointer ${on?'bg-ink text-cream border-ink':'bg-cream text-cocoa border-ecru hover:border-cocoa/50'}">${l}</button>`;
-  }).join('');
+  $('type-filters').innerHTML = TYPES.map(([k,l]) => `<button type="button" data-t="${k}" class="rs-chip" aria-pressed="${k === activeType}">${l}</button>`).join('');
 }
 function renderThemes(){
-  document.getElementById('theme-filters').innerHTML = THEMES.map(([k,l]) => {
-    const on = k === activeTheme;
-    return `<button data-theme="${k}" class="rounded-full border px-3.5 py-1.5 text-[13px] font-600 cursor-pointer ${on?'bg-bronze text-cream border-bronze':'bg-cream text-bronze border-ecru hover:border-bronze/50'}">${l}</button>`;
-  }).join('');
+  $('theme-filters').innerHTML = THEMES.map(([k,l,i]) => `<button type="button" data-theme="${k}" class="rs-chip" aria-pressed="${k === activeTheme}">${shi(i, 20)}${l}</button>`).join('');
 }
-// Dates et voyageurs de la recherche, transmis à la fiche (évite de les ressaisir)
+// Dates, voyageurs et âges de la recherche, transmis à la fiche (évite de les ressaisir)
 function stayQS(){
-  const inV = (document.getElementById('d-in') || {}).value || '';
-  const outV = (document.getElementById('d-out') || {}).value || '';
-  const g = parseInt((document.getElementById('d-guests') || {}).value, 10) || 0;
-  const qs = new URLSearchParams();
-  if (inV && outV && outV > inV) { qs.set('in', inV); qs.set('out', outV); }
-  if (g > 0) qs.set('guests', g);
+  const qs = new URLSearchParams(), g = parseInt(val('d-guests'), 10) || 0;
+  if (val('d-in') && val('d-out') > val('d-in')) { qs.set('in', val('d-in')); qs.set('out', val('d-out')); }
+  if (g > 0) { qs.set('guests', g); if (val('d-ages')) qs.set('ages', val('d-ages')); }
   const s = qs.toString();
   return s ? '?' + s : '';
 }
-function card(l){
-  const fav = FAV.has(l.id);
-  const badge = (l.rating && l.rating >= 9.6) ? `<span class="absolute top-3 left-3 bg-cream text-ink text-[12px] font-700 px-2.5 py-1 rounded-full shadow-sm">Coup de cœur voyageurs</span>` : '';
-  const rate = l.rating ? `<span class="shrink-0 inline-flex items-center gap-1 text-sm text-ink">${star} ${note10(l.rating)}</span>` : '';
-  return `<a href="/bien/${l.id}/${stayQS()}" class="grp block">
-    <div class="relative aspect-[20/19] rounded-2xl overflow-hidden bg-sand">
-      <img src="${l.cover}" ${l.cover && l.cover.indexOf('-c.webp') > -1 ? `srcset="${l.cover.replace('-c.webp','-c480.webp')} 480w, ${l.cover} 800w" sizes="(min-width:1024px) 300px, 50vw"` : ''} alt="${esc(l.name)}" loading="lazy" decoding="async" class="card-img absolute inset-0 w-full h-full object-cover">
-      ${badge}
-      <button type="button" class="heart absolute top-2.5 right-2.5 ${fav?'on':''}" data-id="${l.id}" aria-label="Enregistrer dans mes favoris">${heart}</button>
+function card(l, qs){
+  const fav = FAV.has(l.id), np = Math.min(l.np || 1, 5), href = `/bien/${l.id}/${qs}`;
+  let imgs = `<img src="${l.cover}" ${l.cover && l.cover.indexOf('-c.webp') > -1 ? `srcset="${l.cover.replace('-c.webp','-c480.webp')} 480w, ${l.cover} 800w" sizes="(min-width:1100px) 400px, (min-width:560px) 50vw, 100vw"` : ''} alt="${esc(l.name)}" loading="lazy" decoding="async">`;
+  for (let k = 1; k < np; k++) imgs += `<img data-src="/img/l/${l.id}-${k}.webp" alt="" decoding="async">`;
+  return `<article class="rs-item" data-id="${l.id}">
+    <div class="rs-ph">
+      <a class="rs-ph-t" href="${href}" tabindex="-1" aria-hidden="true">${imgs}</a>
+      ${l.rating >= 9.6 ? '<span class="rs-badge">Coup de cœur voyageurs</span>' : ''}
+      <button type="button" class="rs-fav${fav ? ' on' : ''}" aria-pressed="${fav}" aria-label="Enregistrer ${esc(l.name)}">${heart}</button>
+      ${np > 1 ? `<button type="button" class="rs-arr p" data-dir="-1" tabindex="-1" aria-label="Photo précédente" disabled>${shi('caret-left', 18)}</button><button type="button" class="rs-arr n" data-dir="1" tabindex="-1" aria-label="Photo suivante">${shi('caret-right', 18)}</button><span class="rs-dots">${Array.from({length: np}, (_, i) => `<i${i ? '' : ' class="on"'}></i>`).join('')}</span>` : ''}
     </div>
-    <div class="mt-2.5">
-      <div class="flex items-start justify-between gap-2">
-        <p class="font-600 text-ink leading-tight truncate">${esc(l.name)}</p>
-        ${rate}
-      </div>
-      <p class="text-muted text-sm leading-snug truncate">${esc(l.city)} · ${l.guests} voyageurs · ${l.bedrooms?l.bedrooms+' ch.':'Studio'}</p>
-      <p class="mt-1.5 text-ink">${priceLine(l)}</p>
-    </div>
-  </a>`;
+    <a class="rs-cap" href="${href}">
+      <div class="rs-r1"><h2 class="rs-nm">${esc(l.name)}</h2>${l.rating ? `<span class="rs-rt" aria-label="Note ${note10(l.rating)} sur 10">${star}${note10(l.rating)}</span>` : '<span class="rs-new">Nouveau</span>'}</div>
+      <p class="rs-mt">${esc(l.city)} · ${l.guests} voyageurs · ${l.bedrooms ? l.bedrooms + (l.bedrooms > 1 ? ' chambres' : ' chambre') : 'Studio'}</p>
+      <p class="rs-pr">${priceLine(l)}</p>
+    </a>
+  </article>`;
 }
 function dispoArr(id){ return (DISPO && DISPO.listings && DISPO.listings[String(id)]) || null; }
 function rangeOffset(inStr, outStr){
@@ -302,7 +256,7 @@ function rangeOffset(inStr, outStr){
 }
 function availFor(id, inStr, outStr){
   const arr = dispoArr(id);
-  if (!arr) return true; // pas de données → on n'exclut pas le logement
+  if (!arr) return true; // pas de données : on n'exclut pas le logement
   const { off, nights } = rangeOffset(inStr, outStr);
   if (off < 0 || nights < 1 || off + nights > arr.length) return false;
   for (let i = 0; i < nights; i++) if (!arr[off + i]) return false; // 0 = indisponible
@@ -321,122 +275,175 @@ function stayTotal(l, inStr, outStr){
   const total = Math.round(sub + fees.filter(f => f.p).reduce((s, f) => s + sub * f.a / 100, 0));
   return { nights, total, airbnb: Math.round(sum * (l.amk || 1)) + clean };
 }
+/* « Dès » : la nuit libre la moins chère des 4 prochains mois, frais par carte compris
+   (le prix de base Hostaway est parfois plus bas que toutes les nuits réellement en vente) */
+function fromPrice(l){
+  if (l._f) return l._f;
+  const arr = dispoArr(l.id); let min = 0;
+  if (arr) { const o = Math.max(0, Math.round((new Date().setHours(0,0,0,0) - new Date(DISPO.base + 'T00:00:00')) / 86400000)); for (let i = o; i < o + 120 && i < arr.length; i++) if (arr[i] && (!min || arr[i] < min)) min = arr[i]; }
+  if (!min) return l._f = { p: l.price, air: Math.round(l.price * (l.amk || 1)) };
+  const pct = (l.fees || []).filter(f => f.p && f.r).reduce((s, f) => s + f.a, 0) / 100;
+  return l._f = { p: Math.round(min * (l.markup || 1) * (1 + pct)), air: Math.round(min * (l.amk || 1)) };
+}
+const priceOf = l => { const s = SEL.ok && stayTotal(l, SEL.in, SEL.out); return s ? s.total : fromPrice(l).p; };
 /* Prix barré : ce que coûterait le même séjour sur Airbnb (majoration réelle
    du canal, champ amk). Affiché seulement si l'écart est significatif. */
-function airbnbStrike(direct, airbnb){
-  return (airbnb > direct * 1.05) ? `<s class="text-muted font-400 mr-0.5" title="Prix sur Airbnb">${eur(airbnb)}</s> ` : '';
-}
+const airbnbStrike = (direct, airbnb) => (airbnb > direct * 1.05) ? `<s title="Prix sur Airbnb">${eur(airbnb)}</s> ` : '';
 function priceLine(l){
   if (SEL.ok){
     const s = stayTotal(l, SEL.in, SEL.out);
-    if (s) return `${airbnbStrike(s.total, s.airbnb)}<span class="font-700">${eur(s.total)}</span> <span class="text-muted">total · ${s.nights} nuit${s.nights>1?'s':''}</span>`;
+    if (s) return `${airbnbStrike(s.total, s.airbnb)}<b>${eur(s.total)}</b> ${s.nights > 1 ? 'les ' + s.nights + ' nuits' : 'la nuit'}`;
   }
-  const anight = Math.round(l.price * (l.amk || 1));
-  return `${airbnbStrike(l.price, anight)}<span class="font-700">${eur(l.price)}</span> <span class="text-muted">/ nuit</span>`;
+  const f = fromPrice(l);
+  return `Dès ${airbnbStrike(f.p, f.air)}<b>${eur(f.p)}</b> la nuit`;
 }
-const fmtFR = s => { const p = s.split('-'); return p[2] + '/' + p[1]; };
+const fmtFR = s => new Date(s + 'T12:00:00').toLocaleDateString('fr-FR', { day:'numeric', month:'short' });
 function render(){
-  const ql = q.trim().toLowerCase();
-  const inV = (document.getElementById('d-in') || {}).value || '';
-  const outV = (document.getElementById('d-out') || {}).value || '';
-  const g = parseInt((document.getElementById('d-guests') || {}).value, 10) || 0;
+  const ql = norm(q.trim()), inV = val('d-in'), outV = val('d-out'), g = parseInt(val('d-guests'), 10) || 0;
   const datesOK = inV && outV && outV > inV;
-  const items = LISTINGS.filter(l => {
+  SEL = datesOK ? { ok: true, in: inV, out: outV } : { ok: false };
+  ITEMS = LISTINGS.filter(l => {
     if (activeType !== 'all' && typeOf(l.bedrooms) !== activeType) return false;
-    if (!matchesTheme(l, activeTheme)) return false;
+    if (activeTheme !== 'all' && !matchesTheme(l, activeTheme)) return false;
     if (g && (l.guests || 0) < g) return false;
     if (datesOK && !availFor(l.id, inV, outV)) return false;
-    if (ql && !((l.name||'').toLowerCase().includes(ql) || (l.city||'').toLowerCase().includes(ql))) return false;
+    if (ql && !(norm(l.name).includes(ql) || norm(l.city).includes(ql))) return false;
     return true;
   });
-  const tt = THEME_TITLES[activeTheme];
-  const title = document.getElementById('cat-title'); if (title) title.textContent = tt ? ('Nos locations ' + tt) : 'Nos locations en Bourgogne';
-  const cnt = document.getElementById('count'); if (cnt) cnt.textContent = items.length;
-  const note = document.getElementById('dispo-note');
-  if (note) {
-    if (datesOK) { note.textContent = items.length + ' logement' + (items.length>1?'s':'') + ' disponible' + (items.length>1?'s':'') + ' du ' + fmtFR(inV) + ' au ' + fmtFR(outV); note.classList.remove('hidden'); }
-    else note.classList.add('hidden');
-  }
-  SEL = datesOK ? { ok: true, in: inV, out: outV } : { ok: false };
-  document.getElementById('empty').classList.toggle('hidden', items.length > 0);
-  document.getElementById('grid').innerHTML = items.map(card).join('');
+  const so = val('sort');
+  if (so === 'prix') ITEMS.sort((a, b) => priceOf(a) - priceOf(b));
+  if (so === 'note') ITEMS.sort((a, b) => (b.rating || 0) - (a.rating || 0));
+  const tt = THEME_TITLES[activeTheme], n = ITEMS.length;
+  $('cat-title').textContent = tt ? ('Nos locations ' + tt) : 'Nos locations en Bourgogne';
+  $('count').textContent = n;
+  $('count-t').textContent = datesOK ? `logement${n>1?'s':''} libre${n>1?'s':''} du ${fmtFR(inV)} au ${fmtFR(outV)}` : `logement${n>1?'s':''} à réserver en direct`;
+  $('empty').classList.toggle('hidden', n > 0);
+  const qs = stayQS();
+  $('grid').innerHTML = ITEMS.map(l => card(l, qs)).join('');
+  paintMap();
 }
-// Sur mobile, le formulaire + filtres occupent ~2 écrans : après une recherche
-// datée, on amène l'utilisateur sur les résultats, sinon il reste face au
-// formulaire et croit que rien ne s'est passé.
-function scrollToResults(){
-  const target = document.getElementById('dispo-note');
-  if (!target || target.classList.contains('hidden')) return;
-  const y = target.getBoundingClientRect().top + window.scrollY - 76; // marge nav
-  // scroll instantané : le "smooth" est ignoré sur certains navigateurs/configs
-  if (Math.abs(window.scrollY - y) > 40) window.scrollTo(0, y);
-}
-// Replie le formulaire en barre compacte (mobile uniquement, via CSS) et
-// remplit le résumé « destination · dates · voyageurs ».
-function collapseSearch(){
-  const wrap = document.getElementById('search-wrap');
-  if (!wrap) return;
-  const inV = (document.getElementById('d-in') || {}).value || '';
-  const outV = (document.getElementById('d-out') || {}).value || '';
-  const dest = ((document.getElementById('q') || {}).value || '').trim();
-  const g = parseInt((document.getElementById('d-guests') || {}).value, 10) || 0;
-  const dd = s => s ? s.slice(8,10) + '/' + s.slice(5,7) : '';
-  const parts = [];
-  if (dest) parts.push(dest);
-  if (inV && outV) parts.push(dd(inV) + '→' + dd(outV));
-  if (g) parts.push(g + ' voyageur' + (g>1?'s':''));
-  document.getElementById('search-recap-txt').textContent = parts.join(' · ') || 'Tous les logements';
-  wrap.classList.add('search-collapsed');
-}
-function expandSearch(){
-  const wrap = document.getElementById('search-wrap');
-  if (wrap) wrap.classList.remove('search-collapsed');
-  hadDates = false;   // re-compléter les dates re-repliera et re-scrollera
-}
-document.getElementById('search-recap-edit').addEventListener('click', expandSearch);
-let hadDates = false;
-function maybeScrollToResults(){
-  const inV = (document.getElementById('d-in') || {}).value || '';
-  const outV = (document.getElementById('d-out') || {}).value || '';
-  const ok = !!(inV && outV && outV > inV);
-  if (ok && !hadDates) {
-    collapseSearch();    // mobile : le formulaire laisse la place aux résultats
-    scrollToResults();   // la paire de dates vient d'être complétée
-    // les polices/images chargées après coup décalent la page -> on recale
-    if (document.readyState !== 'complete')
-      window.addEventListener('load', () => setTimeout(scrollToResults, 60), { once: true });
-    if (document.fonts && document.fonts.ready)
-      document.fonts.ready.then(() => setTimeout(scrollToResults, 60));
-  }
-  hadDates = ok;
-}
-document.getElementById('q').addEventListener('input', e => { q = e.target.value; render(); });
-document.getElementById('type-filters').addEventListener('click', e => {
-  const b = e.target.closest('button[data-t]'); if (!b) return;
-  activeType = b.dataset.t; renderTypes(); render();
-});
-document.getElementById('theme-filters').addEventListener('click', e => {
-  const b = e.target.closest('button[data-theme]'); if (!b) return;
-  activeTheme = b.dataset.theme; renderThemes(); render();
-});
-['d-in','d-out','d-guests'].forEach(id => {
-  const el = document.getElementById(id); if (!el) return;
-  el.addEventListener('change', () => {
-    if (id === 'd-in') { const o = document.getElementById('d-out'); if (o && el.value && (!o.value || o.value <= el.value)) o.min = el.value; }
-    render();
-    maybeScrollToResults();
-  });
-});
-document.getElementById('search-btn').addEventListener('click', () => { render(); collapseSearch(); scrollToResults(); });
-// cœur favoris (clic sans ouvrir la fiche)
-document.getElementById('grid').addEventListener('click', e => {
-  const h = e.target.closest('.heart'); if (!h) return;
-  e.preventDefault(); e.stopPropagation();
-  const id = +h.dataset.id;
+
+/* ── Photos qui défilent : chargées seulement quand le voyageur s'y intéresse ── */
+const grid = $('grid');
+const wake = e => { const it = e.target.closest && e.target.closest('.rs-item'); if (it && !it.dataset.ok) { it.dataset.ok = 1; it.querySelectorAll('img[data-src]').forEach(i => { i.src = i.dataset.src; i.removeAttribute('data-src'); }); } };
+grid.addEventListener('pointerover', wake); grid.addEventListener('touchstart', wake, { passive: true });
+grid.addEventListener('scroll', e => {
+  const t = e.target; if (!t.classList || !t.classList.contains('rs-ph-t')) return;
+  wake(e);
+  const ph = t.parentNode, i = Math.round(t.scrollLeft / t.clientWidth), d = ph.querySelectorAll('.rs-dots i');
+  d.forEach((x, k) => x.classList.toggle('on', k === i));
+  const p = ph.querySelector('.rs-arr.p'), nx = ph.querySelector('.rs-arr.n');
+  if (p) { p.disabled = i === 0; nx.disabled = i === d.length - 1; }
+}, true);
+grid.addEventListener('click', e => {
+  const a = e.target.closest('.rs-arr');
+  if (a) { const t = a.parentNode.querySelector('.rs-ph-t'); t.scrollBy({ left: +a.dataset.dir * t.clientWidth, behavior: 'smooth' }); return; }
+  const h = e.target.closest('.rs-fav'); if (!h) return;
+  const id = +h.closest('.rs-item').dataset.id;
   if (FAV.has(id)) FAV.delete(id); else FAV.add(id);
-  h.classList.toggle('on');
+  h.classList.toggle('on', FAV.has(id)); h.setAttribute('aria-pressed', FAV.has(id));
   localStorage.setItem('sh_fav', JSON.stringify([...FAV]));
 });
+grid.addEventListener('mouseover', e => { const it = e.target.closest('.rs-item'); hot(it ? +it.dataset.id : 0); });
+grid.addEventListener('mouseleave', () => hot(0));
+
+/* ── Carte ── */
+let MAP = null, mapLoading = false, MK = {}, hotId = 0, pop = null;
+function loadMap(){
+  if (MAP || mapLoading) return; mapLoading = true;
+  const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css'; document.head.appendChild(css);
+  const s = document.createElement('script'); s.src = 'https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js'; s.onload = initMap; document.head.appendChild(s);
+}
+function initMap(){
+  const m = new maplibregl.Map({ container: 'rs-catmap', style: 'https://tiles.openfreemap.org/styles/liberty', center: [4.85, 46.78], zoom: 9, attributionControl: { compact: true }, dragRotate: false, pitchWithRotate: false });
+  m.touchZoomRotate.disableRotation();
+  m.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
+  m.on('load', () => {
+    m.addSource('biens', { type: 'geojson', data: { type: 'FeatureCollection', features: [] }, cluster: true, clusterRadius: 58, clusterMaxZoom: 15 });
+    m.addLayer({ id: 'biens-x', type: 'circle', source: 'biens', paint: { 'circle-radius': 0 } }); // garde la source active
+    MAP = m; paintMap();
+    m.on('render', () => { if (m.isSourceLoaded('biens')) syncPins(); });
+  });
+}
+// Position arrondie (environ 100 m) : l'adresse exacte n'est donnée qu'après la réservation
+const ll = l => [+(+l.lng).toFixed(3), +(+l.lat).toFixed(3)];
+function paintMap(){
+  if (!MAP) return;
+  if (pop) { pop.remove(); pop = null; }
+  const on = ITEMS.filter(l => l.lat && l.lng);
+  Object.values(MK).forEach(k => k.remove()); MK = {};
+  MAP.getSource('biens').setData({ type: 'FeatureCollection', features: on.map(l => ({ type: 'Feature', properties: { id: l.id }, geometry: { type: 'Point', coordinates: ll(l) } })) });
+  const near = on.filter(l => l.mapx != null), pts = near.length ? near : on; // hors région : la carte reste centrée sur la Bourgogne
+  if (!pts.length) return;
+  const b = new maplibregl.LngLatBounds(); pts.forEach(l => b.extend(ll(l)));
+  MAP.fitBounds(b, { padding: 70, maxZoom: 13.5, duration: 500 });
+}
+function syncPins(){
+  const keep = {};
+  MAP.querySourceFeatures('biens').forEach(f => {
+    const p = f.properties, key = p.cluster ? 'c' + p.cluster_id : 'l' + p.id;
+    if (keep[key]) return;
+    let k = MK[key];
+    if (!k) {
+      const el = document.createElement('button'); el.type = 'button';
+      if (p.cluster) {
+        el.className = 'rs-pin rs-clu'; el.textContent = p.point_count; el.setAttribute('aria-label', p.point_count + ' logements, agrandir');
+        el.addEventListener('click', () => MAP.getSource('biens').getClusterExpansionZoom(p.cluster_id).then(z => MAP.easeTo({ center: f.geometry.coordinates, zoom: z + .3 })));
+      } else {
+        const l = LISTINGS.find(x => x.id === p.id); if (!l) return;
+        el.className = 'rs-pin'; el.textContent = eur(priceOf(l)); el.setAttribute('aria-label', l.name + ', ' + el.textContent);
+        el.addEventListener('click', e => { e.stopPropagation(); openPin(l); });
+      }
+      k = new maplibregl.Marker({ element: el }).setLngLat(f.geometry.coordinates);
+    }
+    keep[key] = k;
+    if (!MK[key]) k.addTo(MAP);
+  });
+  for (const key in MK) if (!keep[key]) MK[key].remove();
+  MK = keep; if (hotId) paintHot();
+}
+function openPin(l){
+  if (pop) pop.remove();
+  pop = new maplibregl.Popup({ className: 'rs-mpop', offset: 24, maxWidth: '270px' }).setLngLat(ll(l))
+    .setHTML(`<a class="rs-mcard" href="/bien/${l.id}/${stayQS()}"><img src="${(l.cover || '').replace('-c.webp', '-c480.webp')}" alt=""><div><b>${esc(l.name)}</b><span>${esc(l.city)} · ${l.guests} voyageurs${l.rating ? ' · ' + note10(l.rating) + '/10' : ''}</span><span class="rs-pr">${priceLine(l)}</span></div></a>`).addTo(MAP);
+}
+function hot(id){ if (id === hotId) return; hotId = id; paintHot(); }
+function paintHot(){ for (const k in MK) if (k[0] === 'l') MK[k].getElement().classList.toggle('on', k === 'l' + hotId); }
+$('mapbtn').addEventListener('click', () => {
+  const on = $('split').classList.toggle('show-map');
+  $('mapbtn').innerHTML = shi(on ? 'images' : 'map-trifold', 22) + `<span>${on ? 'Liste' : 'Carte'}</span>`;
+  document.documentElement.style.overflow = on ? 'hidden' : '';
+  if (on) { loadMap(); if (MAP) { MAP.resize(); paintMap(); } }
+});
+
+/* ── Recherche ── */
+// Téléphone : après une recherche, le formulaire se replie en une ligne « destination · dates · voyageurs »
+function collapseSearch(){
+  const gp = document.querySelector('[data-guestpicker]').__gp, parts = [];
+  if (val('q').trim()) parts.push(val('q').trim());
+  if (val('d-in') && val('d-out')) parts.push(fmtFR(val('d-in')) + ' au ' + fmtFR(val('d-out')));
+  if (gp && gp.total()) parts.push(gp.total() + (gp.total() > 1 ? ' voyageurs' : ' voyageur'));
+  $('search-recap-txt').textContent = parts.join(' · ') || 'Où, quand, avec qui ?';
+  $('search-recap').classList.toggle('is-set', parts.length > 0);
+  $('search-wrap').classList.add('search-collapsed');
+}
+$('search-recap').addEventListener('click', () => { $('search-wrap').classList.remove('search-collapsed'); });
+$('q').addEventListener('input', e => { q = e.target.value; render(); });
+$('type-filters').addEventListener('click', e => { const b = e.target.closest('button[data-t]'); if (b) { activeType = b.dataset.t; renderTypes(); render(); } });
+$('theme-filters').addEventListener('click', e => { const b = e.target.closest('button[data-theme]'); if (b) { activeTheme = activeTheme === b.dataset.theme ? 'all' : b.dataset.theme; renderThemes(); render(); } });
+$('sort').addEventListener('change', render);
+['d-in','d-out','d-guests','d-ages'].forEach(id => $(id).addEventListener('change', () => { if (LISTINGS.length) render(); }));
+$('search-btn').addEventListener('click', () => {
+  render(); collapseSearch();
+  const y = $('dispo-note').getBoundingClientRect().top + scrollY - 90;
+  if (window.matchMedia('(max-width:859px)').matches) window.scrollTo(0, Math.max(0, Math.min(y, $('search-wrap').getBoundingClientRect().top + scrollY - 90)));
+});
+$('reset').addEventListener('click', () => {
+  q = ''; $('q').value = ''; activeType = activeTheme = 'all';
+  ['d-in','d-out','d-ages','d-guests'].forEach(id => { $(id).value = ''; $(id).dispatchEvent(new Event('change', { bubbles: true })); });
+  renderTypes(); renderThemes(); render();
+});
+addEventListener('scroll', () => $('rs-top').classList.toggle('is-stuck', scrollY > 8), { passive: true });
 </script>
 <script defer src="/analytics.js"></script>
 <script defer src="/lang.js"></script>

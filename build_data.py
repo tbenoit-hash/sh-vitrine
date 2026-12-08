@@ -29,11 +29,39 @@ AMENITY_FR = {
     'Pets allowed': 'Animaux acceptés', 'Essentials': 'Linge & nécessaire', 'Crib': 'Lit bébé',
     'Free street parking': 'Parking dans la rue', 'Private entrance': 'Entrée privée',
     'Long term stays allowed': 'Séjours longue durée', 'Self check-in': 'Arrivée autonome',
+    # Noms exacts renvoyés par Hostaway (relevés sur le parc le 07/12/2026)
+    'Hair Dryer': 'Sèche-cheveux', 'Coffee/tea maker': 'Cafetière', 'Washing Machine': 'Lave-linge',
+    'Street parking': 'Parking dans la rue', 'Paid parking': 'Parking payant à proximité',
+    'Paid parking on premises': 'Parking payant sur place', 'Linens': 'Linge de maison',
+    'Kitchen utensils': 'Ustensiles de cuisine', 'Electric kettle': 'Bouilloire', 'Toaster': 'Grille-pain',
+    'Freezer': 'Congélateur', 'Mini fridge': 'Réfrigérateur', 'Stove': 'Plaques de cuisson',
+    'Dining table': 'Table à manger', 'Laptop Friendly workspace': 'Coin bureau',
+    'Pack n play travel crib': 'Lit bébé', 'Baby crib': 'Lit bébé', 'High chair': 'Chaise haute',
+    'Board games': 'Jeux de société', 'Books for kids': 'Livres et jouets pour enfants',
+    'Toys': 'Livres et jouets pour enfants', 'Tub': 'Baignoire', 'Shower with bathtub': 'Baignoire',
+    'Baby bath': 'Baignoire bébé', 'Changing table': 'Table à langer', 'Outdoor furniture': 'Salon de jardin',
+    'Outdoor grill': 'Barbecue', 'Portable fans': 'Ventilateur', 'Ceiling fan': 'Ventilateur',
+    'Room darkening shades': 'Rideaux occultants', 'Single level home': 'Logement de plain-pied',
+    'Shower gel': 'Savon et shampoing', 'Shampoo': 'Savon et shampoing', 'Body soap': 'Savon et shampoing',
+    'Hangers': 'Cintres et rangements', 'Clothing storage': 'Cintres et rangements',
+    'Drying rack for clothing': 'Étendoir à linge', 'Electric vehicle charger': 'Borne de recharge',
+    'Sound system': 'Enceinte', 'Pool table': 'Billard', 'Ping pong table': 'Ping-pong',
+    'Waterfront': 'Au bord de l\'eau', 'Ski in out': 'Au pied des pistes', 'Video games': 'Jeux vidéo',
+    'Laundromat': 'Laverie à proximité', 'Smoke detector': 'Détecteur de fumée',
+    'Luggage dropoff allowed': 'Dépôt de bagages possible', 'Extra pillows and blankets': 'Oreillers et couvertures en plus',
 }
 PRIORITY_AM = ['Wifi', 'Cuisine équipée', 'Parking gratuit', 'Parking', 'Jacuzzi', 'Piscine',
                'Sauna', 'Climatisation', 'Lave-linge', 'Sèche-linge', 'Lave-vaisselle',
                'Télévision', 'Chauffage', 'Jardin', 'Balcon', 'Terrasse', 'Barbecue',
-               'Cheminée', 'Ascenseur', 'Arrivée autonome', 'Entrée privée']
+               'Cheminée', 'Ascenseur', 'Arrivée autonome', 'Entrée privée',
+               'Animaux acceptés', 'Borne de recharge', 'Billard', 'Ping-pong', "Au bord de l'eau",
+               'Au pied des pistes', 'Salle de sport', 'Linge de maison', 'Coin bureau', 'Lit bébé',
+               'Chaise haute', 'Baignoire', 'Salon de jardin', 'Four', 'Micro-ondes', 'Cafetière',
+               'Bouilloire', 'Grille-pain', 'Réfrigérateur', 'Congélateur', 'Sèche-cheveux',
+               'Fer à repasser', 'Logement de plain-pied', 'Parking dans la rue',
+               'Parking payant sur place', 'Parking payant à proximité']
+# Équipements jamais affichés sur la fiche (doublon d'un autre, ou sans intérêt pour le voyageur)
+HIDE_AM = {'Linge & nécessaire', 'Séjours longue durée'}
 
 # Projection sur la carte illustrée de Bourgogne (carte-bourgogne.svg, viewBox 1500x1180)
 MAP = dict(minlon=2.845190, maxlat=48.399390, kx=0.678446, scale=490.3163, offx=500.351, offy=40.0, W=1500.0, H=1180.0)
@@ -92,24 +120,33 @@ def type_of(bedrooms):
     return {0: "Studio", 1: "T2", 2: "T3", 3: "T4", 4: "T5"}.get(bedrooms, "T6+")
 
 
+def clean_desc(t, limit=4500):
+    """Texte de l'annonce, retours à la ligne gardés (la fiche en fait des paragraphes et des listes).
+    La mention de copyright et les phrases propres à Airbnb n'ont rien à faire sur notre site."""
+    t = re.sub(r"[ \t]*Copyright\s*©[^\n]*?r[ée]serv[ée]s\.?(?:\s*Y\.B\.)?", "", (t or ""), flags=re.I)
+    lines = []
+    for x in t.replace("\r", "").split("\n"):
+        x = re.sub(r"[ \t\xa0]+", " ", x).strip()
+        if x and not re.search(r"\bairbnb\b", x, re.I):
+            lines.append(x)
+    t = "\n".join(lines)
+    if len(t) > limit:
+        cut = max(t.rfind(". ", 0, limit), t.rfind("\n", 0, limit))
+        t = t[:cut + 1].rstrip() if cut > limit * .6 else t[:t.rfind(" ", 0, limit)].rstrip(",;:- ") + "…"
+    return t
+
+
 def prop_record(l):
     imgs = [i for i in (l.get("listingImages") or []) if i.get("url")]
     imgs.sort(key=lambda i: (i.get("sortOrder") or 0))
-    photos = [i["url"] for i in imgs][:12]
+    photos = [i["url"] for i in imgs][:24]
     am_fr, seen = [], set()
     for a in (l.get("listingAmenities") or []):
         fr = AMENITY_FR.get(a.get("amenityName", ""))
-        if fr and fr not in seen:
+        if fr and fr not in seen and fr not in HIDE_AM:
             seen.add(fr); am_fr.append(fr)
     am_fr.sort(key=lambda x: PRIORITY_AM.index(x) if x in PRIORITY_AM else 99)
-    desc = re.sub(r"\s+", " ", (l.get("description") or "")).strip()
-    if len(desc) > 1400:
-        # coupe propre : fin de phrase si possible, sinon fin de mot + points de suspension
-        cut = desc.rfind(". ", 0, 1400)
-        if cut > 800:
-            desc = desc[:cut + 1]
-        else:
-            desc = desc[:desc.rfind(" ", 0, 1400)].rstrip(",;:-· ") + "…"
+    desc = clean_desc(l.get("description"))
     mx, my = map_pos(l.get("lat"), l.get("lng"))
     return {
         "id": l.get("id"),
@@ -122,8 +159,12 @@ def prop_record(l):
         "rating": l.get("averageReviewRating"),
         "cover": (photos[0] if photos else cover_url(l)),
         "photos": photos,
+        # originaux des 5 premières photos (localize_images les remplace par des copies allégées) : plein écran
+        "full": photos[:5],
         "description": desc,
-        "amenities": am_fr[:14],
+        "amenities": am_fr[:36],
+        "checkIn": l.get("checkInTimeStart"),
+        "checkOut": l.get("checkOutTime"),
         "lat": l.get("lat"),
         "lng": l.get("lng"),
         "mapx": mx,
@@ -178,7 +219,7 @@ def fetch_all_reviews(tok, max_pages=12):
     return out
 
 
-def aggregate_listing_reviews(all_reviews, per=3):
+def aggregate_listing_reviews(all_reviews, per=6):
     """Par logement : nombre d'avis publiés + meilleurs commentaires FR (prénom + texte)."""
     counts, cands = {}, {}
     for r in all_reviews:
@@ -212,6 +253,9 @@ def pick_reviews(res, byid, n=6):
         if r.get("type") != "guest-to-host" or r.get("status") != "published":
             continue
         txt = clean_review(r.get("publicReview"))
+        if first_name(r.get("guestName")) == "Voyageur":  # accueil : seulement des avis signés d'un prénom
+            continue
+        txt = txt[:1].upper() + txt[1:]
         if not (45 <= len(txt) <= 230) or "negative" in txt.lower() or not is_french(txt):
             continue
         listing = byid.get(r.get("listingMapId"))
@@ -538,29 +582,67 @@ def localize_images(records):
     here = os.path.dirname(os.path.abspath(__file__))
     d = os.path.join(here, "img", "l")
     os.makedirs(d, exist_ok=True)
-    wanted, done, fail = set(), 0, 0
+    # sources.json : adresse Hostaway d'où vient chaque image. Quand les photos d'une annonce sont
+    # changées ou remises dans un autre ordre, l'adresse change : l'image est refaite.
+    src_path = os.path.join(d, "sources.json")
+    try:
+        src = json.load(open(src_path, encoding="utf-8"))
+    except Exception:
+        src = {}
+    def thumb(im):
+        return list(im.convert("L").resize((12, 8), Image.BILINEAR).getdata())
+    def refresh(job):
+        """Télécharge une photo si elle est nouvelle ou a changé. Rend (nom, utilisable, refaite, échec)."""
+        name, k, u, width = job
+        out = os.path.join(d, name)
+        have = os.path.exists(out)
+        if have and src.get(name) == u:
+            return name, True, False, False
+        try:
+            data = urllib.request.urlopen(u, timeout=30).read()
+            im = Image.open(io.BytesIO(data)).convert("RGB")
+            if have:  # même photo qu'avant (source inconnue jusqu'ici) : on garde le fichier
+                a, b = thumb(im), thumb(Image.open(out))
+                if sum(abs(x - y) for x, y in zip(a, b)) / len(a) < 6:
+                    src[name] = u
+                    return name, True, False, False
+            if im.width > width:
+                im = im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
+            im.save(out, "WEBP", quality=78, method=6)
+            small = out.replace("-c.webp", "-c480.webp")
+            if k == "c" and os.path.exists(small):
+                os.remove(small)
+            src[name] = u
+            return name, True, True, False
+        except Exception:
+            return name, have, False, True
+
+    from concurrent.futures import ThreadPoolExecutor
+    todo = []
+    for r in records:
+        if str(r.get("cover") or "").startswith("http"):
+            todo.append((f"{r['id']}-c.webp", "c", r["cover"], 800))
+        for i, u in enumerate((r.get("photos") or [])[:5]):
+            if str(u).startswith("http"):
+                todo.append((f"{r['id']}-{i}.webp", str(i), u, 1200 if i == 0 else 700))
+    with ThreadPoolExecutor(8) as ex:
+        state = {x[0]: x for x in ex.map(refresh, todo)}
+    done, fail = sum(x[2] for x in state.values()), sum(x[3] for x in state.values())
+
+    wanted = set()
     for r in records:
         jobs = []
         if r.get("cover"):
-            jobs.append(("c", r["cover"], 800))
+            jobs.append(("c", r["cover"]))
         for i, u in enumerate((r.get("photos") or [])[:5]):
-            jobs.append((str(i), u, 1200 if i == 0 else 700))
-        for k, u, width in jobs:
+            jobs.append((str(i), u))
+        for k, u in jobs:
             if not str(u).startswith("http"):
                 wanted.add(os.path.basename(str(u))); continue
             name = f"{r['id']}-{k}.webp"
             out = os.path.join(d, name)
-            if not os.path.exists(out):
-                try:
-                    data = urllib.request.urlopen(u, timeout=30).read()
-                    im = Image.open(io.BytesIO(data)).convert("RGB")
-                    if im.width > width:
-                        im = im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
-                    im.save(out, "WEBP", quality=78, method=6)
-                    done += 1
-                except Exception:
-                    fail += 1
-                    continue
+            if not state.get(name, (0, False))[1]:
+                continue
             wanted.add(name)
             path = f"/img/l/{name}"
             if k == "c":
@@ -578,9 +660,13 @@ def localize_images(records):
                 r["cover"] = path
             else:
                 r["photos"][int(k)] = path
+        # nombre de photos hébergées chez nous : vignettes qui défilent dans le catalogue (/img/l/{id}-{k}.webp)
+        r["np"] = sum(1 for u in (r.get("photos") or [])[:5] if str(u).startswith("/img/l/"))
     for fn in os.listdir(d):
         if fn.endswith(".webp") and fn not in wanted:
             os.remove(os.path.join(d, fn))
+    with open(src_path, "w", encoding="utf-8") as f:
+        json.dump({k: v for k, v in sorted(src.items()) if k in wanted}, f, ensure_ascii=False, indent=0)
     print(f"img/l : {done} nouvelles images optimisées, {fail} échecs, {len(wanted)} référencées")
 
 
@@ -666,11 +752,14 @@ def main():
     catalogue.sort(key=lambda x: (-(x.get("rating") or 0), x.get("name") or ""))
 
     here = os.path.dirname(os.path.abspath(__file__))
+    SLIM_OFF = ("description", "photos", "full", "reviews", "checkIn", "checkOut")
+    out["featured"] = [{k: v for k, v in r.items() if k not in SLIM_OFF} for r in featured]
+    out["extras"] = [{k: v for k, v in r.items() if k not in SLIM_OFF} for r in extras]
     with open(os.path.join(here, "data.json"), "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=2)
     # catalogue.json allégé : la page de recherche n'utilise ni description ni photos
     # (les pages /bien/ ont leur propre copie complète inlinée via __PREL)
-    slim = [{k: v for k, v in r.items() if k not in ("description", "photos")} for r in catalogue]
+    slim = [{k: v for k, v in r.items() if k not in SLIM_OFF} for r in catalogue]
     with open(os.path.join(here, "catalogue.json"), "w", encoding="utf-8") as f:
         json.dump({"count": len(slim), "listings": slim}, f, ensure_ascii=False)
     print(f"data.json écrit : {out['count']} logements, {out['communes']} communes, "
