@@ -112,7 +112,7 @@ NAV = """<header id="nav" class="fixed top-0 inset-x-0 z-50 transition-all durat
       <a href="/" class="hover:text-bronze">Propriétaires</a>
       <a href="/conseils-proprietaires.html" class="hover:text-bronze">Conseils</a>
       <a href="/catalogue.html" class="hover:text-bronze">Nos locations</a>
-      <a href="/#estimation" class="hover:text-bronze">Simulateur</a>
+      <a href="/#estimation" class="hover:text-bronze">Estimation gratuite</a>
     </nav>
     <div class="flex items-center gap-2">
       <a href="tel:__TEL__" class="hidden md:inline-flex items-center p-2 -m-1 text-cream hover:text-bronze" id="nav-phone" aria-label="Nous appeler au __TELH__">
@@ -158,7 +158,7 @@ FOOTER = """<footer class="bg-ink text-cream/70 mt-16">
         <p class="text-cream/60 text-xs font-600 uppercase tracking-wide mb-4">Propriétaires</p>
         <ul class="space-y-2.5 text-sm">
           <li><a href="/" class="hover:text-gold">Devenir partenaire</a></li>
-          <li><a href="/#estimation" class="hover:text-gold">Estimer mes revenus</a></li>
+          <li><a href="/#estimation" class="hover:text-gold">Estimation gratuite</a></li>
           <li><a href="/conseils-proprietaires.html" class="hover:text-gold">Conseils propriétaires</a></li>
           <li><a href="/catalogue.html" class="hover:text-gold">Nos locations</a></li>
         </ul>
@@ -303,7 +303,7 @@ CTA_BLOCK = """<section class="mt-16 rounded-3xl bg-sand/70 p-8 sm:p-10 text-cen
   <p class="text-ink/75 max-w-[52ch] mx-auto">Estimation gratuite et sans engagement : nous étudions votre logement, son emplacement et son potentiel, puis nous vous envoyons une projection chiffrée.</p>
   <div class="mt-7 flex flex-wrap gap-3 justify-center">
     <a href="/#contact" class="inline-flex items-center gap-2 rounded-full bg-ink text-cream px-6 py-3 font-600 hover:bg-brown">Demander mon estimation</a>
-    <a href="/#estimation" class="inline-flex items-center gap-2 rounded-full border border-ink/25 px-6 py-3 font-600 hover:border-bronze hover:text-bronze">Utiliser le simulateur</a>
+    <a href="tel:+33659327710" class="inline-flex items-center gap-2 rounded-full border border-ink/25 px-6 py-3 font-600 hover:border-bronze hover:text-bronze">Appeler le 06 59 32 77 10</a>
   </div>
 </section>"""
 
@@ -405,7 +405,7 @@ def revenue_table(block, place):
 <thead><tr><th>Type de bien</th><th>Prix médian / nuit</th><th>Revenus nets / mois à 55 % d'occupation</th><th>à 70 % d'occupation</th></tr></thead>
 <tbody>{rows}</tbody>
 </table>
-<p class="text-sm text-ink/70">Prix médians réellement pratiqués sur les logements que nous gérons.{star} Les montants indiqués sont ce qui vous revient <em>après</em> commissions de plateforme et frais de conciergerie, hors charges, taxe de séjour et fiscalité. Ce sont des ordres de grandeur : seule une étude de votre bien permet une projection fiable. <a href="/#estimation">Affinez avec le simulateur</a>.</p>"""
+<p class="text-sm text-ink/70">Prix médians réellement pratiqués sur les logements que nous gérons.{star} Les montants indiqués sont ce qui vous revient <em>après</em> commissions de plateforme et frais de conciergerie, hors charges, taxe de séjour et fiscalité. Ce sont des ordres de grandeur : seule une étude de votre bien permet une projection fiable. <a href="/#contact">Demandez votre estimation gratuite</a>.</p>"""
 
 
 SERVICES = """<h2>Ce que nous prenons en charge</h2>
@@ -678,9 +678,9 @@ def city_faq(place, block):
         (f"Combien mon logement peut-il rapporter à {place} ?",
          f"Sur notre parc, le prix médian constaté sur ce secteur s'établit autour de {med} la nuit, "
          "mais le revenu réel dépend surtout du taux d'occupation, donc de la qualité de l'annonce "
-         "et du pilotage des prix. Le plus simple est d'utiliser notre "
-         '<a href="/#estimation">simulateur de revenus</a> puis de nous '
-         "demander une estimation personnalisée : elle est gratuite et sans engagement."),
+         "et du pilotage des prix. Le plus simple est de nous demander une "
+         '<a href="/#contact">estimation personnalisée</a> : '
+         "elle est gratuite et sans engagement."),
         ("Dois-je déclarer mon logement en mairie ?",
          "Oui. Toute location d'un meublé de tourisme doit faire l'objet d'une déclaration en mairie, "
          "qui donne lieu à un numéro d'enregistrement à afficher sur les annonces. Depuis la loi "
@@ -982,7 +982,7 @@ def articles(stats):
 <p>Ce qu'elle coûte : une charge de travail réelle, une variabilité saisonnière, et une exposition à la réglementation locale. La conciergerie supprime la première, lisse la deuxième et prend en charge la troisième : c'est exactement sa raison d'être.</p>
 
 <h2>Obtenir un chiffre pour votre bien</h2>
-<p>Les ordres de grandeur ci-dessus vous situent, ils ne remplacent pas une étude. Notre <a href="/#estimation">simulateur de revenus</a> vous donne une première projection en une minute, à partir du type de bien et d'une hypothèse d'occupation. Pour un chiffre sérieux, demandez-nous une estimation : nous regardons l'adresse exacte, l'étage, les extérieurs, l'équipement et la concurrence directe, et nous vous envoyons une projection écrite, gratuite et sans engagement.</p>""",
+<p>Les ordres de grandeur ci-dessus vous situent, ils ne remplacent pas une étude. Pour un chiffre sérieux, demandez-nous une <a href="/#contact">estimation gratuite</a> : nous regardons l'adresse exacte, l'étage, les extérieurs, l'équipement et la concurrence directe, et nous vous envoyons une projection écrite, gratuite et sans engagement.</p>""",
         "faq": [
             ("Quel taux d'occupation viser à Chalon-sur-Saône ?",
              "Sur l'année, un logement bien positionné et piloté quotidiennement se situe le plus souvent "
