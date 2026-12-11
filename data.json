@@ -1,6 +1,6 @@
 {
-  "count": 134,
-  "communes": 26,
+  "count": 135,
+  "communes": 27,
   "adr": {
     "Studio": 49,
     "T3": 80,
@@ -655,5 +655,5 @@
       "rating": 10
     }
   ],
-  "updated": "2026-12-10"
+  "updated": "2026-12-11"
 }
