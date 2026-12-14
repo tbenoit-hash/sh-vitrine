@@ -1,6 +1,6 @@
 {
-  "count": 135,
-  "communes": 27,
+  "count": 133,
+  "communes": 26,
   "adr": {
     "Studio": 49,
     "T3": 80,
@@ -649,11 +649,11 @@
       "rating": 10
     },
     {
-      "name": "Citron",
-      "place": "Chalon-sur-Saône",
-      "text": "Tout s'est bien passé dans le logement, situé idéalement sur la presqu'ile de Chalon. Les propriétaires ont été très flexibles et réactifs quand à notre demande. La literie est très confort. Merci",
+      "name": "Clément",
+      "place": "Saint-Rémy",
+      "text": "Logement très agréable, spacieux et parfaitement adapté aux grands groupes ! Nous avons passé un excellent séjour, tout était conforme à la description et très bien équipé. Je recommande sans hésiter",
       "rating": 10
     }
   ],
-  "updated": "2026-12-13"
+  "updated": "2026-12-14"
 }
