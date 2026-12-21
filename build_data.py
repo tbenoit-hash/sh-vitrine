@@ -700,26 +700,26 @@ def main():
     fetch_fees(tok, records)
     localize_images(records)
 
-    # Galerie « nos biens d'exception » : sélection CURÉE par le client (8 logements choisis à la
-    # main), données rafraîchies chaque jour depuis Hostaway. Affichée par prix décroissant ;
-    # complétée par les plus chers si un id venait à manquer (logement retiré / sans prix).
+    # Galerie « Du studio en centre-ville à la maison de campagne » : sélection choisie à la main,
+    # MÉLANGE volontaire appartements / maisons (demande Terence 21/12/2026 : site moins haut de gamme,
+    # une propriétaire pensait que son logement ne nous conviendrait pas). Affichée dans l'ordre de la
+    # liste (alternance appartement / maison) ; complétée par les mieux notés si un id venait à manquer.
     FEATURED_PINNED = [
+        630716,  # Le secret de Saint-Laurent (Chalon, T2)
+        644209,  # La Longère Bressane (Saint-Martin-en-Bresse / MAUCHAMP)
+        645840,  # Le fjord (Mâcon, T2)
         470939,  # Le Verger Secret (Saint-Loup-de-Varennes)
-        644209,  # La Longère Bressane (Saint-Martin-en-Bresse / MAUCHAMP), remplace Paradis Bord de Saône (demande Terence 16/12/2026)
+        581584,  # Boucicaut Yellow Studio (Chalon)
         570611,  # Le Chai des Écluses gîtes 4* (Saint-Léger-sur-Dheune / CHASSIGNEUX)
-        465755,  # Les Vagastines 2
-        591916,  # Le loft bourguignon (Saint-Rémy / Le Jeloux) — remplace La Cave des Miracles (sortie du parc) et évince Panorama des Neiges (demande Terence 23/09/2026)
-        468463,  # Les Vignes Rouges (Givry / Russilly)
-        474343,  # Charmant gîte 3* — 25 Russilly (Givry)
-        465404,  # Château de Dracy – L'Élégante
+        580568,  # Le duplex de L'impasse (Chalon, T2)
+        474343,  # Charmant gîte 3* (Givry / Russilly)
     ]
     featured = [byrec[i] for i in FEATURED_PINNED if i in byrec]
-    if len(featured) < 8:  # filet de sécurité : compléter avec les plus chers
+    if len(featured) < 8:  # filet de sécurité : compléter avec les mieux notés
         have = {r["id"] for r in featured} | set(EXTRA_IDS)
         fillers = sorted((r for r in records if r["id"] not in have and r.get("cover") and (r.get("price") or 0) > 0),
-                         key=lambda r: -(r.get("price") or 0))
+                         key=lambda r: -(r.get("rating") or 0))
         featured += fillers[:8 - len(featured)]
-    featured.sort(key=lambda r: (-(r.get("price") or 0), r.get("name") or ""))
     extras = [byrec[i] for i in EXTRA_IDS if i in byrec]
     byid = {l.get("id"): l for l in listings}
 
