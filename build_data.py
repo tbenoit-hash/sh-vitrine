@@ -14,6 +14,10 @@ API = "https://api.hostaway.com/v1"
 SITE = "https://www.sh-developpement.fr"
 # Pépites hors région (section « Évasion »)
 EXTRA_IDS = [497952, 496304]
+# Logements jamais affichés sur le site : le propriétaire veut être uniquement sur Airbnb
+EXCLUDED_IDS = {
+    591916,  # Le loft bourguignon (Saint-Rémy), demande du propriétaire du 23/12/2026
+}
 
 AMENITY_FR = {
     'Internet': 'Wifi', 'Wireless': 'Wifi', 'Wifi': 'Wifi', 'Pocket wifi': 'Wifi',
@@ -693,6 +697,14 @@ def main():
     if adr.get("T4"):
         adr["T5"] = round(adr["T4"] + STEP_ADR, 1)
         adr["T6+"] = round(adr["T4"] + 2 * STEP_ADR, 1)
+
+    # Retirés ici : plus de fiche, de catalogue, de calendrier ni de sitemap pour ces logements
+    listings = [l for l in listings if l.get("id") not in EXCLUDED_IDS]
+    for i in EXCLUDED_IDS:
+        try:
+            os.remove(os.path.join(os.path.dirname(os.path.abspath(__file__)), "avail", f"{i}.json"))
+        except FileNotFoundError:
+            pass
 
     # Tous les enregistrements (réutilisés pour la galerie ET le catalogue)
     records = [prop_record(l) for l in listings]
