@@ -1,5 +1,5 @@
 /* SH Développement : envoi des demandes d'estimation, avec secours par e-mail.
-   Le formulaire part vers FormSubmit sans quitter la page. Si le service est en panne
+   Le formulaire part vers notre service d'envoi (sh-formulaires) sans quitter la page. Si le service est en panne
    ou ne répond pas en 20 secondes, le visiteur garde sa saisie et peut appeler ou
    envoyer sa demande par e-mail, déjà remplie. Sans JavaScript, l'envoi classique reste actif. */
 (function () {
@@ -23,7 +23,7 @@
     return a;
   }
 
-  document.querySelectorAll('form[action^="https://formsubmit.co/"]').forEach(function (f) {
+  document.querySelectorAll('form[action="https://sh-formulaires.sh-developpement.workers.dev/envoi"]').forEach(function (f) {
     var bouton = f.querySelector('button:not([type=button])'), libelle = bouton.textContent, enCours = false;
     var info = document.createElement('p');
     info.setAttribute('role', 'status');
@@ -40,7 +40,7 @@
       var donnees = {};
       new FormData(f).forEach(function (v, n) { donnees[n] = v; });
       var arret = new AbortController(), minuterie = setTimeout(function () { arret.abort(); }, DELAI);
-      fetch(f.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
+      fetch(f.action, {
         method: 'POST', signal: arret.signal,
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(donnees)
       }).then(function (r) {

@@ -739,11 +739,12 @@ async function sendRequest(f, p, guests, btn, q){
   };
   btn.disabled = true; btn.textContent = 'Envoi…';
   try {
-    const r = await fetch('https://formsubmit.co/ajax/contact@sh-developpement.fr', {
+    const r = await fetch('https://sh-formulaires.sh-developpement.workers.dev/envoi', {
+      signal: AbortSignal.timeout ? AbortSignal.timeout(20000) : undefined,
       method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data)
     });
     const j = await r.json().catch(() => ({}));
-    if (!(r.ok && (j.success === true || j.success === 'true'))) throw new Error('formsubmit');
+    if (!(r.ok && (j.success === true || j.success === 'true'))) throw new Error('envoi');
     document.getElementById('bkm-body').classList.add('hidden');
     document.getElementById('bkm-success').classList.remove('hidden');
   } catch (err) {
