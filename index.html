@@ -536,6 +536,7 @@ fetch('/cities.json').then(function(r){return r.json();}).then(function(d){ var 
 document.querySelector('#contact form').addEventListener('submit',function(e){ var f=e.target; if(!f['Téléphone'].value.trim() && !f.Email.value.trim()){ e.preventDefault(); var i=document.getElementById('info-contact'); i.style.color='#b91c1c'; i.textContent='Indiquez un téléphone ou un e-mail pour que nous puissions vous répondre.'; } });
 </script>
 <script>(function(){try{if(/[?&](gclid|gbraid|wbraid)=/.test(location.search))sessionStorage.setItem('sh_ads','1');if(sessionStorage.getItem('sh_ads')!=='1')return;['estim-form'].forEach(function(id){var f=document.getElementById(id);if(!f)return;var s=f.elements['_subject'];if(s&&s.value.indexOf('[Google Ads]')<0)s.value+=' [Google Ads]';var i=document.createElement('input');i.type='hidden';i.name='Source';i.value='Google Ads';f.appendChild(i);});}catch(e){}})();</script>
+<script defer src="/envoi.js"></script>
 <script defer src="/analytics.js"></script>
 <script defer src="/lang.js"></script>
 </body>
