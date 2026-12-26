@@ -1,5 +1,5 @@
 {
-  "count": 133,
+  "count": 134,
   "communes": 26,
   "adr": {
     "T2": 52,
@@ -133,7 +133,7 @@
       "cleaningFee": 44,
       "deposit": 0,
       "markup": 1.0,
-      "amk": 1.0,
+      "amk": 1.25,
       "minNights": 1,
       "currency": "EUR",
       "instant": 0,
@@ -529,5 +529,5 @@
       "rating": 10
     }
   ],
-  "updated": "2026-12-25"
+  "updated": "2026-12-26"
 }
