@@ -226,7 +226,7 @@
       "bedrooms": 1,
       "bathrooms": 1,
       "price": 49,
-      "rating": 9.8,
+      "rating": 9.1,
       "cover": "/img/l/581584-c.webp",
       "amenities": [
         "Wifi",
@@ -359,7 +359,7 @@
       "bedrooms": 1,
       "bathrooms": 1,
       "price": 55,
-      "rating": 9.6,
+      "rating": 9.5,
       "cover": "/img/l/580568-c.webp",
       "amenities": [
         "Wifi",
@@ -529,5 +529,5 @@
       "rating": 10
     }
   ],
-  "updated": "2026-12-28"
+  "updated": "2026-12-29"
 }
