@@ -466,13 +466,17 @@ def local_stats(cfg, place):
              "et c'est là qu'une équipe locale fait la différence.")
     b = (f"L'écart entre {s['best']} et {s['worst']} rappelle aussi qu'un prix fixe toute l'année laisse de l'argent "
          "sur la table : nos tarifs évoluent chaque jour selon la demande.")
+    # « occ » = nuits vendues / 365 ; « occ_ouvertes » (facultatif) = nuits vendues / nuits ouvertes à la
+    # location, hors nuits bloquées par le propriétaire : même base que le chiffre affiché sur l'accueil.
+    ouv = (f"\n<tr><td>Remplissage médian des nuits ouvertes à la location, hors nuits bloquées par les propriétaires</td>"
+           f"<td>{s['occ_ouvertes']} %</td></tr>") if s.get("occ_ouvertes") else ""
     return f"""<h2>Ce que nos logements ont réalisé à {place} en 12 mois</h2>
 <p>Ces chiffres viennent directement de nos réservations du {s["period"]}, sur les {s["n"]} logements de ce secteur présents durant toute la période.</p>
 <table>
 <thead><tr><th>Indicateur</th><th>Résultat</th></tr></thead>
 <tbody>
 <tr><td>Nuits vendues au total</td><td>{_fr(s["nights"])}</td></tr>
-<tr><td>Taux d'occupation médian</td><td>{s["occ"]} %</td></tr>
+<tr><td>Taux d'occupation médian, sur les 365 nuits de l'année</td><td>{s["occ"]} %</td></tr>{ouv}
 <tr><td>Montant médian encaissé par logement, hors ménage</td><td>{_fr(s["rev"])} €</td></tr>
 <tr><td>Durée moyenne d'un séjour</td><td>{stay} nuits</td></tr>
 <tr><td>Mois le plus rempli</td><td>{s["best"]}</td></tr>
