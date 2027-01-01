@@ -50,7 +50,10 @@
       '#sh-consent .ok{background:#E0AE2C;color:#2E2410}' +
       '#sh-consent .ok:hover{background:#8A5E1A;color:#FBF8F3}' +
       '#sh-consent .no{background:none;color:#6B605C;border:1px solid #ecdbc0}' +
-      '#sh-consent .no:hover{border-color:#8A5E1A;color:#2E2410}';
+      '#sh-consent .no:hover{border-color:#8A5E1A;color:#2E2410}' +
+      // téléphone : bandeau bas, pour ne pas cacher le bouton principal de la page
+      '@media (max-width:639px){#sh-consent{bottom:10px;padding:10px 12px;border-radius:16px;font-size:12.5px;line-height:1.4}' +
+      '#sh-consent p{margin:0 0 8px}#sh-consent .row{flex-wrap:nowrap}#sh-consent button{flex:1 1 0;padding:9px 8px;font-size:12.5px;white-space:nowrap}}';
     document.head.appendChild(css);
     var d = document.createElement('div');
     d.id = 'sh-consent';
@@ -58,12 +61,21 @@
     d.setAttribute('role', 'dialog');
     d.setAttribute('aria-label', 'Consentement à la mesure d\'audience');
     d.innerHTML =
-      '<p>Nous utilisons Google Analytics pour mesurer la fréquentation du site et améliorer nos services. Vos données restent anonymisées. <a href="/confidentialite.html">En savoir plus</a></p>' +
+      '<p>Nous mesurons la fréquentation du site avec Google Analytics. <a href="/confidentialite.html">En savoir plus</a></p>' +
       '<div class="row"><button type="button" class="ok">Accepter</button><button type="button" class="no">Continuer sans accepter</button></div>';
     document.body.appendChild(d);
     d.querySelector('.ok').addEventListener('click', function () { saveChoice('yes'); d.remove(); loadGA(); });
     d.querySelector('.no').addEventListener('click', function () { saveChoice('no'); d.remove(); });
   }
+
+  // Clics sur le téléphone et WhatsApp, comptés seulement si la mesure a été acceptée :
+  // événements GA4 « appel_telephone » et « contact_whatsapp », avec la page d'origine.
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || typeof window.gtag !== 'function') return;
+    var h = a.getAttribute('href'), nom = /^tel:/i.test(h) ? 'appel_telephone' : (/^https:\/\/(wa\.me|api\.whatsapp\.com)\//i.test(h) ? 'contact_whatsapp' : '');
+    if (nom) window.gtag('event', nom, { page_origine: location.pathname, transport_type: 'beacon' });
+  }, true);
 
   function init() {
     var c = readChoice();

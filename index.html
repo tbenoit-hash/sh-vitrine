@@ -176,6 +176,16 @@
   details summary::-webkit-details-marker{display:none}
   details[open] .chev{transform:rotate(180deg)}
 </style>
+<style>
+  /* accueil : classes propres à cette page (absentes de site.css) */
+  @media (max-width:639px){h1.titre-haut.font-display{font-size:clamp(1.8rem,9.5vw,3.5rem)}}
+  @media (max-width:639px){.col-chiffre{width:8.2rem;font-size:1.75rem;white-space:nowrap}.carte-logement{width:72%}.bouton-envoi{font-size:.94rem}}
+  .pt-12{padding-top:3rem}
+  .pt-5{padding-top:1.25rem}
+  .text-6xl{font-size:3.75rem;line-height:1}
+  @media (min-width:640px){.sm\:mx-0{margin-left:0px;margin-right:0px}.sm\:mb-4{margin-bottom:1rem}.sm\:mt-1{margin-top:0.25rem}.sm\:mt-10{margin-top:2.5rem}.sm\:mt-20{margin-top:5rem}.sm\:mt-6{margin-top:1.5rem}.sm\:mt-8{margin-top:2rem}.sm\:grid{display:grid}.sm\:scroll-px-0{scroll-padding-left:0px;scroll-padding-right:0px}.sm\:gap-12{gap:3rem}.sm\:gap-14{gap:3.5rem}.sm\:space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.sm\:overflow-visible{overflow:visible}.sm\:rounded-3xl{border-radius:1.5rem}.sm\:p-6{padding:1.5rem}.sm\:px-0{padding-left:0px;padding-right:0px}.sm\:py-12{padding-top:3rem;padding-bottom:3rem}.sm\:py-24{padding-top:6rem;padding-bottom:6rem}.sm\:py-5{padding-top:1.25rem;padding-bottom:1.25rem}.sm\:py-9{padding-top:2.25rem;padding-bottom:2.25rem}.sm\:pt-14{padding-top:3.5rem}.sm\:pt-20{padding-top:5rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-7xl{font-size:4.5rem;line-height:1}}
+  @media (min-width:1024px){.lg\:row-span-2{grid-row:span 2 / span 2}.lg\:aspect-\[4\/3\]{aspect-ratio:4/3}.lg\:pt-0{padding-top:0px}}
+</style>
 </head>
 <body class="font-sans antialiased">
 
@@ -196,7 +206,7 @@
     </nav>
     <div class="flex items-center gap-2">
       <a href="tel:+33659327710" class="hidden md:inline-flex items-center gap-2 text-sm font-semibold text-ink px-3 py-2 rounded-full hover:bg-sand"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.69 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.33 1.85.56 2.81.69A2 2 0 0 1 22 16.92z"/></svg>06 59 32 77 10</a>
-      <a href="#contact" class="hidden sm:inline-flex items-center gap-2 rounded-full bg-ink text-cream text-sm font-semibold px-5 py-2.5 hover:bg-brown">Estimation gratuite</a>
+      <a href="#estim-form" class="hidden sm:inline-flex items-center gap-2 rounded-full bg-ink text-cream text-sm font-semibold px-5 py-2.5 hover:bg-brown">Estimation gratuite</a>
       <a href="tel:+33659327710" class="sm:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-ink text-cream" aria-label="Appeler le 06 59 32 77 10"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.69 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.33 1.85.56 2.81.69A2 2 0 0 1 22 16.92z"/></svg></a>
     </div>
   </div>
@@ -219,23 +229,24 @@
     <p class="inline-flex items-center gap-2 rounded-full bg-cream/15 backdrop-blur border border-cream/25 text-cream text-xs sm:text-sm font-semibold tracking-wide px-4 py-1.5">
       <span class="w-2 h-2 rounded-full bg-gold"></span> Agence au centre-ville de Chalon-sur-Saône
     </p>
-    <h1 class="font-display text-cream text-5xl sm:text-6xl lg:text-[5.2rem] leading-[1.02] mt-6 max-w-4xl">
+    <h1 class="titre-haut font-display text-cream leading-[1.02] mt-5 sm:mt-6 max-w-4xl">
       Votre conciergerie<br><span class="text-gold">à Chalon-sur-Saône.</span>
     </h1>
-    <p class="text-cream/85 text-lg sm:text-xl max-w-2xl mt-6 leading-relaxed">Studio, appartement ou maison : vous possédez, nous nous occupons de tout le reste. Annonce, prix, voyageurs, ménage et linge, par une équipe chalonnaise, sur place, depuis <span class="sh-annees">6</span> ans.</p>
-    <div class="flex flex-wrap gap-3 mt-8">
-      <a href="#contact" class="inline-flex items-center gap-2 rounded-full bg-gold text-ink px-7 py-3.5 font-semibold hover:bg-[#f0c244]">Mon estimation gratuite <span aria-hidden="true">→</span></a>
-      <a href="#contact" class="inline-flex items-center gap-2 rounded-full border border-cream/40 text-cream px-7 py-3.5 font-semibold hover:bg-cream/10">Être rappelé</a>
+    <p class="text-cream/85 text-base sm:text-xl max-w-2xl mt-4 sm:mt-6 leading-relaxed">Studio, appartement ou maison : vous possédez, nous nous occupons de tout le reste. Annonce, prix, voyageurs, ménage et linge, et les loyers vous sont versés directement.</p>
+    <div class="flex flex-wrap gap-3 mt-6 sm:mt-8">
+      <a href="#estim-form" class="inline-flex items-center gap-2 rounded-full bg-gold text-ink px-7 py-3.5 font-semibold hover:bg-[#f0c244]">Mon estimation gratuite <span aria-hidden="true">→</span></a>
+      <a href="#estim-form" class="hidden sm:inline-flex items-center gap-2 rounded-full border border-cream/40 text-cream px-7 py-3.5 font-semibold hover:bg-cream/10">Être rappelé</a>
     </div>
     <p class="mt-5 text-cream/80 text-sm sm:text-base">Vous cherchez un logement pour un séjour&nbsp;? <a href="/catalogue.html" class="font-semibold text-gold underline underline-offset-4 hover:text-cream">Réservez en direct, moins cher que sur Airbnb et Booking <span aria-hidden="true">→</span></a></p>
-    <ul class="mt-10 grid sm:grid-cols-3 gap-3 max-w-3xl">
+    <p class="sm:hidden mt-5 pt-4 border-t border-cream/15 text-cream/85 text-sm"><b>6 ans à Chalon</b> · blanchisserie dans nos locaux · sans engagement, 1 mois de préavis</p>
+    <ul class="mt-10 hidden sm:grid sm:grid-cols-3 gap-3 max-w-2xl">
       <li class="flex items-center gap-3 rounded-2xl bg-cream/10 backdrop-blur border border-cream/15 px-4 py-3 text-cream"><span class="w-9 h-9 rounded-xl bg-gold/20 text-gold flex items-center justify-center shrink-0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span class="text-sm leading-snug"><b class="block">6 ans à Chalon</b><span class="text-cream/70">une équipe sur place</span></span></li>
       <li class="flex items-center gap-3 rounded-2xl bg-cream/10 backdrop-blur border border-cream/15 px-4 py-3 text-cream"><span class="w-9 h-9 rounded-xl bg-gold/20 text-gold flex items-center justify-center shrink-0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="13" r="4.5"/><path d="M8 6h.01M11 6h.01"/></svg></span><span class="text-sm leading-snug"><b class="block">Notre blanchisserie</b><span class="text-cream/70">dans nos locaux</span></span></li>
       <li class="flex items-center gap-3 rounded-2xl bg-cream/10 backdrop-blur border border-cream/15 px-4 py-3 text-cream"><span class="w-9 h-9 rounded-xl bg-gold/20 text-gold flex items-center justify-center shrink-0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="text-sm leading-snug"><b class="block">Sans engagement</b><span class="text-cream/70">1 mois de préavis</span></span></li>
     </ul>
   </div>
 
-  <a id="legende" href="/bien/630742/" class="hidden md:flex absolute right-8 bottom-8 z-10 items-center gap-4 rounded-2xl bg-ink/55 backdrop-blur px-5 py-3.5 text-cream hover:bg-ink/70">
+  <a id="legende" href="/bien/630742/" class="hidden lg:flex absolute right-8 bottom-8 z-10 items-center gap-4 rounded-2xl bg-ink/55 backdrop-blur px-5 py-3.5 text-cream hover:bg-ink/70">
     <span class="text-right"><span class="block text-[11px] tracking-luxe uppercase text-gold">Un logement qui nous est confié</span><span id="leg-nom" class="block font-display text-xl leading-tight">Appartement T3, près de la gare</span><span id="leg-ville" class="block text-cream/70 text-sm">Chalon-sur-Saône</span></span>
     <span class="w-9 h-9 rounded-full bg-cream text-ink flex items-center justify-center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
   </a>
@@ -245,255 +256,197 @@
 <!-- ░░ CHIFFRES ░░ -->
 <section class="bg-ink text-cream">
   <div class="max-w-[1240px] mx-auto px-5 sm:px-8 grid grid-cols-2 lg:grid-cols-4 divide-x divide-cream/10">
-    <div class="py-9 px-4 text-center"><div class="font-display text-4xl sm:text-5xl text-gold" id="stat-count">134</div><div class="text-cream/70 text-sm mt-1">logements confiés</div></div>
-    <div class="py-9 px-4 text-center"><div class="font-display text-4xl sm:text-5xl text-gold" id="chalon-count">79</div><div class="text-cream/70 text-sm mt-1">à Chalon-sur-Saône même</div></div>
-    <div class="py-9 px-4 text-center"><div class="font-display text-4xl sm:text-5xl text-gold">8,8<span class="text-2xl text-cream/50">/10</span></div><div class="text-cream/70 text-sm mt-1">note voyageurs</div></div>
-    <div class="py-9 px-4 text-center"><div class="font-display text-4xl sm:text-5xl text-gold">7j/7</div><div class="text-cream/70 text-sm mt-1">assistance voyageurs</div></div>
-  </div>
-</section>
-
-<!-- ░░ AVANT / APRÈS ░░ -->
-<section class="py-24 sm:py-28">
-  <div class="max-w-[1240px] mx-auto px-5 sm:px-8 grid lg:grid-cols-[1fr_1.35fr] gap-12 lg:gap-16 items-start">
-    <div class="reveal lg:sticky lg:top-28">
-      <p class="text-bronze text-sm font-semibold tracking-luxe uppercase mb-4">Ce que nous faisons à votre place</p>
-      <h2 class="font-display text-4xl sm:text-5xl leading-tight">Les revenus pour vous, <span class="text-bronze">le travail pour nous.</span></h2>
-      <p class="text-muted text-lg mt-5 leading-relaxed">Annonces, voyageurs, ménage, linge, petites réparations : un logement en courte durée demande une présence chaque jour. Notre équipe chalonnaise s'en charge. Et vous restez libre : un mois de préavis suffit pour arrêter.</p>
-      <a href="#contact" class="inline-flex items-center gap-2 rounded-full bg-ink text-cream px-7 py-3.5 mt-8 font-semibold hover:bg-brown">En parler autour d'un café →</a>
-    </div>
-    <div class="grid sm:grid-cols-2 gap-4">
-      <div class="reveal rounded-3xl border border-ecru bg-sand/60 p-6"><p class="font-display text-2xl mt-2">Des voyageurs suivis 7 jours sur 7</p><p class="text-muted text-sm mt-2">Messages, arrivées en autonomie, imprévus : quelqu'un de l'équipe répond, week-ends et jours fériés compris.</p></div>
-      <div class="reveal rounded-3xl border border-ecru bg-sand/60 p-6"><p class="font-display text-2xl mt-2">Ménage soigné, linge lavé chez nous</p><p class="text-muted text-sm mt-2">Le linge passe par notre propre blanchisserie, à Chalon : pas de prestataire extérieur, des frais de ménage plus bas.</p></div>
-      <div class="reveal rounded-3xl border border-ecru bg-sand/60 p-6"><p class="font-display text-2xl mt-2">Des prix suivis et ajustés</p><p class="text-muted text-sm mt-2">Selon la saison, les week-ends et les événements chalonnais, sur Airbnb, Booking et notre site direct.</p></div>
-      <div class="reveal rounded-3xl border border-ecru bg-sand/60 p-6"><p class="font-display text-2xl mt-2">Un employé dédié à la maintenance</p><p class="text-muted text-sm mt-2">Petites réparations et contrôles qualité faits en interne : moins d'artisans à faire venir, moins de frais pour vous.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- ░░ SERVICES ░░ -->
-<section id="services" class="py-24 sm:py-28 bg-sand/50 scroll-mt-24">
-  <div class="max-w-[1240px] mx-auto px-5 sm:px-8">
-    <div class="reveal max-w-2xl">
-      <p class="text-bronze text-sm font-semibold tracking-luxe uppercase mb-4">Un service complet</p>
-      <h2 class="font-display text-4xl sm:text-5xl leading-tight">Tout est pris en charge, de l'annonce au relevé du mois.</h2>
-    </div>
-    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-12">
-      <article class="reveal rounded-3xl bg-cream border border-ecru p-7"><div class="w-11 h-11 rounded-xl bg-gold/15 text-bronze flex items-center justify-center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></div><h3 class="font-display text-2xl mt-4">Photos et annonces</h3><p class="text-muted mt-2 leading-relaxed">Reportage photo professionnel, annonce soignée, diffusion sur Airbnb, Booking.com et notre site de réservation directe.</p></article>
-      <article class="reveal rounded-3xl bg-cream border border-ecru p-7"><div class="w-11 h-11 rounded-xl bg-gold/15 text-bronze flex items-center justify-center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-4 4"/></svg></div><h3 class="font-display text-2xl mt-4">Des prix qui suivent la demande</h3><p class="text-muted mt-2 leading-relaxed">Saisons, week-ends, salons et festivals : vos prix sont adaptés pour remplir sans brader.</p></article>
-      <article class="reveal rounded-3xl bg-cream border border-ecru p-7"><div class="w-11 h-11 rounded-xl bg-gold/15 text-bronze flex items-center justify-center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="3.5"/><path d="m10 13 9-9M16 7l2 2M14 9l2 2"/></svg></div><h3 class="font-display text-2xl mt-4">Accueil et assistance</h3><p class="text-muted mt-2 leading-relaxed">Arrivée autonome ou en personne, réponses aux voyageurs 7j/7, dans leur langue.</p></article>
-      <article class="reveal rounded-3xl bg-cream border border-ecru p-7"><div class="w-11 h-11 rounded-xl bg-gold/15 text-bronze flex items-center justify-center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="13" r="4.5"/><path d="M8 6h.01M11 6h.01"/></svg></div><h3 class="font-display text-2xl mt-4">Ménage et linge maison</h3><p class="text-muted mt-2 leading-relaxed">Prestataires formés, contrôle qualité après chaque séjour, linge lavé et repassé dans notre propre blanchisserie.</p></article>
-      <article class="reveal rounded-3xl bg-cream border border-ecru p-7"><div class="w-11 h-11 rounded-xl bg-gold/15 text-bronze flex items-center justify-center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2-2 2.5-2.5z"/></svg></div><h3 class="font-display text-2xl mt-4">Maintenance en interne</h3><p class="text-muted mt-2 leading-relaxed">Un employé SH s'occupe des petites réparations et du suivi des incidents, photos à l'appui.</p></article>
-      <article class="reveal rounded-3xl bg-cream border border-ecru p-7"><div class="w-11 h-11 rounded-xl bg-gold/15 text-bronze flex items-center justify-center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l3 3v15H6z"/><path d="M9 12h6M9 16h6M9 8h3"/></svg></div><h3 class="font-display text-2xl mt-4">Un relevé chaque mois</h3><p class="text-muted mt-2 leading-relaxed">Revenus, séjours, frais et versements, séjour par séjour, et un interlocuteur unique et joignable.</p></article>
-    </div>
-  </div>
-</section>
-
-<!-- ░░ RÉSULTATS ░░ -->
-<section id="resultats" class="py-24 sm:py-28 scroll-mt-24">
-  <div class="max-w-[1240px] mx-auto px-5 sm:px-8">
-    <div class="reveal max-w-2xl">
-      <p class="text-bronze text-sm font-semibold tracking-luxe uppercase mb-4">Des résultats réels, pas des promesses</p>
-      <h2 class="font-display text-4xl sm:text-5xl leading-tight">Nos logements à 15 km autour de Chalon-sur-Saône, sur les 12 derniers mois.</h2>
-    </div>
-    <div class="reveal grid sm:grid-cols-3 gap-4 mt-12">
-      <div class="rounded-3xl border border-ecru bg-white p-6"><div class="font-display text-5xl text-bronze">16 488</div><p class="text-muted mt-1">nuits louées en 12 mois</p></div>
-      <div class="rounded-3xl border border-ecru bg-white p-6"><div class="font-display text-5xl text-bronze">72 %</div><p class="text-muted mt-1">de remplissage médian à Chalon-sur-Saône même, sur les nuits ouvertes à la location (logements loués toute l'année, nov. 2025 à oct. 2026)</p></div>
-      <div class="rounded-3xl border border-ecru bg-white p-6"><div class="font-display text-5xl text-bronze">14 000 €</div><p class="text-muted mt-1">de loyers par logement sur l'année (médiane, hors ménage)</p></div>
-    </div>
-    <p class="reveal text-muted text-sm mt-5">Détail par type de logement et par quartier sur notre page <a href="/conciergerie-chalon-sur-saone.html" class="text-bronze underline underline-offset-4">conciergerie à Chalon-sur-Saône</a>.</p>
-  </div>
-</section>
-
-<!-- ░░ TARIF + ÉTAPES ░░ -->
-<section id="tarif" class="py-24 sm:py-28 bg-ink text-cream scroll-mt-24 relative overflow-hidden">
-  <div class="absolute inset-0 opacity-15" style="background:radial-gradient(circle at 85% 10%,#E0AE2C 0,transparent 45%)"></div>
-  <div class="relative max-w-[1240px] mx-auto px-5 sm:px-8 grid lg:grid-cols-2 gap-14 items-start">
-    <div class="reveal">
-      <p class="text-gold text-sm font-semibold tracking-luxe uppercase mb-4">Notre tarif</p>
-      <h2 class="font-display text-4xl sm:text-5xl leading-tight">Une seule formule, un prix clair.</h2>
-      <div class="mt-8 rounded-3xl bg-cream/5 border border-cream/15 p-8">
-        <div class="flex items-end gap-3"><span class="font-display text-7xl text-gold leading-none">20 %</span><span class="text-cream/80 text-xl mb-2">TTC</span></div>
-        <p class="text-lg mt-2">soit <b>16,67 % HT</b> du montant des locations</p>
-        <p class="text-cream/60 text-sm mt-1">hors frais de plateforme, ménage et taxe de séjour</p>
-        <ul class="mt-6 space-y-3 text-cream/90">
-          <li>✓ <b>Sans engagement</b> : un mois de préavis, sans indemnité</li>
-          <li>✓ <b>Les loyers vous sont versés directement</b> par les plateformes</li>
-          <li>✓ <b>Le ménage est payé par le voyageur</b>, pas par vous</li>
-          <li>✓ <b>Un relevé mensuel détaillé</b>, séjour par séjour</li>
-        </ul>
-        <p class="text-cream/60 text-sm mt-6">La mise en place de votre logement et les éventuels services complémentaires vous sont présentés lors de notre rendez-vous, et tout est détaillé dans votre contrat.</p>
-      </div>
-    </div>
-    <div class="reveal">
-      <p class="text-gold text-sm font-semibold tracking-luxe uppercase mb-4">Comment ça se passe</p>
-      <ol class="space-y-4">
-        <li class="flex gap-4"><span class="font-display text-3xl text-gold w-8 shrink-0">1</span><p><b>Un premier échange</b>, par téléphone ou autour d'un café à notre agence de Chalon-sur-Saône, avec une première estimation gratuite.</p></li>
-        <li class="flex gap-4"><span class="font-display text-3xl text-gold w-8 shrink-0">2</span><p><b>La visite du logement</b> : nous affinons l'estimation et vous conseillons sur l'équipement.</p></li>
-        <li class="flex gap-4"><span class="font-display text-3xl text-gold w-8 shrink-0">3</span><p><b>Le contrat en ligne</b>, signé depuis votre téléphone, sans paperasse.</p></li>
-        <li class="flex gap-4"><span class="font-display text-3xl text-gold w-8 shrink-0">4</span><p><b>Photos et annonce</b>, puis mise en ligne sur Airbnb, Booking.com et notre site direct.</p></li>
-        <li class="flex gap-4"><span class="font-display text-3xl text-gold w-8 shrink-0">5</span><p><b>Les premiers voyageurs</b> : prix, accueil, ménage, linge et assistance, nous nous occupons de tout.</p></li>
-        <li class="flex gap-4"><span class="font-display text-3xl text-gold w-8 shrink-0">6</span><p><b>Chaque mois</b>, votre relevé détaillé et un interlocuteur unique, joignable.</p></li>
-      </ol>
-    </div>
-  </div>
-</section>
-
-<!-- ░░ ESTIMATION PERSONNALISÉE ░░ -->
-<section id="estimation" class="py-24 sm:py-28 scroll-mt-24">
-  <div class="max-w-[1240px] mx-auto px-5 sm:px-8 grid lg:grid-cols-[1fr_1.35fr] gap-12 lg:gap-16 items-start">
-    <div class="reveal lg:sticky lg:top-28">
-      <p class="text-bronze text-sm font-semibold tracking-luxe uppercase mb-4">Estimation gratuite</p>
-      <h2 class="font-display text-4xl sm:text-5xl leading-tight">Combien votre logement peut-il vous rapporter ? <span class="text-bronze">Nous l'étudions avec vous.</span></h2>
-      <p class="text-muted text-lg mt-5 leading-relaxed">Pas un calcul automatique, ni une moyenne nationale : nous comparons votre logement à ceux que nous louons déjà près de chez vous, et nous vous disons, chiffres réels à l'appui, ce qu'il peut vous rapporter.</p>
-      <p class="text-lg font-semibold mt-4">Gratuit, sans engagement, réponse sous 24 h.</p>
-      <div class="flex flex-wrap gap-3 mt-8">
-        <a href="#contact" class="inline-flex items-center gap-2 rounded-full bg-ink text-cream px-7 py-3.5 font-semibold hover:bg-brown">Recevoir mon estimation <span aria-hidden="true">→</span></a>
-        <a href="tel:+33659327710" class="inline-flex items-center gap-2 rounded-full border border-ink/25 px-7 py-3.5 font-semibold hover:border-bronze hover:text-bronze">06 59 32 77 10</a>
-      </div>
-    </div>
-    <div class="grid sm:grid-cols-2 gap-4">
-      <div class="reveal rounded-3xl border border-ecru bg-sand/60 p-6"><p class="font-display text-2xl mt-2">Ce qu'il peut vous rapporter</p><p class="text-muted text-sm mt-2">Le revenu attendu sur l'année, et mois par mois pour voir l'effet des saisons.</p></div>
-      <div class="reveal rounded-3xl border border-ecru bg-sand/60 p-6"><p class="font-display text-2xl mt-2">Ce qu'il vous reste, net</p><p class="text-muted text-sm mt-2">Après les plateformes et notre commission : le montant qui arrive vraiment sur votre compte.</p></div>
-      <div class="reveal rounded-3xl border border-ecru bg-sand/60 p-6"><p class="font-display text-2xl mt-2">Comparé à vos voisins</p><p class="text-muted text-sm mt-2">Les résultats réels de nos logements de même taille dans votre secteur.</p></div>
-      <div class="reveal rounded-3xl border border-ecru bg-sand/60 p-6"><p class="font-display text-2xl mt-2">Comment louer plus cher</p><p class="text-muted text-sm mt-2">Nos conseils d'équipement et de mise en valeur : ce qui fait vraiment monter le prix de la nuit.</p></div>
-      <div class="reveal sm:col-span-2 rounded-3xl bg-ink text-cream p-6"><p class="font-display text-2xl mt-2">Et une fois en location : vos revenus en direct.</p><p class="text-cream/70 text-sm mt-2">Réservations, nuits louées et revenus restent visibles à tout moment dans votre espace propriétaire, sur ordinateur comme sur téléphone. Et chaque mois, un relevé détaillé.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- ░░ LOGEMENTS ░░ -->
-<section id="logements" class="py-24 sm:py-28 bg-sand/50 scroll-mt-24">
-  <div class="max-w-[1240px] mx-auto px-5 sm:px-8">
-    <div class="reveal flex flex-wrap items-end justify-between gap-4">
-      <div class="max-w-2xl">
-        <p class="text-bronze text-sm font-semibold tracking-luxe uppercase mb-4">Ils nous font confiance</p>
-        <h2 class="font-display text-4xl sm:text-5xl leading-tight">Du studio en centre-ville à la maison de campagne.</h2>
-        <p class="text-muted text-lg mt-4">Plus de la moitié des logements qui nous sont confiés sont des studios et des T2. Pas besoin d'un logement d'exception : un logement propre et bien équipé trouve ses voyageurs.</p>
-      </div>
-      <a href="/catalogue.html" class="text-bronze font-semibold underline underline-offset-4">Voir les <span class="cat-count">130</span> logements</a>
-    </div>
-    <div id="galerie" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-10"></div>
+    <div class="py-5 sm:py-9 px-4 text-center"><div class="font-display text-4xl sm:text-5xl text-gold" id="stat-count">134</div><div class="text-cream/70 text-sm mt-1">logements confiés</div></div>
+    <div class="py-5 sm:py-9 px-4 text-center"><div class="font-display text-4xl sm:text-5xl text-gold" id="chalon-count">79</div><div class="text-cream/70 text-sm mt-1">à Chalon-sur-Saône même</div></div>
+    <div class="py-5 sm:py-9 px-4 text-center"><div class="font-display text-4xl sm:text-5xl text-gold">8,8<span class="text-2xl text-cream/50">/10</span></div><div class="text-cream/70 text-sm mt-1">note voyageurs</div></div>
+    <div class="py-5 sm:py-9 px-4 text-center"><div class="font-display text-4xl sm:text-5xl text-gold">7j/7</div><div class="text-cream/70 text-sm mt-1">assistance voyageurs</div></div>
   </div>
 </section>
 
 <!-- ░░ AVIS GOOGLE DES PROPRIÉTAIRES ░░ -->
-<section class="py-24 sm:py-28">
+<section id="avis-proprietaires" class="py-12 sm:py-20 scroll-mt-24">
   <div class="max-w-[1240px] mx-auto px-5 sm:px-8">
     <div class="reveal max-w-2xl">
-      <p class="text-bronze text-sm font-semibold tracking-luxe uppercase mb-4">Avis Google de nos propriétaires</p>
-      <h2 class="font-display text-4xl sm:text-5xl leading-tight">Ils nous confient leur logement. Voici ce qu’ils en disent.</h2>
-      <p class="text-muted mt-4">Avis laissés par nos propriétaires sur notre fiche Google, notée <strong class="text-ink">4,4 sur 5</strong> (47 avis).</p>
+      <h2 class="font-display text-3xl sm:text-5xl leading-tight">Ce que disent les propriétaires.</h2>
+      <p class="text-muted mt-3">Avis laissés sur notre fiche Google, notée <strong class="text-ink">4,5 sur 5</strong> (47 avis).</p>
     </div>
-    <div id="avis" class="flex md:grid md:grid-cols-3 gap-5 mt-10 overflow-x-auto md:overflow-visible snap-x snap-mandatory scroll-px-5 md:scroll-px-0 -mx-5 px-5 md:mx-0 md:px-0 pb-2">
+    <div id="avis" class="flex md:grid md:grid-cols-3 gap-4 sm:gap-5 mt-6 sm:mt-10 overflow-x-auto md:overflow-visible snap-x snap-mandatory scroll-px-5 md:scroll-px-0 -mx-5 px-5 md:mx-0 md:px-0 pb-2">
       <figure class="snap-start shrink-0 w-[85%] sm:w-[60%] md:w-auto rounded-3xl border border-ecru bg-white p-6 flex flex-col">
         <div class="flex items-center justify-between"><p class="text-gold tracking-wider" aria-label="5 étoiles sur 5">★★★★★</p><span class="flex items-center gap-1.5 text-xs text-muted"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Avis Google</span></div>
-        <blockquote class="text-ink/85 mt-3 leading-relaxed flex-1">« Stayhome est la conciergerie de Chalon ! Depuis 5 ans, elle s'occupe parfaitement bien de mon appartement laissé vacant pendant nos absences....réservations, accueil des futurs occupants, ménages, petites réparations et entretiens courants, et surtout toujours à mon écoute....je ne peux que leur mettre 5 étoiles! Essayez, vous les adopterez! »</blockquote>
+        <blockquote class="text-ink/85 mt-3 leading-relaxed flex-1">« Stayhome est la conciergerie de Chalon ! Depuis 5 ans, elle s'occupe parfaitement bien de mon appartement laissé vacant pendant nos absences....réservations, accueil des futurs occupants, ménages, petites réparations et entretiens courants, et surtout toujours à mon écoute....je ne peux que leur mettre 5 étoiles! Essayez, vous les adopterez! »</blockquote>
         <figcaption class="mt-5 pt-4 border-t border-ecru text-ink font-semibold">Propriétaire à Chalon-sur-Saône</figcaption>
       </figure>
       <figure class="snap-start shrink-0 w-[85%] sm:w-[60%] md:w-auto rounded-3xl border border-ecru bg-white p-6 flex flex-col">
         <div class="flex items-center justify-between"><p class="text-gold tracking-wider" aria-label="5 étoiles sur 5">★★★★★</p><span class="flex items-center gap-1.5 text-xs text-muted"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Avis Google</span></div>
-        <blockquote class="text-ink/85 mt-3 leading-relaxed flex-1">« Je suis propriétaire de 2 logements sur Chalon<br>Je travaille avec SH développement depuis 3 ans maintenant<br>Si vous recherchez une conciergerie pour gérer vos biens je vous les recommande<br>Prestation sérieuse et complète : gestion des réservations, checkin checkout, ménage, travaux<br>réactivité et efficacité »</blockquote>
+        <blockquote class="text-ink/85 mt-3 leading-relaxed flex-1">« Je suis propriétaire de 2 logements sur Chalon<br>Je travaille avec SH développement depuis 3 ans maintenant<br>Si vous recherchez une conciergerie pour gérer vos biens je vous les recommande<br>Prestation sérieuse et complète : gestion des réservations, checkin checkout, ménage, travaux<br>réactivité et efficacité »</blockquote>
         <figcaption class="mt-5 pt-4 border-t border-ecru text-ink font-semibold">Propriétaire à Chalon-sur-Saône</figcaption>
       </figure>
       <figure class="snap-start shrink-0 w-[85%] sm:w-[60%] md:w-auto rounded-3xl border border-ecru bg-white p-6 flex flex-col">
         <div class="flex items-center justify-between"><p class="text-gold tracking-wider" aria-label="5 étoiles sur 5">★★★★★</p><span class="flex items-center gap-1.5 text-xs text-muted"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Avis Google</span></div>
-        <blockquote class="text-ink/85 mt-3 leading-relaxed flex-1">« Propriétaire d'un appartement à Chalon, je délègue la gestion à Stay Home depuis plusieurs mois et j'en suis ravi. L'équipe est ultra-professionnelle, les annonces sont magnifiques et le taux d'occupation a nettement grimpé. Quel soulagement de savoir mon bien entre de bonnes mains ! Communication fluide et transparence totale. Merci ! »</blockquote>
-        <figcaption class="mt-5 pt-4 border-t border-ecru text-ink font-semibold">Propriétaire à Chalon-sur-Saône</figcaption>
-      </figure>
-      <figure class="snap-start shrink-0 w-[85%] sm:w-[60%] md:w-auto rounded-3xl border border-ecru bg-white p-6 flex flex-col">
-        <div class="flex items-center justify-between"><p class="text-gold tracking-wider" aria-label="5 étoiles sur 5">★★★★★</p><span class="flex items-center gap-1.5 text-xs text-muted"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Avis Google</span></div>
-        <blockquote class="text-ink/85 mt-3 leading-relaxed flex-1">« Stayhome propose un service de Conciergerie de haute qualité. L’équipe est à l’écoute, extrêmement efficace, disponible et bienveillante. Ils gèrent notre logement depuis deux ans à Givry. Nous n’habitons pas sur place mais nous leur faisons confiance, les yeux fermés. Merci pour cette excellent service, nous les recommandons avec plaisir ! »</blockquote>
+        <blockquote class="text-ink/85 mt-3 leading-relaxed flex-1">« Stayhome propose un service de Conciergerie de haute qualité. L’équipe est à l’écoute, extrêmement efficace, disponible et bienveillante. Ils gèrent notre logement depuis deux ans à Givry. Nous n’habitons pas sur place mais nous leur faisons confiance, les yeux fermés. Merci pour cette excellent service, nous les recommandons avec plaisir ! »</blockquote>
         <figcaption class="mt-5 pt-4 border-t border-ecru text-ink font-semibold">Propriétaire à Givry</figcaption>
       </figure>
-      <figure class="snap-start shrink-0 w-[85%] sm:w-[60%] md:w-auto rounded-3xl border border-ecru bg-white p-6 flex flex-col">
-        <div class="flex items-center justify-between"><p class="text-gold tracking-wider" aria-label="5 étoiles sur 5">★★★★★</p><span class="flex items-center gap-1.5 text-xs text-muted"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Avis Google</span></div>
-        <blockquote class="text-ink/85 mt-3 leading-relaxed flex-1">« Enfin une conciergerie de qualité ! Grande disponibilité, réactivité sur une très large plage horaire et toujours en recherche d’amélioration. Terence est au top ! Je recommande vivement. »</blockquote>
-        <figcaption class="mt-5 pt-4 border-t border-ecru text-ink font-semibold">Propriétaire à Dracy-le-Fort</figcaption>
-      </figure>
-      <figure class="snap-start shrink-0 w-[85%] sm:w-[60%] md:w-auto rounded-3xl border border-ecru bg-white p-6 flex flex-col">
-        <div class="flex items-center justify-between"><p class="text-gold tracking-wider" aria-label="5 étoiles sur 5">★★★★★</p><span class="flex items-center gap-1.5 text-xs text-muted"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Avis Google</span></div>
-        <blockquote class="text-ink/85 mt-3 leading-relaxed flex-1">« SHDeveloppement gère l’appartement avec efficacité et professionnalisme avec réactivité et compétence toujours à l’écoute pour améliorer ce qui doit être »</blockquote>
-        <figcaption class="mt-5 pt-4 border-t border-ecru text-ink font-semibold">Propriétaire à Chalon-sur-Saône</figcaption>
-      </figure>
     </div>
-    <p class="mt-8"><a href="https://maps.google.com/?cid=4178438877608947775" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-full border border-ink/20 px-5 py-3 text-sm font-semibold hover:bg-ink hover:text-cream transition"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Voir tous nos avis sur Google</a></p>
+    <p class="mt-5 sm:mt-8"><a href="https://maps.google.com/?cid=4178438877608947775" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-full border border-ink/20 px-5 py-3 text-sm font-semibold hover:bg-ink hover:text-cream transition"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Voir tous nos avis sur Google</a></p>
+  </div>
+</section>
+
+<!-- ░░ SERVICES ░░ -->
+<section id="services" class="py-12 sm:py-20 bg-sand/50 scroll-mt-24">
+  <div class="max-w-[1240px] mx-auto px-5 sm:px-8">
+    <div class="reveal max-w-2xl">
+      <p class="text-bronze text-sm font-semibold tracking-luxe uppercase mb-3 sm:mb-4">Ce que nous faisons à votre place</p>
+      <h2 class="font-display text-3xl sm:text-5xl leading-tight">Les revenus pour vous, <span class="text-bronze">le travail pour nous.</span></h2>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5 mt-6 sm:mt-10">
+      <div class="reveal flex gap-4 rounded-2xl sm:rounded-3xl bg-cream border border-ecru p-4 sm:p-6"><div class="w-11 h-11 rounded-xl bg-gold/15 text-bronze flex items-center justify-center shrink-0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></div><div><h3 class="font-display text-xl sm:text-2xl leading-tight">Photos et annonces</h3><p class="text-muted text-sm sm:text-base mt-1">Reportage photo professionnel, annonce soignée, diffusion sur Airbnb, Booking et notre site de réservation.</p></div></div>
+      <div class="reveal flex gap-4 rounded-2xl sm:rounded-3xl bg-cream border border-ecru p-4 sm:p-6"><div class="w-11 h-11 rounded-xl bg-gold/15 text-bronze flex items-center justify-center shrink-0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-4 4"/></svg></div><div><h3 class="font-display text-xl sm:text-2xl leading-tight">Des prix suivis et ajustés</h3><p class="text-muted text-sm sm:text-base mt-1">Saisons, week-ends, salons et festivals : vos prix sont adaptés pour remplir sans brader.</p></div></div>
+      <div class="reveal flex gap-4 rounded-2xl sm:rounded-3xl bg-cream border border-ecru p-4 sm:p-6"><div class="w-11 h-11 rounded-xl bg-gold/15 text-bronze flex items-center justify-center shrink-0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="3.5"/><path d="m10 13 9-9M16 7l2 2M14 9l2 2"/></svg></div><div><h3 class="font-display text-xl sm:text-2xl leading-tight">Des voyageurs suivis 7j/7</h3><p class="text-muted text-sm sm:text-base mt-1">Messages, arrivées, imprévus : quelqu'un de l'équipe répond, week-ends et jours fériés compris.</p></div></div>
+      <div class="reveal flex gap-4 rounded-2xl sm:rounded-3xl bg-cream border border-ecru p-4 sm:p-6"><div class="w-11 h-11 rounded-xl bg-gold/15 text-bronze flex items-center justify-center shrink-0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="13" r="4.5"/><path d="M8 6h.01M11 6h.01"/></svg></div><div><h3 class="font-display text-xl sm:text-2xl leading-tight">Ménage soigné, linge lavé chez nous</h3><p class="text-muted text-sm sm:text-base mt-1">Contrôle après chaque séjour et blanchisserie dans nos locaux, à Chalon : des frais de ménage plus bas.</p></div></div>
+      <div class="reveal flex gap-4 rounded-2xl sm:rounded-3xl bg-cream border border-ecru p-4 sm:p-6"><div class="w-11 h-11 rounded-xl bg-gold/15 text-bronze flex items-center justify-center shrink-0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2-2 2.5-2.5z"/></svg></div><div><h3 class="font-display text-xl sm:text-2xl leading-tight">Un employé dédié à la maintenance</h3><p class="text-muted text-sm sm:text-base mt-1">Petites réparations faites en interne, photos à l'appui : moins d'artisans à faire venir.</p></div></div>
+      <div class="reveal flex gap-4 rounded-2xl sm:rounded-3xl bg-cream border border-ecru p-4 sm:p-6"><div class="w-11 h-11 rounded-xl bg-gold/15 text-bronze flex items-center justify-center shrink-0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l3 3v15H6z"/><path d="M9 12h6M9 16h6M9 8h3"/></svg></div><div><h3 class="font-display text-xl sm:text-2xl leading-tight">Un relevé chaque mois</h3><p class="text-muted text-sm sm:text-base mt-1">Séjour par séjour, avec un interlocuteur unique. Vos revenus restent visibles à tout moment dans votre espace propriétaire.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ RÉSULTATS ET LOGEMENTS ░░ -->
+<section id="resultats" class="py-12 sm:py-20 scroll-mt-24">
+  <div class="max-w-[1240px] mx-auto px-5 sm:px-8">
+    <div class="reveal max-w-2xl">
+      <p class="text-bronze text-sm font-semibold tracking-luxe uppercase mb-3 sm:mb-4">Des résultats réels, pas des promesses</p>
+      <h2 class="font-display text-3xl sm:text-5xl leading-tight">Nos logements à 15&nbsp;km autour de Chalon, sur 12&nbsp;mois.</h2>
+    </div>
+    <div class="reveal grid sm:grid-cols-3 mt-6 sm:mt-10 rounded-3xl border border-ecru bg-white divide-y sm:divide-y-0 sm:divide-x divide-ecru">
+      <div class="flex sm:block items-center gap-4 p-4 sm:p-6"><div class="font-display text-3xl sm:text-5xl text-bronze col-chiffre shrink-0">16 488</div><p class="text-muted text-sm sm:text-base sm:mt-1">nuits louées en 12 mois</p></div>
+      <div class="flex sm:block items-center gap-4 p-4 sm:p-6"><div class="font-display text-3xl sm:text-5xl text-bronze col-chiffre shrink-0">72 %</div><p class="text-muted text-sm sm:text-base sm:mt-1">de remplissage médian à Chalon-sur-Saône même, sur les nuits ouvertes à la location</p></div>
+      <div class="flex sm:block items-center gap-4 p-4 sm:p-6"><div class="font-display text-3xl sm:text-5xl text-bronze col-chiffre shrink-0">14 000 €</div><p class="text-muted text-sm sm:text-base sm:mt-1">de loyers par logement sur l'année (médiane, hors ménage)</p></div>
+    </div>
+    <p class="reveal text-muted text-sm mt-4">Remplissage calculé sur les logements loués toute l'année, de novembre 2025 à octobre 2026. Détail par type de logement et par quartier sur notre page <a href="/conciergerie-chalon-sur-saone.html" class="text-bronze underline underline-offset-4">conciergerie à Chalon-sur-Saône</a>.</p>
+    <div id="logements" class="reveal flex flex-wrap items-end justify-between gap-3 mt-12 sm:mt-20 scroll-mt-24">
+      <div class="max-w-2xl">
+        <h2 class="font-display text-2xl sm:text-4xl leading-tight">Du studio en centre-ville à la maison de campagne.</h2>
+        <p class="text-muted mt-3">Plus de la moitié des logements qui nous sont confiés sont des studios et des T2. Pas besoin d'un logement d'exception : propre et bien équipé, il trouve ses voyageurs.</p>
+      </div>
+      <a href="/catalogue.html" class="text-bronze font-semibold underline underline-offset-4">Voir les <span class="cat-count">134</span> logements</a>
+    </div>
+    <div id="galerie" class="flex sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 mt-6 sm:mt-10 overflow-x-auto sm:overflow-visible snap-x snap-mandatory scroll-px-5 sm:scroll-px-0 -mx-5 px-5 sm:mx-0 sm:px-0 pb-2"></div>
+  </div>
+</section>
+
+<!-- ░░ TARIF + ÉTAPES ░░ -->
+<section id="tarif" class="py-12 sm:py-20 bg-ink text-cream scroll-mt-24 relative overflow-hidden">
+  <div class="absolute inset-0 opacity-15" style="background:radial-gradient(circle at 85% 10%,#E0AE2C 0,transparent 45%)"></div>
+  <div class="relative max-w-[1240px] mx-auto px-5 sm:px-8 grid lg:grid-cols-2 gap-10 sm:gap-14 items-start">
+    <div class="reveal">
+      <p class="text-gold text-sm font-semibold tracking-luxe uppercase mb-3 sm:mb-4">Notre tarif</p>
+      <h2 class="font-display text-3xl sm:text-5xl leading-tight">Une seule formule, un prix clair.</h2>
+      <div class="mt-6 sm:mt-8 rounded-3xl bg-cream/5 border border-cream/15 p-5 sm:p-8">
+        <div class="flex items-end gap-3"><span class="font-display text-6xl sm:text-7xl text-gold leading-none">20 %</span><span class="text-cream/80 text-xl mb-1">TTC</span></div>
+        <p class="text-lg mt-2">soit <b>16,67 % HT</b> du montant des locations</p>
+        <p class="text-cream/60 text-sm mt-1">hors frais de plateforme, ménage et taxe de séjour</p>
+        <ul class="mt-5 space-y-2 sm:space-y-3 text-cream/90">
+          <li>✓ <b>Sans engagement</b> : un mois de préavis, sans indemnité</li>
+          <li>✓ <b>Les loyers vous sont versés directement</b> par les plateformes</li>
+          <li>✓ <b>Le ménage est payé par le voyageur</b>, pas par vous</li>
+          <li>✓ <b>Un relevé mensuel détaillé</b>, séjour par séjour</li>
+        </ul>
+        <p class="text-cream/60 text-sm mt-5">La mise en place de votre logement et les éventuels services complémentaires vous sont présentés lors de notre rendez-vous, et tout est détaillé dans votre contrat.</p>
+      </div>
+    </div>
+    <div class="reveal">
+      <p class="text-gold text-sm font-semibold tracking-luxe uppercase mb-3 sm:mb-4">Comment ça se passe</p>
+      <ol class="space-y-4">
+        <li class="flex gap-4"><span class="font-display text-3xl text-gold w-8 shrink-0">1</span><p><b>Un premier échange</b>, par téléphone ou autour d'un café à notre agence de Chalon-sur-Saône, avec une première estimation gratuite.</p></li>
+        <li class="flex gap-4"><span class="font-display text-3xl text-gold w-8 shrink-0">2</span><p><b>La visite du logement</b> : nous affinons l'estimation et vous conseillons sur l'équipement.</p></li>
+        <li class="flex gap-4"><span class="font-display text-3xl text-gold w-8 shrink-0">3</span><p><b>Le contrat, les photos et l'annonce</b> : vous signez en ligne depuis votre téléphone, nous mettons le logement en ligne.</p></li>
+        <li class="flex gap-4"><span class="font-display text-3xl text-gold w-8 shrink-0">4</span><p><b>Les premiers voyageurs</b> : nous nous occupons de tout, et vous recevez votre relevé chaque mois.</p></li>
+      </ol>
+      <a href="#estim-form" class="inline-flex items-center gap-2 rounded-full bg-gold text-ink px-7 py-3.5 mt-8 font-semibold hover:bg-[#f0c244]">Mon estimation gratuite <span aria-hidden="true">→</span></a>
+    </div>
   </div>
 </section>
 
 <!-- ░░ ICI, À CHALON ░░ -->
-<section id="secteurs" class="py-24 sm:py-28 bg-ink text-cream scroll-mt-24">
-  <div class="max-w-[1240px] mx-auto px-5 sm:px-8 grid lg:grid-cols-2 gap-12 items-center">
+<section id="secteurs" class="pt-12 sm:pt-20 scroll-mt-24">
+  <div class="max-w-[1240px] mx-auto px-5 sm:px-8 grid lg:grid-cols-2 gap-6 sm:gap-12 items-center">
+    <img class="reveal rounded-3xl w-full object-cover aspect-[16/9] lg:aspect-[4/3]" src="/img/hero-alt-agence-face.jpg" loading="lazy" width="1600" height="925" alt="L'agence SH Développement à Chalon-sur-Saône">
     <div class="reveal">
-      <p class="text-gold text-sm font-semibold tracking-luxe uppercase mb-4">Ici, à Chalon-sur-Saône</p>
-      <h2 class="font-display text-4xl sm:text-5xl leading-tight">Une conciergerie chalonnaise, pas une plateforme lointaine.</h2>
-      <p class="text-cream/80 text-lg mt-5 leading-relaxed">Notre agence et notre blanchisserie sont au centre-ville. Nos équipes vivent dans le Chalonnais et interviennent dans la journée, à Chalon.</p>
-      <p class="text-cream/60 mt-4 leading-relaxed">Saint-Vincent, l'île Saint-Laurent, la gare, Saint-Cosme : nous connaissons chaque quartier, ses voyageurs et sa demande, du centre hospitalier au festival Chalon dans la rue.</p>
+      <p class="text-bronze text-sm font-semibold tracking-luxe uppercase mb-3 sm:mb-4">Ici, à Chalon-sur-Saône</p>
+      <h2 class="font-display text-3xl sm:text-5xl leading-tight">Une conciergerie chalonnaise, pas une plateforme lointaine.</h2>
+      <p class="text-muted sm:text-lg mt-4 leading-relaxed">Notre agence et notre blanchisserie sont au centre-ville. Nos équipes vivent dans le Chalonnais et interviennent dans la journée, à Chalon. De Saint-Vincent à Saint-Cosme, de la gare au centre hospitalier, nous connaissons chaque quartier et ses voyageurs.</p>
     </div>
-    <img class="reveal rounded-3xl w-full object-cover aspect-[4/3]" src="/img/hero-alt-agence-face.jpg" loading="lazy" alt="L'agence SH Développement à Chalon-sur-Saône">
   </div>
 </section>
 
 <!-- ░░ FAQ ░░ -->
-<section id="faq" class="py-24 sm:py-28 scroll-mt-24">
+<section id="faq" class="py-14 sm:py-24 scroll-mt-24">
   <div class="max-w-3xl mx-auto px-5 sm:px-8">
-    <h2 class="reveal font-display text-4xl sm:text-5xl text-center">Vos questions</h2>
-    <div class="reveal mt-10 divide-y divide-ecru border-y border-ecru">
-      <details class="py-5"><summary class="flex justify-between items-center gap-4 cursor-pointer font-display text-xl">Mon logement peut-il vous intéresser ?<span class="chev transition text-bronze"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></summary><p class="text-muted mt-3">Oui, très probablement. Nous louons des studios, des appartements et des maisons, en ville comme à la campagne : plus de la moitié des logements qui nous sont confiés sont des studios et des T2. S'il manque un équipement, nous vous le disons lors de la visite, sans vous imposer de gros travaux.</p></details>
-      <details class="py-5"><summary class="flex justify-between items-center gap-4 cursor-pointer font-display text-xl">Quels sont vos frais ?<span class="chev transition text-bronze"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></summary><p class="text-muted mt-3">20 % TTC du montant des locations, soit 16,67 % HT, hors frais de plateforme, ménage et taxe de séjour. La mise en place et les éventuels services complémentaires vous sont présentés en rendez-vous et détaillés au contrat.</p></details>
-      <details class="py-5"><summary class="flex justify-between items-center gap-4 cursor-pointer font-display text-xl">Quelle est la durée d'engagement ?<span class="chev transition text-bronze"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></summary><p class="text-muted mt-3">Aucune durée minimale : vous pouvez arrêter à tout moment avec un mois de préavis, sans indemnité.</p></details>
-      <details class="py-5"><summary class="flex justify-between items-center gap-4 cursor-pointer font-display text-xl">Qui encaisse les loyers ?<span class="chev transition text-bronze"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></summary><p class="text-muted mt-3">Vous. Les plateformes vous versent les loyers directement ; notre commission est retenue par Airbnb ou prélevée pour Booking et les réservations directes, avec un relevé mensuel détaillé.</p></details>
-      <details class="py-5"><summary class="flex justify-between items-center gap-4 cursor-pointer font-display text-xl">Faut-il déclarer mon meublé de tourisme ?<span class="chev transition text-bronze"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></summary><p class="text-muted mt-3">Oui, en mairie, avec un numéro d'enregistrement à afficher sur les annonces. Nous vous accompagnons dans la démarche et dans la collecte de la taxe de séjour.</p></details>
-      <details class="py-5"><summary class="flex justify-between items-center gap-4 cursor-pointer font-display text-xl">Où intervenez-vous ?<span class="chev transition text-bronze"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></summary><p class="text-muted mt-3">Depuis notre agence de Chalon-sur-Saône : tout le Grand Chalon, la Côte chalonnaise, Chagny, Beaune, Tournus et Mâcon.</p></details>
+    <h2 class="reveal font-display text-3xl sm:text-5xl text-center">Vos questions</h2>
+    <div class="reveal mt-6 sm:mt-10 divide-y divide-ecru border-y border-ecru">
+      <details class="py-4 sm:py-5"><summary class="flex justify-between items-center gap-4 cursor-pointer font-display text-lg sm:text-xl">Mon logement peut-il vous intéresser ?<span class="chev transition text-bronze"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></summary><p class="text-muted mt-3">Oui, très probablement. Nous louons des studios, des appartements et des maisons, en ville comme à la campagne : plus de la moitié des logements qui nous sont confiés sont des studios et des T2. S'il manque un équipement, nous vous le disons lors de la visite, sans vous imposer de gros travaux.</p></details>
+      <details class="py-4 sm:py-5"><summary class="flex justify-between items-center gap-4 cursor-pointer font-display text-lg sm:text-xl">Quels sont vos frais ?<span class="chev transition text-bronze"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></summary><p class="text-muted mt-3">20 % TTC du montant des locations, soit 16,67 % HT, hors frais de plateforme, ménage et taxe de séjour. La mise en place et les éventuels services complémentaires vous sont présentés en rendez-vous et détaillés au contrat.</p></details>
+      <details class="py-4 sm:py-5"><summary class="flex justify-between items-center gap-4 cursor-pointer font-display text-lg sm:text-xl">Quelle est la durée d'engagement ?<span class="chev transition text-bronze"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></summary><p class="text-muted mt-3">Aucune durée minimale : vous pouvez arrêter à tout moment avec un mois de préavis, sans indemnité.</p></details>
+      <details class="py-4 sm:py-5"><summary class="flex justify-between items-center gap-4 cursor-pointer font-display text-lg sm:text-xl">Qui encaisse les loyers ?<span class="chev transition text-bronze"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></summary><p class="text-muted mt-3">Vous. Les plateformes vous versent les loyers directement ; notre commission est retenue par Airbnb ou prélevée pour Booking et les réservations directes, avec un relevé mensuel détaillé.</p></details>
+      <details class="py-4 sm:py-5"><summary class="flex justify-between items-center gap-4 cursor-pointer font-display text-lg sm:text-xl">Faut-il déclarer mon meublé de tourisme ?<span class="chev transition text-bronze"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></summary><p class="text-muted mt-3">Oui, en mairie, avec un numéro d'enregistrement à afficher sur les annonces. Nous vous accompagnons dans la démarche et dans la collecte de la taxe de séjour.</p></details>
+      <details class="py-4 sm:py-5"><summary class="flex justify-between items-center gap-4 cursor-pointer font-display text-lg sm:text-xl">Où intervenez-vous ?<span class="chev transition text-bronze"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></summary><p class="text-muted mt-3">Depuis notre agence de Chalon-sur-Saône : tout le Grand Chalon, la Côte chalonnaise, Chagny, Beaune, Tournus et Mâcon.</p></details>
     </div>
   </div>
 </section>
 
 <!-- ░░ CONTACT ░░ -->
-<section id="contact" class="pb-28 scroll-mt-24">
-  <div class="max-w-[1240px] mx-auto px-5 sm:px-8">
-    <div class="reveal rounded-[2rem] bg-brown text-cream px-6 sm:px-12 py-12 grid lg:grid-cols-2 gap-10 items-center">
-      <div>
-        <p class="text-gold text-sm font-semibold tracking-luxe uppercase mb-4">Estimation gratuite</p>
-        <h2 class="font-display text-4xl sm:text-5xl leading-tight">Parlons de votre projet autour d'un café, à Chalon-sur-Saône.</h2>
-        <p class="text-cream/80 text-lg mt-5">Un appel de dix minutes suffit pour faire le point sur votre logement, quel qu'il soit. Réponse sous 24 h.</p>
-        <div class="flex flex-wrap gap-3 mt-7">
-          <a href="tel:+33659327710" class="rounded-full bg-gold text-ink px-6 py-3 font-semibold">06 59 32 77 10</a>
-          <a href="https://wa.me/33659327710" class="rounded-full border border-cream/40 px-6 py-3 font-semibold">WhatsApp</a>
-        </div>
-        <div class="flex flex-wrap items-center justify-between gap-4 mt-8 pt-6 border-t border-cream/15">
-          <p class="flex items-start gap-3"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" width="22" height="22" aria-hidden="true" class="mt-0.5 shrink-0 text-gold"><path d="M128,64a40,40,0,1,0,40,40A40,40,0,0,0,128,64Zm0,64a24,24,0,1,1,24-24A24,24,0,0,1,128,128Zm0-112a88.1,88.1,0,0,0-88,88c0,31.4,14.51,64.68,42,96.25a254.19,254.19,0,0,0,41.45,38.3,8,8,0,0,0,9.18,0A254.19,254.19,0,0,0,174,200.25c27.45-31.57,42-64.85,42-96.25A88.1,88.1,0,0,0,128,16Zm0,206c-16.53-13-72-60.75-72-118a72,72,0,0,1,144,0C200,161.23,144.53,209,128,222Z"/></svg><span>50 avenue Monnot<br>71100 Chalon-sur-Saône</span></p>
-          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=50%20avenue%20Monnot%2C%2071100%20Chalon-sur-Sa%C3%B4ne" target="_blank" rel="noopener" aria-label="Itinéraire vers notre agence, 50 avenue Monnot à Chalon-sur-Saône (Google Maps)" class="rounded-full border border-gold text-gold px-6 py-3 font-semibold">Itinéraire</a>
-        </div>
+<section id="contact" class="pb-20 sm:pb-28 scroll-mt-24">
+  <div id="estimation" class="max-w-[1240px] mx-auto px-5 sm:px-8 scroll-mt-24">
+    <div class="reveal rounded-[2rem] bg-brown text-cream p-5 sm:px-12 sm:py-12 grid lg:grid-cols-2 gap-6 lg:gap-10 items-start">
+      <div class="pt-3 lg:pt-0">
+        <p class="text-gold text-sm font-semibold tracking-luxe uppercase mb-3 sm:mb-4">Estimation gratuite</p>
+        <h2 class="font-display text-3xl sm:text-5xl leading-tight">Combien votre logement peut-il vous rapporter ?</h2>
+        <p class="text-cream/80 sm:text-lg mt-4">Pas un calcul automatique : nous comparons votre logement à ceux que nous louons déjà près de chez vous.</p>
       </div>
-      <form id="estim-form" action="https://sh-formulaires.sh-developpement.workers.dev/envoi" method="POST" class="bg-cream text-ink rounded-3xl p-6 sm:p-8">
+      <form id="estim-form" action="https://sh-formulaires.sh-developpement.workers.dev/envoi" method="POST" class="lg:row-span-2 bg-cream text-ink rounded-3xl p-5 sm:p-8" style="scroll-margin-top:92px">
           <input type="hidden" name="_subject" value="Nouvelle demande d'estimation (site SH)">
           <input type="hidden" name="_template" value="table">
           <input type="hidden" name="_captcha" value="false">
           <input type="hidden" name="_next" value="https://www.sh-developpement.fr/merci.html">
           <input type="hidden" name="_autoresponse" value="Bonjour, merci pour votre demande d'estimation. Nous l'avons bien reçue et revenons vers vous sous 24 h. L'équipe SH Développement">
           <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
-        <p class="text-[11px] font-bold uppercase tracking-wide text-cocoa">Vous êtes</p>
-        <div class="flex flex-wrap gap-2 mt-2" id="profils">
+        <p class="font-display text-xl sm:text-3xl leading-tight">Mon estimation gratuite</p>
+        <p class="text-muted text-sm mt-1">Réponse sous 24 h, sans engagement.</p>
+        <div class="flex flex-wrap gap-2 mt-4" id="profils" role="radiogroup" aria-label="Vous êtes">
           <label class="cursor-pointer"><input type="radio" name="Profil" value="Propriétaire" class="peer sr-only" checked><span class="inline-block rounded-full border border-ecru px-4 py-2 text-sm peer-checked:bg-ink peer-checked:text-cream">Propriétaire</span></label>
           <label class="cursor-pointer"><input type="radio" name="Profil" value="Investisseur" class="peer sr-only"><span class="inline-block rounded-full border border-ecru px-4 py-2 text-sm peer-checked:bg-ink peer-checked:text-cream">Investisseur</span></label>
-          <label class="cursor-pointer"><input type="radio" name="Profil" value="Voyageur" class="peer sr-only"><span class="inline-block rounded-full border border-ecru px-4 py-2 text-sm peer-checked:bg-ink peer-checked:text-cream">Voyageur</span></label>
         </div>
-        <div class="grid sm:grid-cols-2 gap-3 mt-5">
-          <input name="Nom" required aria-label="Nom et prénom" placeholder="Nom et prénom *" class="rounded-xl border border-ecru bg-white px-4 py-3">
+        <div class="grid sm:grid-cols-2 gap-3 mt-4">
+          <input name="Nom" required autocomplete="name" aria-label="Nom et prénom" placeholder="Nom et prénom *" class="rounded-xl border border-ecru bg-white px-4 py-3">
           <input name="Commune" aria-label="Commune du logement" placeholder="Commune du logement" class="rounded-xl border border-ecru bg-white px-4 py-3">
-          <input name="Téléphone" type="tel" aria-label="Téléphone" placeholder="Téléphone" class="rounded-xl border border-ecru bg-white px-4 py-3">
-          <input name="Email" type="email" aria-label="E-mail" placeholder="E-mail" class="rounded-xl border border-ecru bg-white px-4 py-3">
+          <input name="Téléphone" type="tel" autocomplete="tel" aria-label="Téléphone" placeholder="Téléphone" class="rounded-xl border border-ecru bg-white px-4 py-3">
+          <input name="Email" type="email" autocomplete="email" aria-label="E-mail" placeholder="E-mail" class="rounded-xl border border-ecru bg-white px-4 py-3">
         </div>
-        <p id="info-contact" class="text-xs text-muted mt-2">Téléphone ou e-mail : l'un des deux suffit.</p>
-        <textarea name="Message" rows="3" aria-label="Votre message" placeholder="Votre message (facultatif)" class="w-full mt-3 rounded-xl border border-ecru bg-white px-4 py-3"></textarea>
-        <button class="w-full mt-4 rounded-full bg-ink text-cream py-3.5 font-semibold hover:bg-brown">Recevoir mon estimation gratuite</button>
+        <p id="info-contact" class="text-xs text-muted mt-2">Téléphone ou e-mail : l'un des deux suffit.</p>
+        <button class="bouton-envoi w-full mt-4 rounded-full bg-ink text-cream py-3.5 font-semibold hover:bg-brown">Recevoir mon estimation gratuite</button>
         <p class="text-muted text-xs mt-3">Vos informations servent uniquement à vous recontacter. <a href="/confidentialite.html" class="underline">Confidentialité</a>.</p>
+        <p class="text-muted text-xs mt-2">Vous cherchez un logement pour un séjour ? <a href="/catalogue.html" class="underline">Voir nos logements</a>.</p>
       </form>
+      <div>
+        <p class="font-semibold">Ce que nous vous remettons :</p>
+        <ul class="mt-3 space-y-2 text-cream/85">
+          <li>✓ <b>Le revenu attendu</b> sur l'année, mois par mois</li>
+          <li>✓ <b>Ce qu'il vous reste, net</b>, après les plateformes et notre commission</li>
+          <li>✓ <b>La comparaison</b> avec nos logements de même taille dans votre secteur</li>
+        </ul>
+        <div class="flex flex-wrap gap-3 mt-6">
+          <a href="tel:+33659327710" class="rounded-full bg-gold text-ink px-6 py-3 font-semibold">06 59 32 77 10</a>
+          <a href="https://wa.me/33659327710" class="rounded-full border border-cream/40 px-6 py-3 font-semibold">WhatsApp</a>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-4 mt-6 pt-5 border-t border-cream/15">
+          <p class="flex items-start gap-3"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" width="22" height="22" aria-hidden="true" class="mt-0.5 shrink-0 text-gold"><path d="M128,64a40,40,0,1,0,40,40A40,40,0,0,0,128,64Zm0,64a24,24,0,1,1,24-24A24,24,0,0,1,128,128Zm0-112a88.1,88.1,0,0,0-88,88c0,31.4,14.51,64.68,42,96.25a254.19,254.19,0,0,0,41.45,38.3,8,8,0,0,0,9.18,0A254.19,254.19,0,0,0,174,200.25c27.45-31.57,42-64.85,42-96.25A88.1,88.1,0,0,0,128,16Zm0,206c-16.53-13-72-60.75-72-118a72,72,0,0,1,144,0C200,161.23,144.53,209,128,222Z"/></svg><span>50 avenue Monnot<br>71100 Chalon-sur-Saône</span></p>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=50%20avenue%20Monnot%2C%2071100%20Chalon-sur-Sa%C3%B4ne" target="_blank" rel="noopener" aria-label="Itinéraire vers notre agence, 50 avenue Monnot à Chalon-sur-Saône (Google Maps)" class="rounded-full border border-gold text-gold px-6 py-3 font-semibold">Itinéraire</a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<footer class="bg-ink text-cream/70 pt-14 pb-28 sm:pb-14">
+<footer class="bg-ink text-cream/70 pt-10 sm:pt-14 pb-28 sm:pb-14">
   <div class="max-w-[1240px] mx-auto px-5 sm:px-8 grid sm:grid-cols-3 gap-8 text-sm">
     <div><p class="font-display text-2xl text-cream">SH Développement</p><p class="mt-3">Conciergerie et locations de courte durée à Chalon-sur-Saône et en Saône-et-Loire.</p><p class="mt-3"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=50%20avenue%20Monnot%2C%2071100%20Chalon-sur-Sa%C3%B4ne" target="_blank" rel="noopener" class="hover:text-gold">50 avenue Monnot, 71100 Chalon-sur-Saône</a></p></div>
     <div><p class="text-cream font-semibold">Propriétaires</p><ul class="mt-3 space-y-2"><li><a href="/" class="hover:text-gold">Conciergerie à Chalon-sur-Saône</a></li><li><a href="/conciergerie-macon.html" class="hover:text-gold">Conciergerie à Mâcon</a></li><li><a href="/conciergerie-tournus.html" class="hover:text-gold">Conciergerie à Tournus</a></li><li><a href="/conseils-proprietaires.html" class="hover:text-gold">Conseils propriétaires</a></li></ul></div>
@@ -504,12 +457,10 @@
 <!-- ░░ BOUTONS FLOTTANTS (téléphone) ░░ -->
 <div class="fixed bottom-4 left-[66px] right-4 z-50 flex gap-3 sm:hidden">
   <a href="tel:+33659327710" class="flex-1 text-center rounded-full bg-ink text-cream py-3.5 font-semibold shadow-xl inline-flex items-center justify-center gap-2"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.69 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.33 1.85.56 2.81.69A2 2 0 0 1 22 16.92z"/></svg> Appeler</a>
-  <a href="#contact" class="flex-1 text-center rounded-full bg-gold text-ink py-3.5 font-semibold shadow-xl">Estimation</a>
+  <a href="#estim-form" class="flex-1 text-center rounded-full bg-gold text-ink py-3.5 font-semibold shadow-xl">Estimation</a>
 </div>
 
 <script>
-// années à Chalon
-document.querySelectorAll('.sh-annees').forEach(function(e){ e.textContent = Math.max(6, new Date().getFullYear() - 2020); });
 // apparitions au défilement
 (function(){ var io = 'IntersectionObserver' in window ? new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('vu'); io.unobserve(e.target); } }); }, {threshold:.12}) : null;
   document.querySelectorAll('.reveal').forEach(function(el){ io ? io.observe(el) : el.classList.add('vu'); }); })();
@@ -530,7 +481,7 @@ fetch('/data.json').then(function(r){return r.json();}).then(function(d){
   if(d.count){ document.getElementById('stat-count').textContent=d.count; document.querySelectorAll('.cat-count').forEach(function(e){ e.textContent=d.count; }); }
   var g=document.getElementById('galerie');
   (d.featured||[]).slice(0,8).forEach(function(f){
-    var a=document.createElement('a'); a.href='/bien/'+f.id+'/'; a.className='reveal vu group rounded-3xl overflow-hidden bg-cream border border-ecru block';
+    var a=document.createElement('a'); a.href='/bien/'+f.id+'/'; a.className='reveal vu group snap-start shrink-0 carte-logement rounded-3xl overflow-hidden bg-cream border border-ecru block';
     a.innerHTML='<div class="aspect-[4/3] overflow-hidden"><img src="'+f.cover+'" loading="lazy" alt="" class="w-full h-full object-cover group-hover:scale-105 transition duration-500"></div><div class="p-5"><p class="font-display text-xl leading-tight">'+f.name.replace(/</g,'')+'</p><p class="text-muted text-sm mt-1">'+(f.bedrooms===0?'Studio':(f.bedrooms===1?'1 chambre':(f.bedrooms?f.bedrooms+' chambres':'')))+(f.bedrooms!=null?' · ':'')+f.city+(f.rating?' · ★ '+String(f.rating).replace('.',',')+'/10':'')+'</p></div>';
     g.appendChild(a);
   });
