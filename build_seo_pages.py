@@ -406,7 +406,7 @@ def revenue_table(block, place):
 <thead><tr><th>Type de bien</th><th>Prix médian / nuit</th><th>Revenus nets / mois à 55 % d'occupation</th><th>à 70 % d'occupation</th></tr></thead>
 <tbody>{rows}</tbody>
 </table>
-<p class="text-sm text-ink/70">Prix médians réellement pratiqués sur les logements que nous gérons.{star} Les montants indiqués sont ce qui vous revient <em>après</em> commissions de plateforme et frais de conciergerie, hors charges, taxe de séjour et fiscalité. Ce sont des ordres de grandeur : seule une étude de votre bien permet une projection fiable. <a href="/#contact">Demandez votre estimation gratuite</a>.</p>"""
+<p class="text-sm text-ink/70">Prix médians réellement pratiqués sur les logements qui nous sont confiés.{star} Les montants indiqués sont ce qui vous revient <em>après</em> commissions de plateforme et frais de conciergerie, hors charges, taxe de séjour et fiscalité. Ce sont des ordres de grandeur : seule une étude de votre bien permet une projection fiable. <a href="/#contact">Demandez votre estimation gratuite</a>.</p>"""
 
 
 SERVICES = """<h2>Ce que nous prenons en charge</h2>
@@ -663,7 +663,7 @@ CITY_PAGES = [
 <p>Ces atouts correspondent exactement à ce que recherchent trois segments très rentables : les familles, les groupes d'amis, et la clientèle professionnelle en mission longue qui préfère un logement spacieux à une chambre d'hôtel. Ces trois segments réservent des séjours plus longs, génèrent moins de ménages par mois et laissent de meilleures notes.</p>
 <p>La condition, c'est le positionnement de l'annonce. Un logement à Saint-Rémy annoncé comme « appartement à Saint-Rémy » sera invisible. Le même bien annoncé sur « Chalon-sur-Saône, à 6 minutes du centre, parking privé et jardin » capte l'intégralité du trafic de recherche sur Chalon. C'est un travail de rédaction et de paramétrage, pas de chance.</p>""",
         "quartiers": """<h2>Les communes où nous intervenons</h2>
-<p>Nous gérons des logements dans l'ensemble du Chalonnais et au-delà, notamment à Saint-Rémy, Saint-Marcel, Champforgeuil, Fragnes-La Loyère, Lux, Saint-Loup-de-Varennes, La Charmée, Beaumont-sur-Grosne, Saint-Germain-du-Plain, Dracy-le-Fort, Givry, Chagny et Le Creusot.</p>
+<p>Nous nous occupons de logements dans l'ensemble du Chalonnais et au-delà, notamment à Saint-Rémy, Saint-Marcel, Champforgeuil, Fragnes-La Loyère, Lux, Saint-Loup-de-Varennes, La Charmée, Beaumont-sur-Grosne, Saint-Germain-du-Plain, Dracy-le-Fort, Givry, Chagny et Le Creusot.</p>
 <p>Si votre commune ne figure pas dans cette liste, cela ne veut pas dire que nous ne pouvons pas intervenir : notre zone d'intervention couvre l'ensemble du département de Saône-et-Loire et déborde sur la Côte-d'Or. Le seul critère réel est la capacité de nos équipes de ménage à assurer une rotation le jour même entre deux séjours. Dites-nous où se trouve votre bien, nous vous répondrons franchement.</p>""",
     },
 ]
@@ -672,7 +672,7 @@ CITY_PAGES = [
 def city_faq(place, block):
     med = f"{block['median']} €" if block["median"] else "variable"
     n = block["n"]
-    parc = (f"Nous gérons actuellement {n} logement{'s' if n > 1 else ''} sur ce secteur"
+    parc = (f"{n} logement{'s' if n > 1 else ''} nous {'sont' if n > 1 else 'est'} confié{'s' if n > 1 else ''} sur ce secteur"
             if n else "Nous intervenons sur ce secteur")
     return [
         (f"Combien coûte une conciergerie à {place} ?",
@@ -702,7 +702,7 @@ def city_faq(place, block):
          "En cas de dommage, nous constituons le dossier et engageons la procédure auprès de la plateforme "
          "ou de l'assurance, dépôt de garantie à l'appui, sans que vous ayez à intervenir. Nous vous "
          "tenons informé à chaque étape."),
-        (f"{parc} : puis-je voir ce que vous gérez ?",
+        (f"{parc} : puis-je {'les voir' if n > 1 else 'voir vos logements'} ?",
          "Oui, l'intégralité de nos logements est visible publiquement sur notre "
          '<a href="/catalogue.html">catalogue en ligne</a>, avec les photographies, les descriptifs '
          "et les notes réellement laissées par les voyageurs. C'est le meilleur moyen de juger de "
@@ -721,7 +721,7 @@ def build_city_page(cfg, by_city, global_med, nav_links):
                 if block["rating"] and block["nrated"] >= 2 else "")
         parc_para = (
             f'<h2>Notre parc sur {place}</h2>'
-            f"<p>Nous gérons actuellement <strong>{n} logement{'s' if n > 1 else ''}</strong> "
+            f"<p>Nous nous occupons actuellement de <strong>{n} logement{'s' if n > 1 else ''}</strong> "
             f"sur ce secteur.{note}, sur la base des avis publiés par les voyageurs eux-mêmes. "
             f'Vous pouvez les consulter un par un dans notre <a href="/catalogue.html?q='
             f'{cfg["cities"][0].replace(" ", "+")}">catalogue public</a> : photographies, '
@@ -781,7 +781,7 @@ def build_city_page(cfg, by_city, global_med, nav_links):
     trail = [("Accueil", "/"),
              (f"Conciergerie à {cfg['nav_label']}", "/" + cfg["slug"])]
 
-    lede = (f"Nous gérons {n} logement{'s' if n > 1 else ''} sur ce secteur, de la mise en ligne "
+    lede = (f"{n} logement{'s' if n > 1 else ''} nous {'sont' if n > 1 else 'est'} confié{'s' if n > 1 else ''} sur ce secteur, de la mise en ligne "
             f"de l'annonce au ménage entre deux séjours. Vous gardez votre bien, nous nous occupons "
             f"du reste." if n else
             "De la mise en ligne de l'annonce au ménage entre deux séjours : vous gardez votre bien, "
@@ -946,15 +946,15 @@ def articles(stats):
     arts.append({
         "slug": "rentabilite-location-courte-duree-chalon.html",
         "title": "Combien rapporte un Airbnb à Chalon-sur-Saône ? | SH Développement",
-        "desc": "Prix par nuit, taux d'occupation, charges réelles : les chiffres d'un meublé touristique à Chalon-sur-Saône, à partir de notre parc en gestion.",
+        "desc": "Prix par nuit, taux d'occupation, charges réelles : les chiffres d'un meublé touristique à Chalon-sur-Saône, à partir des logements qui nous sont confiés.",
         "kicker": "Conseils propriétaires · Rentabilité",
         "h1": "Combien rapporte réellement un Airbnb à Chalon-sur-Saône ?",
-        "lede": "La question que tout propriétaire se pose, et à laquelle presque personne ne répond avec des chiffres vérifiables. Voici les nôtres, issus des logements que nous gérons réellement.",
+        "lede": "La question que tout propriétaire se pose, et à laquelle presque personne ne répond avec des chiffres vérifiables. Voici les nôtres, issus des logements qui nous sont réellement confiés.",
         "date": "2026-08-15",
         "body": f"""<p>La plupart des articles qui traitent de la rentabilité d'un meublé touristique reposent sur des moyennes nationales ou sur des simulations. Nous préférons partir de ce que nous observons directement sur notre parc chalonnais, actualisé automatiquement à chaque mise à jour de ce site.</p>
 
 <h2>Le prix par nuit : le chiffre qui trompe le plus</h2>
-<p>Sur les logements que nous gérons à Chalon-sur-Saône, le prix médian s'établit autour de <strong>{med} € la nuit</strong>. C'est un chiffre utile, mais c'est aussi le plus mal interprété de tous, pour deux raisons.</p>
+<p>Sur les logements qui nous sont confiés à Chalon-sur-Saône, le prix médian s'établit autour de <strong>{med} € la nuit</strong>. C'est un chiffre utile, mais c'est aussi le plus mal interprété de tous, pour deux raisons.</p>
 <p>D'abord parce qu'il s'agit d'une médiane sur des biens très différents, du studio étudiant à la maison familiale. Ensuite et surtout parce que <strong>le prix par nuit ne dit rien du revenu</strong>. Un logement affiché à 80 € qui se loue dix nuits par mois rapporte moins qu'un logement à 55 € qui s'en loue vingt-deux. C'est le produit des deux qui compte, et c'est précisément ce que la plupart des propriétaires en autogestion optimisent mal.</p>
 
 {tbl}
