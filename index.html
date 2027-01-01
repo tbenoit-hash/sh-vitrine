@@ -494,5 +494,15 @@ document.querySelector('#contact form').addEventListener('submit',function(e){ v
 <script defer src="/envoi.js"></script>
 <script defer src="/analytics.js"></script>
 <script defer src="/lang.js"></script>
+<script>
+/* Arrivée depuis une autre page par /#estimation : aller au formulaire, une fois la page complète */
+(function(){
+  if(location.hash!=='#estimation')return;
+  var bouge=false;
+  ['wheel','touchstart','keydown'].forEach(function(e){addEventListener(e,function(){bouge=true},{once:true,passive:true})});
+  function aller(){var f=document.getElementById('estim-form'); if(f&&!bouge)f.scrollIntoView({behavior:'instant',block:'start'})}
+  addEventListener('load',function(){aller();setTimeout(aller,500);setTimeout(aller,1300)});
+})();
+</script>
 </body>
 </html>
