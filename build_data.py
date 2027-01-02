@@ -454,6 +454,119 @@ def build_dispo_index(days=400):
     print(f"dispo.json : {len(idx)} logements (fenêtre {days} j)")
 
 
+CXL_DAYS = {530460: (14, 7), 530461: (30, 14)}   # mêmes règles que logement.html
+
+
+def _from_price(here, r):
+    """Prix « Dès » affiché par la fiche : la nuit libre la moins chère des 4 prochains mois,
+    frais par carte compris (même calcul que fromPrice() dans logement.html)."""
+    import datetime
+    try:
+        av = json.load(open(os.path.join(here, "avail", f"{r['id']}.json"), encoding="utf-8"))
+    except Exception:
+        return r.get("price")
+    today = datetime.date.today()
+    lo, hi = today.isoformat(), (today + datetime.timedelta(days=120)).isoformat()
+    vals = [v for d, v in (av.get("days") or {}).items() if lo <= d < hi and v and v > 0]
+    if not vals:
+        return r.get("price")
+    pct = sum(f["a"] for f in (av.get("fees") or []) if f.get("p") and f.get("r")) / 100
+    return int(min(vals) * (av.get("markup") or 1) * (1 + pct) + 0.5)
+
+
+def _desc_html(text, e):
+    """Descriptif complet en HTML (même découpage que formatDesc() dans logement.html)."""
+    out, ul = [], False
+    for l in (x.strip() for x in str(text or "").split("\n")):
+        if not l or re.match(r"copyright", l, re.I) or re.search(r"tous droits réservés", l, re.I):
+            continue
+        m = re.match(r"(?:[-\u2013\u2014•·→▪►✓✔*]|\d+[.)])\s*(.+)$", l)
+        if m:
+            if not ul:
+                out.append("<ul>"); ul = True
+            out.append(f"<li>{e(m.group(1))}</li>"); continue
+        if ul:
+            out.append("</ul>"); ul = False
+        if len(l) < 80 and re.search(r"[:：]$", l):
+            out.append("<h3>" + e(re.sub(r"\s*[:：]$", "", l)) + "</h3>")
+        else:
+            out.append(f"<p>{e(l)}</p>")
+    return "".join(out) + ("</ul>" if ul else "")
+
+
+def _static_listing(r, price, e):
+    """Fiche complète écrite en clair dans la page. Google, Bing et ChatGPT lisent ce texte sans
+    exécuter le JavaScript ; pour le voyageur, l'affichage interactif le remplace aussitôt."""
+    name, city = r.get("name") or f"Logement {r['id']}", r.get("city") or "Bourgogne"
+    pl = lambda n, w: f"{n} {w}" + ("s" if n > 1 else "")
+    guests = int(r.get("guests") or 2)
+    beds, baths = int(r.get("bedrooms") or 0), int(r.get("bathrooms") or 1)
+    note = f"{float(r['rating']):.1f}".replace(".", ",") if r.get("rating") else ""
+    nb = r.get("reviewCount")
+    photo = ((r.get("photos") or [None])[0]) or r.get("cover")
+    sub = (f"<span><b>{note}/10</b>" + (f" ({nb} avis)" if nb else "") + "</span>") if note else ""
+    parts = [f'<nav class="rs-crumb" aria-label="Fil d\'Ariane"><a href="/catalogue.html">Nos logements</a>'
+             f'<span aria-hidden="true">/</span><span>{e(city)}</span></nav>',
+             f'<div class="rs-titlebar"><div><h1 class="rs-h1">{e(name)}</h1><p class="rs-sub">{sub}<span>{e(city)}</span></p></div></div>']
+    if photo:
+        parts.append(f'<div class="rs-galwrap"><div class="rs-gal n1"><img src="{e(photo)}" alt="{e(name)}, {e(city)}"></div></div>')
+    info = [pl(guests, "voyageur"), pl(beds, "chambre") if beds else "studio",
+            f"{baths} salle" + ("s" if baths > 1 else "") + " de bain"]
+    lead = f"{name} accueille jusqu'à {pl(guests, 'voyageur')} à {city}, en Bourgogne ({', '.join(info[1:])})."
+    if price:
+        lead += f" En réservation directe, dès {price} € la nuit."
+    parts.append(f'<section class="rs-sec"><p class="rs-lead">{e(lead)}</p></section>')
+    desc = _desc_html(r.get("description"), e)
+    if desc:
+        parts.append(f'<section class="rs-sec"><h2 class="rs-h2">Le logement</h2><div class="rs-desc">{desc}</div></section>')
+    if r.get("amenities"):
+        parts.append('<section class="rs-sec"><h2 class="rs-h2">Les équipements</h2><p>' + e(", ".join(r["amenities"])) + ".</p></section>")
+    revs = [v for v in (r.get("reviews") or []) if v.get("text")]
+    if revs:
+        parts.append('<section class="rs-sec"><h2 class="rs-h2">Les avis des voyageurs</h2>' + "".join(
+            f'<figure class="rs-rev"><blockquote>{e(v["text"])}</blockquote><figcaption>{e(v.get("name") or "Voyageur")}</figcaption></figure>'
+            for v in revs) + "</section>")
+    know = []
+    if r.get("checkIn"):
+        know.append(f"Arrivée à partir de {int(r['checkIn'])} h.")
+    if r.get("checkOut"):
+        know.append(f"Départ avant {int(r['checkOut'])} h.")
+    cx = CXL_DAYS.get(r.get("cxl"))
+    if cx:
+        know.append(f"Annulation gratuite jusqu'à {cx[0]} jours avant l'arrivée, puis remboursée à 50 % jusqu'à {cx[1]} jours avant.")
+    parts.append('<section class="rs-sec"><h2 class="rs-h2">Bon à savoir</h2><p>' + e(" ".join(know)) +
+                 ' Logement confié à SH Développement, conciergerie à Chalon-sur-Saône : <a href="tel:+33659327710">06 59 32 77 10</a>.</p>'
+                 '<p><a href="/catalogue.html">Voir tous nos logements</a></p></section>')
+    return "".join(parts)
+
+
+def patch_catalogue_list(records):
+    """Liste de tous les logements par ville, en vrais liens, au bas du catalogue : sans elle,
+    les moteurs ne trouvent aucune fiche en lisant la page (grille construite en JavaScript)."""
+    import html as _h
+    here = os.path.dirname(os.path.abspath(__file__))
+    p = os.path.join(here, "catalogue.html")
+    s = open(p, encoding="utf-8").read()
+    a, b = "<!-- LISTE-VILLES -->", "<!-- /LISTE-VILLES -->"
+    if a not in s or b not in s:
+        return
+    towns = {}
+    for r in records:
+        towns.setdefault(r.get("city") or "Bourgogne", []).append(r)
+    e = lambda t: _h.escape(str(t), quote=True)
+    blocks = []
+    for city, rs in sorted(towns.items(), key=lambda kv: (-len(kv[1]), kv[0])):
+        links = "".join(f'<li><a href="/bien/{r["id"]}/">{e(r.get("name") or r["id"])}</a> '
+                        f'({int(r.get("guests") or 2)} pers.)</li>'
+                        for r in sorted(rs, key=lambda x: str(x.get("name") or "").lower()))
+        blocks.append(f'<div><h3>{e(city)}</h3><ul>{links}</ul></div>')
+    s2 = s[:s.index(a) + len(a)] + "\n" + "\n".join(blocks) + "\n" + s[s.index(b):]
+    if s2 != s:
+        with open(p, "w", encoding="utf-8") as f:
+            f.write(s2)
+    print(f"catalogue.html : liste par ville ({len(records)} logements, {len(towns)} villes)")
+
+
 def generate_listing_pages(records):
     """Génère bien/{id}/index.html à partir du gabarit logement.html : title/description
     uniques, Open Graph, JSON-LD LodgingBusiness, repli <noscript>. Chaque logement a ainsi
@@ -482,14 +595,20 @@ def generate_listing_pages(records):
             desc = (f"{name} à {city} : jusqu'à {r.get('guests') or 2} voyageurs. Location de "
                     f"tourisme en Bourgogne, réservation en direct moins cher que sur Airbnb et Booking.")
         title = f"{name} · {city}" + (f" · {typ}" if typ else "") + " | SH Développement"
+        price = _from_price(here, r)
         ld = {
             "@context": "https://schema.org", "@type": "LodgingBusiness",
             "name": name, "url": url, "image": ([cover_abs] if cover else []),
             "address": {"@type": "PostalAddress", "addressLocality": city,
                         "addressRegion": "Bourgogne-Franche-Comté", "addressCountry": "FR"},
-            "priceRange": (f"À partir de {r.get('price')} € / nuit" if r.get("price") else "€€"),
+            "priceRange": (f"À partir de {price} € / nuit" if price else "€€"),
             "telephone": "+33659327710",
         }
+        ld["description"] = desc
+        if r.get("checkIn"):
+            ld["checkinTime"] = f"{int(r['checkIn']):02d}:00"
+        if r.get("checkOut"):
+            ld["checkoutTime"] = f"{int(r['checkOut']):02d}:00"
         if r.get("lat") and r.get("lng"):
             ld["geo"] = {"@type": "GeoCoordinates", "latitude": r["lat"], "longitude": r["lng"]}
         if r.get("rating"):
@@ -526,15 +645,11 @@ def generate_listing_pages(records):
             f"window.__PREL = {emb};\nconst id = {lid};")
         # chemins absolus (la page vit dans /bien/{id}/)
         page = page.replace('src="img/', 'src="/img/').replace('href="index.html', 'href="/index.html')
-        noscript = (
-            f'<noscript><div class="py-8"><h1 class="font-display text-4xl font-600">{e(name)}</h1>'
-            f'<p class="text-muted mt-2">{e(city)}, Bourgogne · {r.get("guests") or 2} voyageurs</p>'
-            + (f'<img src="{e(cover)}" alt="{e(name)}" class="rounded-2xl mt-4 w-full max-w-2xl">' if cover else '')
-            + f'<p class="mt-4 max-w-2xl leading-relaxed">{e(desc)}</p>'
-            '<p class="mt-4"><a class="underline" href="/catalogue.html">Voir toutes nos locations</a> · '
-            '<a class="underline" href="tel:+33659327710">06 59 32 77 10</a></p></div></noscript>')
-        page = page.replace('<div id="content" class="hidden"></div>',
-                            '<div id="content" class="hidden"></div>\n  ' + noscript)
+        # fiche écrite en clair à la place de « Chargement du logement… »
+        load = '<div id="loading" class="py-32 text-center text-muted">Chargement du logement…</div>'
+        assert load in page, "gabarit logement.html : bloc #loading introuvable"
+        page = page.replace(load, '<div id="loading">' + _static_listing(r, price, e) + '</div>')
+        page = page.replace('<p class="font-display text-3xl">Logement introuvable</p>', '')
         out_dir = os.path.join(here, "bien", str(lid))
         os.makedirs(out_dir, exist_ok=True)
         with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:
@@ -789,6 +904,7 @@ def main():
     build_dispo_index()
     build_cities(records)
     patch_static_counts(len(catalogue))
+    patch_catalogue_list(catalogue)
     generate_listing_pages(records)
 
 

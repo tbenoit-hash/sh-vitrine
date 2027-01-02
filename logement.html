@@ -213,6 +213,7 @@ const availP = fetch('/avail/' + id + '.json').then(r => r.ok ? r.json() : null)
   document.getElementById('loading').classList.add('hidden');
   if (!p) { document.getElementById('notfound').classList.remove('hidden'); return; }
   render(p);
+  document.getElementById('loading').textContent = '';
   availP.then(av => { if (av) { AVAIL = av; upgradeBooking(p); } });
 }).catch(() => { document.getElementById('loading').textContent = 'Erreur de chargement.'; });
 
