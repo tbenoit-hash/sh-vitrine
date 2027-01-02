@@ -399,6 +399,7 @@ def write_seo(records):
     u("", "1.0", "daily")
     u("catalogue.html", "0.9", "daily")
     u("sejourner.html", "0.9", "daily")
+    u("entreprises.html", "0.9", "weekly")
     # Pages SEO propriétaires (générées par build_seo_pages.py)
     # conciergerie-chalon-sur-saone.html : canonique = accueil, hors plan du site (20/11/2026)
     for slug in ("conciergerie-macon.html",

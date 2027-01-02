@@ -47,13 +47,13 @@
         return r.json().then(function (j) { if (!r.ok || String(j.success) !== 'true') throw new Error('refus'); });
       }).then(function () {
         clearTimeout(minuterie);
-        location.href = '/merci.html';
+        location.href = f.getAttribute('data-merci') || '/merci.html';
       }).catch(function () {
         clearTimeout(minuterie); pret();
         info.textContent = 'L’envoi n’a pas abouti, votre saisie est conservée. Appelez-nous au ';
         info.appendChild(lien('06 59 32 77 10', 'tel:+33659327710'));
         info.appendChild(document.createTextNode(' ou '));
-        info.appendChild(lien('envoyez votre demande par e-mail', 'mailto:' + MAIL + '?subject=' + encodeURIComponent('Demande d’estimation') + '&body=' + encodeURIComponent(resume(f))));
+        info.appendChild(lien('envoyez votre demande par e-mail', 'mailto:' + MAIL + '?subject=' + encodeURIComponent(f.getAttribute('data-sujet') || 'Demande d’estimation') + '&body=' + encodeURIComponent(resume(f))));
         info.appendChild(document.createTextNode('\u00a0: le message est déjà rempli.'));
       });
     });
